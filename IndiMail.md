@@ -139,6 +139,7 @@ IndiMail provides ''qmail-multi'', a drop-in replacement to ''qmail-queue''. ''q
  * Control of bounce process via envrules (rules file controlled by environment variable BOUNCERULES or control files bounce.envrules)
  * limit size of bounce using control file bouncemaxbytes
  * Ability to process bounces using external bounce processor (environment variable BOUNCEPROCESSOR)
+ * X-Bounced-Address header to indicate the bounced address.
 
 ## Routing by domain
 
