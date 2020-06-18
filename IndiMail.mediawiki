@@ -1,3 +1,22 @@
+{{lowercase|title=indimail}}
+{{Infobox software
+| name                   = indimail
+| logo                   =
+| screenshot             =
+| caption                =
+| developer              = [[Manvendra Bhangui]]
+| latest release version = 3.11
+| latest release date    = {{Start date and age|1999|12|28}}
+| operating system       = [[Unix-like]]
+| programming language   = [[C (programming language)|C]]
+| platform               =
+| genre                  = [[Mail transfer agent]]
+| license                = [[public domain]]
+| website                 = {{URL|https://github.com/mbhangui/indimail-virtualdomains}}
+| repo                    = {{URL|https://github.com/mbhangui/indimail-virtualdomains/archive/v3.1.tar.gz}}
+| discontinued            = yes
+}}
+
 [IndiMail](http://www.indimail.org) is a [FS](https://en.wikipedia.org/wiki/Free_software_movement) / [OSS](https://en.wikipedia.org/wiki/Open-source_movement) messaging platform built using following packages [qmail](http://cr.yp.to/qmail.html), [serialmail](http://cr.yp.to/serialmail.html), [qmailanalog](http://cr.yp.to/qmailanalog.html), [dotforward](http://cr.yp.to/dot-forward.html), [fastforward](http://cr.yp.to/fastforward.html), [mess822](http://cr.yp.to/mess822.html), [daemontools](http://cr.yp.to/daemontools.html), [ucspi-tcp](http://cr.yp.to/ucspi-tcp.html), [Courier IMAP](http://www.courier-mta.org/imap/), [Bogofilter - A Bayesian Spam Filter](http://bogofilter.sourceforge.net/), [Fetchmail](https://en.wikipedia.org/wiki/Fetchmail), other useful utilities (pack, unpack, altermime, ripmime, flash). IndiMail also provides Management of Virtual domains. Some components especially qmail have been heavily modified. IndiMail works on 32 / 64 bit Unix platforms.
 
 IndiMail came with the first release on [Aug 15, 2008](http://marc.info/?l=qmail&m=121873872812717&w=2) to symbolically mark freedom from proprietary software. Aug 15th marks India's Independence from British Rule. IndiMail is licensed under [GPLv3](http://www.gnu.org/licenses/quick-guide-gplv3.html).
