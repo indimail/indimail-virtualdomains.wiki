@@ -1,15 +1,12 @@
-[IndiMail](indimail_logo.png "IndiMail")
-
 # INTRODUCTION
 
-This page documents various sections under man page sections organized as
+This page documents the 500 topics for indimail under the below standard man page sections. They have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/).
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
  [Section 5 - File Formats and Conventions](#section-5---file-formats-and-conventions)  
  [Section 7 - Miscellaneous](#section-7---miscellaneous)  
  [Section 3 - Library Functions](#section-3---library-functions)
-
 
 ## Section 1 - General Commands
 
