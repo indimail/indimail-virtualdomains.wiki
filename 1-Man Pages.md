@@ -1,40 +1,43 @@
 # INTRODUCTION
 
-This page documents indimail's ~350 topics for commands and ~150 topics for API under the below standard man page sections. They have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/).
+This page documents 363 manuals for indimail, indimail-mta and associated software, and 158 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
  [Section 5 - File Formats and Conventions](#section-5---file-formats-and-conventions)  
  [Section 7 - Miscellaneous](#section-7---miscellaneous)  
  [Section 3 - Library Functions](#section-3---library-functions)
+ [man2md source code](#man2md-source-code)
 
-## Section 1 - General Commands  
+## Section 1 - General Commands
 
-### daemontools  
+### daemontools
+9 manuals  
 
 [inotify (1)](https://github.com/mbhangui/indimail-mta/wiki/1.inotify) - monitor file system events  
-[multipipe (1)](https://github.com/mbhangui/indimail-mta/wiki/1.multipipe) - supervise an pipeline of commands  
+[multipipe (1)](https://github.com/mbhangui/indimail-mta/wiki/1.multipipe) - supervise a pipeline of commands  
 [qfilelog (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qfilelog) - log messages to a single file  
 [qlogselect (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qlogselect) - selectively copy entries from a qmail log file  
-[spipe (1)](https://github.com/mbhangui/indimail-mta/wiki/1.spipe) - supervise an pipeline of commands  
+[spipe (1)](https://github.com/mbhangui/indimail-mta/wiki/1.spipe) - supervise a pipeline of commands  
 [svps (1)](https://github.com/mbhangui/indimail-mta/wiki/1.svps) - prints the status of all services started by svscan  
 [tai2tai64n (1)](https://github.com/mbhangui/indimail-mta/wiki/1.tai2tai64n) - convert TAI timestamps to TAI64N  
 [tai64n2tai (1)](https://github.com/mbhangui/indimail-mta/wiki/1.tai64n2tai) - convert TAI64N timestamps to TAI  
 [teepipe (1)](https://github.com/mbhangui/indimail-mta/wiki/1.teepipe) - copy stdin to a program and stdout  
-
-### ucspi-tcp  
+  
+### ucspi-tcp
+18 manuals  
 
 [addcr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.addcr) - inserts a CR (015) before each LF (012)  
 [argv0 (1)](https://github.com/mbhangui/indimail-mta/wiki/1.argv0) - runs a program with a specified 0th argument.  
 [date@ (1)](https://github.com/mbhangui/indimail-mta/wiki/1.date@) - prints the date on a remote host.  
 [delcr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.delcr) - removes a CR (015) at the end of each line of input, if a CR is present.  
-[dotls (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dotls) - TLS/SSL protocol wrapper  
+[dotls (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dotls) - Generic TLS/SSL protocol wrapper for non-TLS programs  
 [finger@ (1)](https://github.com/mbhangui/indimail-mta/wiki/1.finger@) - gets user information from a remote host.  
 [fixcrio (1)](https://github.com/mbhangui/indimail-mta/wiki/1.fixcrio) - inserts missing CRs at the ends of lines.  
 [http@ (1)](https://github.com/mbhangui/indimail-mta/wiki/1.http@) - gets a web page from a remote host.  
 [mconnect (1)](https://github.com/mbhangui/indimail-mta/wiki/1.mconnect) - connects to a remote SMTP server.  
 [mconnect-io (1)](https://github.com/mbhangui/indimail-mta/wiki/1.mconnect-io) - connects to a remote SMTP server.  
-[rblsmtpd (1)](https://github.com/mbhangui/indimail-mta/wiki/1.rblsmtpd) - blocks mail from RBL-listed sites. It works with any SMTP server that can run under tcpserver (1)  
+[rblsmtpd (1)](https://github.com/mbhangui/indimail-mta/wiki/1.rblsmtpd) - blocks mail from RBL-listed sites for any SMTP server that can run under tcpserver (1)  
 [recordio (1)](https://github.com/mbhangui/indimail-mta/wiki/1.recordio) - records the input and output of a program.  
 [tcpcat (1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpcat) - prints data from a remote host.  
 [tcpclient (1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpclient) - creates an outgoing TCP IPv4 or IPv6 connection.  
@@ -42,8 +45,9 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [tcprulescheck (1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcprulescheck) - checks tcprules  
 [tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/1.tcpserver) - accepts incoming TCP connections.  
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/1.who@) - prints the list of active users on a remote host.  
-
-### indimail-mta  
+  
+### indimail-mta
+92 manuals  
 
 [822addr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.822addr) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/mbhangui/indimail-mta/wiki/1.822body) - print the body of a mail message  
@@ -70,23 +74,23 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [cidr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.cidr) - convert an ip Range to CIDR  
 [columnt (1)](https://github.com/mbhangui/indimail-mta/wiki/1.columnt) - align columns in a table  
 [condredirect (1)](https://github.com/mbhangui/indimail-mta/wiki/1.condredirect) - perhaps redirect mail to another address  
-[condtomaildir (1)](https://github.com/mbhangui/indimail-mta/wiki/1.condtomaildir) - Feed message to program and perhaps store message  
-[datemail (1)](https://github.com/mbhangui/indimail-mta/wiki/1.datemail) - Insert local time in RFC 822 Date header before injecting mail  
+[condtomaildir (1)](https://github.com/mbhangui/indimail-mta/wiki/1.condtomaildir) - feed message to program and perhaps store message  
+[datemail (1)](https://github.com/mbhangui/indimail-mta/wiki/1.datemail) - insert local time in RFC 822 Date header before injecting mail  
 [dnsblcheck (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsblcheck) - check ip address in DNS blacklist database  
-[dnscname (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnscname) - Do CNAME dns lookup for a FQDN  
-[dnsfq (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsfq) - Retrieve AAAA and A records for a fqdn  
-[dnsmxip (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsmxip) - Retrieve mail exchanger records for a fqdn  
-[dnsptr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsptr) - Do a PTR lookup and display retrieved fqdn  
+[dnscname (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnscname) - do CNAME dns lookup for a FQDN  
+[dnsfq (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsfq) - retrieve AAAA and A records for a fqdn  
+[dnsmxip (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsmxip) - retrieve mail exchanger records for a fqdn  
+[dnsptr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnsptr) - do a PTR lookup and display retrieved fqdn  
 [dnstlsarr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dnstlsarr) - DANE/TLSA RR Tester. Display TLSA RR record for a host  
-[dot-forward (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dot-forward) - read a .forward file under qmail  
-[drate (1)](https://github.com/mbhangui/indimail-mta/wiki/1.drate) - indimail domain rate control  
+[dot-forward (1)](https://github.com/mbhangui/indimail-mta/wiki/1.dot-forward) - read a dot-forward file under qmail  
+[drate (1)](https://github.com/mbhangui/indimail-mta/wiki/1.drate) - rate control email delivery for domains  
 [except (1)](https://github.com/mbhangui/indimail-mta/wiki/1.except) - reverse the exit code of a program  
 [fastforward (1)](https://github.com/mbhangui/indimail-mta/wiki/1.fastforward) - forward mail according to a cdb database  
 [filterto (1)](https://github.com/mbhangui/indimail-mta/wiki/1.filterto) - perhaps redirect mail to another address  
 [forward (1)](https://github.com/mbhangui/indimail-mta/wiki/1.forward) - forward new mail to one or more addresses.  
 [ifaddr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.ifaddr) - check if address appears in a field in a message.  
 [iftocc (1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftocc) - check for blind carbon copies  
-[iftoccfrom (1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftoccfrom) - Check if recipient is listed in To, CC or From field in a message  
+[iftoccfrom (1)](https://github.com/mbhangui/indimail-mta/wiki/1.iftoccfrom) - check if recipient is listed in To, CC or From field in a message  
 [inewaliases (1)](https://github.com/mbhangui/indimail-mta/wiki/1.inewaliases) - create a forwarding database from /etc/aliases  
 [maildir2mbox (1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildir2mbox) - move mail from a maildir to an mbox  
 [maildircmd (1)](https://github.com/mbhangui/indimail-mta/wiki/1.maildircmd) - pipe a maildir through a command  
@@ -101,7 +105,7 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [new-inject (1)](https://github.com/mbhangui/indimail-mta/wiki/1.new-inject) - preprocess a mail message  
 [newinclude (1)](https://github.com/mbhangui/indimail-mta/wiki/1.newinclude) - create a binary mailing list from an :include: file  
 [plugtest (1)](https://github.com/mbhangui/indimail-mta/wiki/1.plugtest) - test qmail-smtpd plugins  
-[predate (1)](https://github.com/mbhangui/indimail-mta/wiki/1.predate) - Prepend RFC 822 compliant Date header to data  
+[predate (1)](https://github.com/mbhangui/indimail-mta/wiki/1.predate) - prepend RFC 822 compliant Date header to data  
 [preline (1)](https://github.com/mbhangui/indimail-mta/wiki/1.preline) - prepend lines to message  
 [printforward (1)](https://github.com/mbhangui/indimail-mta/wiki/1.printforward) - print the instructions in a forwarding database  
 [printmaillist (1)](https://github.com/mbhangui/indimail-mta/wiki/1.printmaillist) - print the contents of a binary mailing list  
@@ -112,7 +116,7 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [qfrontend (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qfrontend) - frontend for executing qmail-qfilter filters  
 [qmail-cat (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmail-cat) - concatenate files and print on the standard output  
 [qmail-qfilter (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmail-qfilter) - front end for qmail-multi that does filtering  
-[qmail-rm (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmail-rm) - Remove mails from Queue  
+[qmail-rm (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmail-rm) - remove mails from Queue  
 [qmaildirmake (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmaildirmake) - create a maildir for incoming mail  
 [qmaildirwatch (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qmaildirwatch) - look for new mail in a maildir  
 [qnotify (1)](https://github.com/mbhangui/indimail-mta/wiki/1.qnotify) - respond to Message Disposition Notifications  
@@ -137,14 +141,16 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [xqp (1)](https://github.com/mbhangui/indimail-mta/wiki/1.xqp) - locate a message given its qp  
 [xrecipient (1)](https://github.com/mbhangui/indimail-mta/wiki/1.xrecipient) - locate all deliveries to one recipient  
 [xsender (1)](https://github.com/mbhangui/indimail-mta/wiki/1.xsender) - locate all messages from one sender  
-
-### indimail-virtualdomains  
+  
+### indimail-virtualdomains
+47 manuals  
 
 [altermime (1)](https://github.com/mbhangui/indimail-mta/wiki/1.altermime) - MIME encoded email pack alteration tool  
 [crc (1)](https://github.com/mbhangui/indimail-mta/wiki/1.crc) - checksum files  
 [crcdiff (1)](https://github.com/mbhangui/indimail-mta/wiki/1.crcdiff) - compare two crc lists and report the difference  
 [flash (1)](https://github.com/mbhangui/indimail-mta/wiki/1.flash) - Secure Host Interface - A menu shell with hotkeys and process group management  
 [formail (1)](https://github.com/mbhangui/indimail-mta/wiki/1.formail) - mail (re)formatter  
+[fortune (1)](https://github.com/mbhangui/indimail-mta/wiki/1.fortune) - print a random, hopefully interesting, adage  
 [incrmesg (1)](https://github.com/mbhangui/indimail-mta/wiki/1.incrmesg) - Display incremental messages in log files  
 [incrypt (1)](https://github.com/mbhangui/indimail-mta/wiki/1.incrypt) - command line implementation of crypt(3)  
 [initsvc (1)](https://github.com/mbhangui/indimail-mta/wiki/1.initsvc) - Enable / Disable IndiMail services  
@@ -153,11 +159,16 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [iwebadmin (1)](https://github.com/mbhangui/indimail-mta/wiki/1.iwebadmin) - CGI program for indimail administration frontend  
 [lockfile (1)](https://github.com/mbhangui/indimail-mta/wiki/1.lockfile) - conditional semaphore-file creator  
 [logclient (1)](https://github.com/mbhangui/indimail-mta/wiki/1.logclient) - Send incremental messages in log files to a log server  
+[mpack (1)](https://github.com/mbhangui/indimail-mta/wiki/1.mpack) - pack a file in MIME format  
+[munpack (1)](https://github.com/mbhangui/indimail-mta/wiki/1.munpack) - unpack messages in MIME or split-uuencode format  
 [printdir (1)](https://github.com/mbhangui/indimail-mta/wiki/1.printdir) - display directory structure layout for a virtual domain  
 [procmail (1)](https://github.com/mbhangui/indimail-mta/wiki/1.procmail) - autonomous mail processor  
+[randstr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.randstr) - fetch a random text string from a specified file  
 [ripmime (1)](https://github.com/mbhangui/indimail-mta/wiki/1.ripmime) - email attachment / decomposition tool.  
 [ripole (1)](https://github.com/mbhangui/indimail-mta/wiki/1.ripole) - extracts attachments from OLE2 data files (ie, M$ Office docs)  
-[showbytes (1)](https://github.com/mbhangui/indimail-mta/wiki/1.showbytes) - log message monitor  
+[rot (1)](https://github.com/mbhangui/indimail-mta/wiki/1.rot) - Encruypt/Decrypt using rot13  
+[strfile (1)](https://github.com/mbhangui/indimail-mta/wiki/1.strfile) - create a random access file for storing strings  
+[unstr (1)](https://github.com/mbhangui/indimail-mta/wiki/1.unstr) - dump strings in pointer order  
 [vaddaliasdomain (1)](https://github.com/mbhangui/indimail-mta/wiki/1.vaddaliasdomain) - Create an domain aliased to an existing virtual domain  
 [vadddomain (1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadddomain) - Create a virtual domain  
 [vadduser (1)](https://github.com/mbhangui/indimail-mta/wiki/1.vadduser) - Add a new user to a virtual domain  
@@ -181,8 +192,9 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [vsetuserquota (1)](https://github.com/mbhangui/indimail-mta/wiki/1.vsetuserquota) - Set quota for a user in a virtual domain  
 [vtable (1)](https://github.com/mbhangui/indimail-mta/wiki/1.vtable) - create MySQL table from text file templates  
 [vuserinfo (1)](https://github.com/mbhangui/indimail-mta/wiki/1.vuserinfo) - display attributes for a virtual user  
-
-### indimail-spamfilter  
+  
+### indimail-spamfilter
+8 manuals  
 
 [bf\_compact (1)](https://github.com/mbhangui/indimail-mta/wiki/1.bf_compact) - shell script to compact a bogofilter directory  
 [bf\_copy (1)](https://github.com/mbhangui/indimail-mta/wiki/1.bf_copy) - shell script to copy a bogofilter working directory  
@@ -192,8 +204,9 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [bogotune (1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogotune) - find optimum parameter settings for bogofilter  
 [bogoupgrade (1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogoupgrade) - upgrades bogofilter database to current version  
 [bogoutil (1)](https://github.com/mbhangui/indimail-mta/wiki/1.bogoutil) - Dumps, loads, and maintains bogofilter database files  
-
-### courier-imap  
+  
+### courier-imap
+12 manuals  
 
 [couriertcpd (1)](https://github.com/mbhangui/indimail-mta/wiki/1.couriertcpd) - the Courier mail server TCP server daemon  
 [couriertls (1)](https://github.com/mbhangui/indimail-mta/wiki/1.couriertls) - the Courier mail server TLS/SSL protocol wrapper  
@@ -207,10 +220,22 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [reformail (1)](https://github.com/mbhangui/indimail-mta/wiki/1.reformail) - E-mail reformatting tool  
 [sharedindexinstall (1)](https://github.com/mbhangui/indimail-mta/wiki/1.sharedindexinstall) - Installs the shared index files  
 [sharedindexsplit (1)](https://github.com/mbhangui/indimail-mta/wiki/1.sharedindexsplit) - Splits a shared index file into multiple ones  
+  
+### fetchmail
+2 manuals  
 
-## Section 8 - System Administration Commands and Daemons  
+[fetchmail (1)](https://github.com/mbhangui/indimail-mta/wiki/1.fetchmail) - fetch mail from a POP, IMAP, ETRN, or ODMR-capable server  
+[fetchmailconf (1)](https://github.com/mbhangui/indimail-mta/wiki/1.fetchmailconf) - fetch mail from a POP, IMAP, ETRN, or ODMR-capable server  
+  
+### libsrs2
+1 manual  
 
-### daemontools  
+[srs (1)](https://github.com/mbhangui/indimail-mta/wiki/1.srs) - command line interface to libsrs2  
+  
+## Section 8 - System Administration Commands and Daemons
+
+### daemontools
+22 manuals  
 
 [docker-entrypoint (8)](https://github.com/mbhangui/indimail-mta/wiki/8.docker-entrypoint) - entry point for docker/podman images  
 [envdir (8)](https://github.com/mbhangui/indimail-mta/wiki/8.envdir) - runs another program with environment modified according to files in a specified directory.  
@@ -234,8 +259,9 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [tai64n (8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64n) - puts a precise timestamp on each line.  
 [tai64nlocal (8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64nlocal) - converts precise TAI64N timestamps to a human-readable format.  
 [tai64nunix (8)](https://github.com/mbhangui/indimail-mta/wiki/8.tai64nunix) - Convert external TAI64N timestamps to fractional seconds since epoch.  
-
-### indimail-mta  
+  
+### indimail-mta
+71 manuals  
 
 [cdb-database (8)](https://github.com/mbhangui/indimail-mta/wiki/8.cdb-database) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/8.cleanq) - clean up qscanq work directory  
@@ -257,7 +283,7 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [qmail-command (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-command) - user-specified mail delivery program  
 [qmail-daned (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-daned) - TLSA Record Checker for IndiMail  
 [qmail-direct (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-direct) - deliver mail message directly to Maildir  
-[qmail-dk (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-dk) - sign/verify and queue a mail message for delivery  
+[qmail-dk (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-dk) - sign/verify using domainkeys and queue a mail message for delivery  
 [qmail-dkim (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-dkim) - sign/verify using DKIM (SSP/ADSP optionally) and queue a mail message for delivery  
 [qmail-getpw (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-getpw) - give addresses to users  
 [qmail-greyd (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-greyd) - greylisting daemon for IndiMail, qmail and netqmail  
@@ -284,22 +310,22 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [qmail-smtpd (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-smtpd) - receive mail via SMTP  
 [qmail-spamfilter (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-spamfilter) - spam filter for indimail  
 [qmail-sql (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-sql) - prepare data in MySQL for qmail-smtpd(8) .  
-[qmail-start (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-start) - Turn on mail delivery with fixed number of queues or load dependent dynamic queues  
+[qmail-start (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-start) - turn on mail delivery with fixed number of queues or load dependent dynamic queues  
 [qmail-tcpok (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-tcpok) - clear TCP timeout table  
 [qmail-tcpto (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-tcpto) - print TCP timeout table  
 [qmail-todo (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmail-todo) - process todo messages from the queue  
-[qmonitor (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmonitor) - Monitor queue loads and increase it dynamically  
+[qmonitor (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmonitor) - monitor queue loads and increase it dynamically  
 [qmta-send (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qmta-send) - standalone mail delivery  
 [qscanq (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscanq) - qmail virus scanner  
 [qscanq-stdin (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscanq-stdin) - qmail virus scanner  
-[qscheduler (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler) - Turn on mail delivery with fixed number of queues or load dependent dynamic queues  
+[qscheduler (8)](https://github.com/mbhangui/indimail-mta/wiki/8.qscheduler) - turn on mail delivery with fixed number of queues or load dependent dynamic queues  
 [queue-fix (8)](https://github.com/mbhangui/indimail-mta/wiki/8.queue-fix) - Create or Repair a qmail queue structure  
 [recipient-cdb (8)](https://github.com/mbhangui/indimail-mta/wiki/8.recipient-cdb) - prepare recipients for qmail-smtpd  
 [run-cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/8.run-cleanq) - request cleanq to be run  
-[setqload (8)](https://github.com/mbhangui/indimail-mta/wiki/8.setqload) - Set queue load manually to dynamically add a new queue  
+[setqload (8)](https://github.com/mbhangui/indimail-mta/wiki/8.setqload) - set queue load manually to dynamically add a new queue  
 [slowq-send (8)](https://github.com/mbhangui/indimail-mta/wiki/8.slowq-send) - deliver mail messages from the queue with rate control  
 [slowq-start (8)](https://github.com/mbhangui/indimail-mta/wiki/8.slowq-start) - turn on mail delivery  
-[spawn-filter (8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter) - Interceptor for qmail-local / qmail-remote  
+[spawn-filter (8)](https://github.com/mbhangui/indimail-mta/wiki/8.spawn-filter) - qmail-local / qmail-remote interceptor  
 [splogger (8)](https://github.com/mbhangui/indimail-mta/wiki/8.splogger) - make entries in syslog  
 [sql-database (8)](https://github.com/mbhangui/indimail-mta/wiki/8.sql-database) - prepare data in MySQL for ctrlenv(8) .  
 [sslerator (8)](https://github.com/mbhangui/indimail-mta/wiki/8.sslerator) - TLS/SSL protocol wrapper  
@@ -307,9 +333,10 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [surblqueue (8)](https://github.com/mbhangui/indimail-mta/wiki/8.surblqueue) - qmail SURBL blocklist interface  
 [svctool (8)](https://github.com/mbhangui/indimail-mta/wiki/8.svctool) - IndiMail/indimail-mta Service Configuration Tool  
 [sys-checkpwd (8)](https://github.com/mbhangui/indimail-mta/wiki/8.sys-checkpwd) - indimail-mta checkpassword program for authentication  
-[udplogger (8)](https://github.com/mbhangui/indimail-mta/wiki/8.udplogger) - Receive log message from UDP clients and print on stdout  
-
-### indimail-virtualdomains  
+[udplogger (8)](https://github.com/mbhangui/indimail-mta/wiki/8.udplogger) - receive log message from UDP clients and print on stdout  
+  
+### indimail-virtualdomains
+40 manuals  
 
 [nssd (8)](https://github.com/mbhangui/indimail-mta/wiki/8.nssd) - NSS daemon for IndiMail  
 [InLookup (8)](https://github.com/mbhangui/indimail-mta/wiki/8.InLookup) - Connection Pooling server for Name Lookups  
@@ -325,7 +352,7 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [install\_tables (8)](https://github.com/mbhangui/indimail-mta/wiki/8.install_tables) - create All IndiMail MySQL tables using builtin templates  
 [ipchange (8)](https://github.com/mbhangui/indimail-mta/wiki/8.ipchange) - Modify IP Address records in IndiMail Database  
 [logalert (8)](https://github.com/mbhangui/indimail-mta/wiki/8.logalert) - watch files for specific patterns  
-[logsrv (8)](https://github.com/mbhangui/indimail-mta/wiki/8.logsrv) - log message monitor  
+[logsrv (8)](https://github.com/mbhangui/indimail-mta/wiki/8.logsrv) - monitor log messages  
 [mgmtpass (8)](https://github.com/mbhangui/indimail-mta/wiki/8.mgmtpass) - Create, Modify Admin Passwords for IndiMail administration  
 [osh (8)](https://github.com/mbhangui/indimail-mta/wiki/8.osh) - operator shell, a privileged restricted shell  
 [pam-multi (8)](https://github.com/mbhangui/indimail-mta/wiki/8.pam-multi) - PAM module supporting multiple configurable methods  
@@ -334,6 +361,7 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [proxypop3 (8)](https://github.com/mbhangui/indimail-mta/wiki/8.proxypop3) - POP3 Proxy  
 [resetquota (8)](https://github.com/mbhangui/indimail-mta/wiki/8.resetquota) - resets/corrects maildirquota for a Maildir  
 [rpclog (8)](https://github.com/mbhangui/indimail-mta/wiki/8.rpclog) - RPC based log collector  
+[showbytes (8)](https://github.com/mbhangui/indimail-mta/wiki/8.showbytes) - monitor log messages  
 [tcplookup (8)](https://github.com/mbhangui/indimail-mta/wiki/8.tcplookup) - TCP/IP frontend for inlookup  
 [updaterules (8)](https://github.com/mbhangui/indimail-mta/wiki/8.updaterules) - Rebuild tcp.smtp.cdb with list of static ip stored in tcprules  
 [vacation (8)](https://github.com/mbhangui/indimail-mta/wiki/8.vacation) - auto responder for virtual domain user  
@@ -350,8 +378,9 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [vreorg (8)](https://github.com/mbhangui/indimail-mta/wiki/8.vreorg) - Recreate Directory Structure Layout for a virtual domain  
 [vsetpass (8)](https://github.com/mbhangui/indimail-mta/wiki/8.vsetpass) - change passwords from across the network using the setpassword interface  
 [vsmtp (8)](https://github.com/mbhangui/indimail-mta/wiki/8.vsmtp) - Setup artificial routes for qmail-remote  
-
-### courier-imap  
+  
+### courier-imap
+9 manuals  
 
 [deliverquota (8)](https://github.com/mbhangui/indimail-mta/wiki/8.deliverquota) - deliver to a maildir with a quota  
 [imapd (8)](https://github.com/mbhangui/indimail-mta/wiki/8.imapd) - The Courier IMAP server  
@@ -362,10 +391,16 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [mkpop3dcert (8)](https://github.com/mbhangui/indimail-mta/wiki/8.mkpop3dcert) - create a test SSL certificate for POP3 over SSL  
 [pop3d (8)](https://github.com/mbhangui/indimail-mta/wiki/8.pop3d) - The Courier POP3 server  
 [pop3login (8)](https://github.com/mbhangui/indimail-mta/wiki/8.pop3login) - The Courier POP3 server  
+  
+### libdkim
+1 manual  
 
-## Section 5 - File Formats and Conventions  
+[dkim (8)](https://github.com/mbhangui/indimail-mta/wiki/8.dkim) - exercise the domainkeys library  
+  
+## Section 5 - File Formats and Conventions
 
-### indimail-mta  
+### indimail-mta
+14 manuals  
 
 [qmtp (5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmtp) - Quick Mail Transfer Protocol  
 [addresses (5)](https://github.com/mbhangui/indimail-mta/wiki/5.addresses) - formats for Internet mail addresses  
@@ -381,49 +416,59 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [qmail-users (5)](https://github.com/mbhangui/indimail-mta/wiki/5.qmail-users) - assign mail addresses to users  
 [rewriting (5)](https://github.com/mbhangui/indimail-mta/wiki/5.rewriting) - syntactic changes to mail-address host names  
 [tcp-environ (5)](https://github.com/mbhangui/indimail-mta/wiki/5.tcp-environ) - TCP-related environment variables  
-
-### indimail-virtualdomains  
+  
+### indimail-virtualdomains
+4 manuals  
 
 [nssd.conf (5)](https://github.com/mbhangui/indimail-mta/wiki/5.nssd.conf) - NSS database configuration for nssd  
 [procmailex (5)](https://github.com/mbhangui/indimail-mta/wiki/5.procmailex) - procmail rcfile examples  
 [procmailrc (5)](https://github.com/mbhangui/indimail-mta/wiki/5.procmailrc) - procmail rcfile  
 [procmailsc (5)](https://github.com/mbhangui/indimail-mta/wiki/5.procmailsc) - procmail weighted scoring technique  
+  
+## Section 7 - Miscellaneous
 
-## Section 7 - Miscellaneous  
-
-### indimail-mta  
+### indimail-mta
+4 manuals  
 
 [forgeries (7)](https://github.com/mbhangui/indimail-mta/wiki/7.forgeries) - how easy it is to forge mail  
 [multi-queue (7)](https://github.com/mbhangui/indimail-mta/wiki/7.multi-queue) - indimail's multi queue architecture  
 [qmail (7)](https://github.com/mbhangui/indimail-mta/wiki/7.qmail) - overview of qmail documentation  
 [qmail-limits (7)](https://github.com/mbhangui/indimail-mta/wiki/7.qmail-limits) - artificial limits in the qmail system  
-
-### indimail-virtualdomains  
+  
+### indimail-virtualdomains
+1 manual  
 
 [indimail (7)](https://github.com/mbhangui/indimail-mta/wiki/7.indimail) - A Multi-host distributed Mail Server  
+  
+### courier-imap
+8 manuals  
 
-### courier-imap  
-
+[authindi (7)](https://github.com/mbhangui/indimail-mta/wiki/7.authindi) - Courier Authentication Library  
 [authlib (7)](https://github.com/mbhangui/indimail-mta/wiki/7.authlib) - Courier Authentication Library  
+[authpam (7)](https://github.com/mbhangui/indimail-mta/wiki/7.authpam) - Courier Authentication Library  
+[authshadow (7)](https://github.com/mbhangui/indimail-mta/wiki/7.authshadow) - Courier Authentication Library  
 [maildirquota (7)](https://github.com/mbhangui/indimail-mta/wiki/7.maildirquota) - voluntary Maildir quotas  
 [maildropex (7)](https://github.com/mbhangui/indimail-mta/wiki/7.maildropex) - maildrop filtering language examples  
 [maildropfilter (7)](https://github.com/mbhangui/indimail-mta/wiki/7.maildropfilter) - maildrop's filtering language  
 [maildropgdbm (7)](https://github.com/mbhangui/indimail-mta/wiki/7.maildropgdbm) - GDBM/DB support in maildrop  
+  
+## Section 3 - Library Functions
 
-## Section 3 - Library Functions  
-
-### indimail-mta  
+### indimail-mta
+4 manuals  
 
 [qerror (3)](https://github.com/mbhangui/indimail-mta/wiki/3.qerror) - syscall error codes  
 [greylist (3)](https://github.com/mbhangui/indimail-mta/wiki/3.greylist) - query qmail-greyd for greylisted records  
 [plugin\_init (3)](https://github.com/mbhangui/indimail-mta/wiki/3.plugin_init) - Template for Dynamic SMTP Plugins  
 [tlsacheck (3)](https://github.com/mbhangui/indimail-mta/wiki/3.tlsacheck) - query qmail-daned for TLSA domain verification  
-
-### indimail-virtualdomains  
+  
+### indimail-virtualdomains
+1 manual  
 
 [login\_tasks (3)](https://github.com/mbhangui/indimail-mta/wiki/3.login_tasks) - perform set of important tasks on login  
-
-### libqmail  
+  
+### libqmail
+153 manuals  
 
 [add\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/3.add_of) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/mbhangui/indimail-mta/wiki/3.alloc) - allocate memory  
@@ -578,4 +623,283 @@ This page documents indimail's ~350 topics for commands and ~150 topics for API 
 [umult32 (3)](https://github.com/mbhangui/indimail-mta/wiki/3.umult32) - integer multiplication with overflow checking  
 [umult64 (3)](https://github.com/mbhangui/indimail-mta/wiki/3.umult64) - integer multiplication with overflow checking  
 [wait (3)](https://github.com/mbhangui/indimail-mta/wiki/3.wait) - check child process status  
+  
+# MISCELLANEOUS
 
+## man2md Source Code
+
+```
+#!/bin/sh
+# man2md: Convert entire set of indimail man pages to github markdown
+# this script cycles through all of indimail's source directories
+# and uses the make command to install just the man pages
+# it then uses sorcery to convert them into github markdown
+# License: GPLv2
+
+# $Id: man2md,v 1.1 2022-09-02 18:04:17+05:30 Cprogrammer Exp mbhangui $
+
+# $Log: man2md,v $
+# Revision 1.1  2022-09-02 18:04:17+05:30  Cprogrammer
+# Initial revision
+#
+
+install_man_pages()
+{
+	/bin/rm -rf $base/wikis/man
+	mkdir -p $base/wikis/man/usr/share/man
+	for i in 1 3 5 7 8
+	do
+		mkdir -p $base/wikis/man/man"$i"
+	done
+	cd $base/wikis/man/usr/share/man
+	for i in 1 3 5 7 8
+	do
+		ln -s $base/wikis/man/man"$i"
+	done
+	for i in daemontools ucspi-tcp indimail-mta
+	do
+		cd $base/indimail-mta/$i-x
+		./installer $base/wikis/man < MAN > /dev/null
+	done
+	for i in libdkim libsrs2
+	do
+		cd $base/indimail-mta/$i-x
+		make -s DESTDIR=$base/wikis/man install-man >/dev/null
+	done
+	cd $base/libqmail
+	make DESTDIR=$base/wikis/man install-man >/dev/null
+	for i in indimail altermime flash fortune iwebadmin \
+		logalert mpack nssd pam-multi procmail ripmime fetchmail
+	do
+		cd $base/indimail-virtualdomains/$i-x
+		make -s DESTDIR=$base/wikis/man install-man >/dev/null
+	done
+	cd $base/indimail-virtualdomains/indimail-spamfilter-x/doc
+	make -s DESTDIR=$base/wikis/man install-man >/dev/null
+
+	for i in authlib imap liblock maildir maildrop rfc2045 \
+		rfc822 tcpd
+	do
+		cd $base/indimail-virtualdomains/courier-imap-x/libs/$i
+		make -s DESTDIR=$base/wikis/man install-man >/dev/null
+	done
+	cd $base/wikis/man
+	for i in $(find . -type f -exec grep -l "^\.so" {} \;)
+	do
+		fn=$(basename $i)
+		file=$(cat $i |awk '{print $2}')
+		/bin/rm -f $i
+		fdir=$(dirname $file)
+		cd $base/wikis/man/$fdir
+		ln $base/wikis/man/$file $fn
+		cd $base/wikis/man
+	done
+	/bin/rm -f $base/wikis/man/man5/rfc-*
+	cd $base/wikis
+}
+
+base=/usr/local/src
+url="https://github.com/mbhangui/indimail-mta/wiki"
+/bin/rm -rf manpages
+echo "Installing man pages"
+install_man_pages
+/bin/rm -f man/man7/IndiMail.7
+for i in 1 3 5 7 8
+do
+	mkdir -p manpages/man"$i"
+done
+
+echo "Converting manpages to markdown"
+find $base/wikis/man -type f -print | while read line
+do
+	fn=$(basename $line | sed -e 's{.[0-9]${{')
+	md_dir=$(dirname $line | sed -e 's/man/manpages/')
+	section=$(echo $line|cut -d. -f2)
+	printf "\rConverting %-30s" $(basename $line)
+	pandoc --from man --to gfm < $line > $md_dir/$section.$fn.md
+done
+printf "\r%-30s\n" "Done"
+
+echo "Creating man db index"
+env MANPATH=/usr/local/src/wikis/man mandb -qps ./man
+
+echo "Creating manpages.md"
+for i in 1 3 5 7 8
+do
+	/bin/rm -f daemontools.$i.md ucspi-tcp.$i.md indimail-mta.$i.md indimail-virtualdomains.$i.md \
+		indimail-spamfilter.$i.md courier-imap.$i.md libdkim.$i.md libsrs2.$i.md libqmail.$i.md \
+		fetchmail.$i.md unknown.$i.md
+done
+for i in 1 3 5 7 8
+do
+	env MANPATH=/usr/local/src/wikis/man man -k "" | grep "($i)" | while read line
+	do
+		set $line
+		topic1=$1
+		echo "$line" | grep "$1 ($i)" >/dev/null
+		if [ $? -ne 0 ] ; then
+			continue
+		fi
+		topic2=$(echo $1 | sed -e 's{_{\\_{g')
+		if [ $? -ne 0 ] ; then
+			break
+		fi
+		shift 3
+		if [ -f $base/indimail-mta/daemontools-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> daemontools.$i.md
+			continue
+		elif [ -f $base/indimail-mta/ucspi-tcp-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> ucspi-tcp.$i.md
+			continue
+		elif [ -f $base/indimail-mta/indimail-mta-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-mta.$i.md
+			continue
+		elif [ -f $base/indimail-mta/libdkim-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> libdkim.$i.md
+			continue
+		elif [ -f $base/indimail-mta/libsrs2-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> libsrs2.$i.md
+			continue
+		elif [ -f $base/libqmail/base/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> libqmail.$i.md
+			continue
+		elif [ -f $base/libqmail/array/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> libqmail.$i.md
+			continue
+		elif [ -f $base/libqmail/mult/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> libqmail.$i.md
+			continue
+		elif [ -f $base/libqmail/textcode/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> libqmail.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/indimail-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/altermime-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/ripmime-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/flash-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/fortune-x/$topic1.man ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/mpack-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/iwebadmin-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/logalert-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/nssd-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/pam-multi-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/procmail-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-virtualdomains.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/indimail-spamfilter-x/doc/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> indimail-spamfilter.$i.md
+			continue
+		elif [ -f $base/indimail-virtualdomains/fetchmail-x/$topic1.man ] ; then
+			echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> fetchmail.$i.md
+			continue
+		fi
+		found=0
+		for j in authlib imap liblock maildir maildrop rfc2045 rfc822 tcpd
+		do
+			if [ -f $base/indimail-virtualdomains/courier-imap-x/libs/$j/$topic1.$i ] ; then
+				echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> courier-imap.$i.md
+				found=1
+				break
+			fi
+		done
+		if [ $found -eq 1 ] ; then
+			continue
+		fi
+		echo "[$topic2 ($i)]($url/$i.$topic1) - $*  " >> unknown.$i.md
+	done
+done
+/bin/rm -f manpages.md
+total_count=$(wc -l *.[1,5,7,8].md | grep total| awk '{print $1}')
+api_count=$(wc -l *.3.md | grep total| awk '{print $1}')
+(
+echo "# INTRODUCTION"
+echo ""
+echo "This page documents $total_count manuals for indimail, indimail-mta and associated software, and $api_count manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named \`man2md\`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project"
+echo ""
+echo " [Section 1 - General Commands](#section-1---general-commands)  "
+echo " [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  "
+echo " [Section 5 - File Formats and Conventions](#section-5---file-formats-and-conventions)  "
+echo " [Section 7 - Miscellaneous](#section-7---miscellaneous)  "
+echo " [Section 3 - Library Functions](#section-3---library-functions)"
+echo " [man2md source code](#man2md-source-code)"
+echo ""
+for i in 1 8 5 7 3
+do
+	echo -n "## Section $i - "
+	case $i in
+		1)
+		echo "General Commands"
+		;;
+		3)
+		echo "Library Functions"
+		;;
+		5)
+		echo "File Formats and Conventions"
+		;;
+		7)
+		echo "Miscellaneous"
+		;;
+		8)
+		echo "System Administration Commands and Daemons"
+		;;
+	esac
+	echo ""
+	for j in daemontools ucspi-tcp indimail-mta indimail-virtualdomains \
+		indimail-spamfilter courier-imap fetchmail libdkim libsrs2 libqmail
+	do
+		if [ -s $j.$i.md ] ; then
+			count=$(wc -l $j.$i.md | awk '{print $1}')
+			echo "### $j"
+			if [ $count -eq 1 ] ; then
+				echo "$count manual  "
+			else
+				echo "$count manuals  "
+			fi
+			echo ""
+			cat $j.$i.md
+			echo "  "
+		fi
+		rm -f $j.$i.md
+	done
+done
+echo "# MISCELLANEOUS"
+echo ""
+echo "## man2md Source Code"
+echo ""
+echo "\`\`\`"
+cat $0
+echo "\`\`\`"
+) > manpages.md
+found=0
+for i in 1 3 5 7 8
+do
+	if [ -f unknown.$i.md ] ; then
+		echo "WARNING!!! Could not classify below manual/manualss in section $i"
+		cat unknown.$i.md
+		found=1
+	fi
+done
+if [ $found -eq 0 ] ; then
+	echo "Hip Hip Hurray"
+	/bin/rm -rf man
+fi
+```
