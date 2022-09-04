@@ -727,7 +727,7 @@ fix_see_also()
 {
 set -f
 flag=0
-while IFS= read -r "see_also"; do
+sed -n '/^# SEE ALSO/I,$p' | while IFS= read -r "see_also"; do
 	echo $see_also|grep -i "^# SEE ALSO" >/dev/null
 	if [ $? -eq 0 ] ; then
 		flag=1
@@ -750,7 +750,7 @@ while IFS= read -r "see_also"; do
 	else
 		echo "$see_also"
 	fi
-done < $1
+done
 set +f
 }
 
@@ -760,6 +760,7 @@ url="https://github.com/mbhangui/indimail-mta/wiki"
 echo "Installing man pages"
 install_man_pages
 /bin/rm -f man/man7/IndiMail.7
+/bin/rm -f man/man8/InLookup.8
 for i in 1 3 5 7 8
 do
 	mkdir -p manpages/man"$i"
@@ -773,7 +774,10 @@ do
 	section=$(echo $line|cut -d. -f2)
 	printf "\rConverting %-30s" $(basename $line)
 	pandoc --from man --to gfm < $line > tmp.md
-	fix_see_also tmp.md > $md_dir/$fn.$section.md
+	(
+	sed '/^# SEE ALSO/IQ' tmp.md
+	cat tmp.md | fix_see_also
+	) > $md_dir/$fn.$section.md
 done
 /bin/rm -f tmp.md
 printf "\r%-30s\n" "Done"
