@@ -95,7 +95,9 @@ Table of Contents
       * [Using envdir for SMTP service under supervise(8)](#using-envdir-for-smtp-service-under-supervise8)
    * [SMTP Access List](#smtp-access-list)
    * [Using spamassasin with IndiMail](#using-spamassasin-with-indimail)
-   * [SPF implemention in IndiMail](#spf-implemention-in-indimail)
+   * [SRS implementation in IndiMail](#srs-implementation-in-indimail)
+      * [Configuration Parameters](#configuration-parameters)
+   * [SPF implementation in IndiMail](#spf-implementation-in-indimail)
    * [Greylisting in IndiMail](#greylisting-in-indimail)
       * [Enabling qmail-greyd greylisting server](#enabling-qmail-greyd-greylisting-server)
       * [Enabling greylisting in SMTP](#enabling-greylisting-in-smtp)
@@ -3425,7 +3427,56 @@ $ sudo /bin/bash
 # echo 0 > /service/qmail-smtpd.25/variables/SPAMEXITCODE
 ```
 
-# SPF implemention in IndiMail
+# SRS implementation in IndiMail
+
+The Sender Rewriting Scheme (SRS) is a scheme for bypassing the Sender Policy Framework's (SPF) methods of preventing forged sender addresses. SPF "breaks" email forwarding. SRS is a way to fix it. SRS is a simple way for forwarding MTAs to rewrite the sender address. The original concept was published in [draft-mengwong-sender-rewrite](http://www.open-spf.org/svn/project/specs/drafts/draft-mengwong-sender-rewrite-01.txt) and further expanded on in a [paper by Shevek](http://www.open-spf.org/srs/srs.pdf). IndiMail's SRS implementation has been adapted from Marcelo Coelho's [qmail SRS patch](http://www.mco2.com.br/opensource/qmail/srs/).
+
+## Configuration Parameters
+
+To configure SRS in IndiMail you need to at the least configure the control files <u>srs_domain</u> and <u>srs_secrets</u>. The various SRS parameters are given in the table below.
+
+Parameters|Description|Example
+----------|-----------|-------
+<u>srs_domain</u>|A domain to use in rewritten addresses. If not set, SRS is disabled.|srs.indimail.org
+<u>srs_secrets</u>|A random string to generate and check SRS addresses. You can specify a list of secrets (one per line). The first secret in the list is used for generating new SRS addresses. All secrets on the list may be used to verify SRS addresses.|b1YI?,uL7f=oH
+<u>srs_maxage</u>|The maximum permitted age of a rewritten address. SRS rewritten addresses expire after a specified number of days. libsrs2 default is 21, but I believe that a week is enougth to get all bounces, so I recommend you to use 7.|7
+<u>srs_hashlength</u>|The hash length to generate in a rewritten address. The hash length is a measure of security in the SRS system; longer is more secure.|4
+<u>srs_hashmin</u>|The hash length to require when checking an address. If the hash length is increased, there may be SRS addresses from your MTA in the wild which use a shorter hash length. This parameter may be set to permit checking of hashes shorter than srs\_hashlength. This parameter must be at most srs\_hashlength.|4
+<u>srs_separator</u>|The separator to appear immediately after SRS[01] in rewritten addresses. This must be -, + or =. Default value is =.|=
+<u>srs_alwaysrewrite</u>|Skip rcpthosts check and perform SRS rewriting for all forwarding, even when not required. This must be 0 (disabled) or 1 (enabled). Default value is 0 (disabled).|0
+
+Now that we have described the SRS parameters, we can go ahead and configure SRS by following the below steps.
+
+1. Configure <u>srs domain</u> control file
+
+		cd /etc/indimail/control
+		echo srs.domain.tld > srs_domain
+
+2. Configure <u>srs_secrets</u>
+
+		cd /etc/indimail/control
+		tr -dc 'A-Za-z0-9!"#$%&'\''()*+,-./:;<=>?@[\]^_`{|}~' \
+			</dev/urandom | head -c 13 > srs_secrets
+
+3. Configure optional parameters
+
+		cd /etc/indimail/control
+		echo 7 > srs_maxage
+		echo 4 > srs_hashlength
+		echo 4 > srs_hashmin
+		echo = > srs_separator
+		echo 0 > srs_alwaysrewrite
+
+4. Configure indimail to receive mails for your SRS domain.
+
+		cd /etc/indimail/control
+		echo srs.domain.tld         > rcpthosts
+		echo srs.domain.tld:srs     > virtualdomains
+		cd /var/indimail/alias
+		echo "| /usr/bin/srsfilter" > .qmail-srs-default
+		svc -h /service/qmail-send.25
+
+# SPF implementation in IndiMail
 
 Sender Policy Framework (SPF) is an email authentication method designed to detect forging sender addresses during the delivery of the email. It is text record in DNS which allows to designate permitted senders for mails depending on the domain name. The goal is to disallow sender address forgery. qmail-smtpd checks incoming mails, adds Received-SPF lines and optionally blocks undesired SMTP transactions. The check is performed at the envelope level. SPF allows the receiving mail server to check during mail delivery that a mail claiming to come from a specific domain is submitted by an IP address authorized by that domain's administrators. The list of authorized sending hosts and IP addresses for a domain is published in the DNS records for that domain. You can use <b>dnstxt</b> program to get the published TXT records in DNS. You can use the <b>spfquery</b> program to check if an IP address is permitted to send mails on behalf of a domain. e.g.
 
@@ -3437,7 +3488,7 @@ result=pass
 Received-SPF: pass (localhost: SPF record at rr.com designates 24.30.203.1 as permitted sender)
 ```
 
-There are 5 configuration file in /etc/indimail/control directory that are used for configuring SPF.
+Indimail's SPF implementation has been adapted from [SPF implementation for qmail](https://www.saout.de/misc/spf/) written by Jana Saout and Christophe Saout. There are 5 configuration file in /etc/indimail/control directory that are used for configuring SPF.
 
 * <b>spfbehavior</b> Use this to turn on SPF checking. The default value is 0 (off). You can specify a value between 0 and 6:
 	- 0 Never do SPF lookups, don't create Received-SPF headers
