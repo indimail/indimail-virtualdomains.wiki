@@ -405,13 +405,13 @@ This page documents 363 manuals for indimail, indimail-mta and associated softwa
 [addresses (5)](https://github.com/mbhangui/indimail-mta/wiki/addresses.5) - formats for Internet mail addresses  
 [dot-qmail (5)](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5) - control the delivery of mail messages  
 [envelopes (5)](https://github.com/mbhangui/indimail-mta/wiki/envelopes.5) - sender/recipient lists attached to messages  
+[indimail-control (5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5) - indimail configuration files  
 [indimail-env (5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-env.5) - indimail-mta environment variables  
+[indimail-srs (5)](https://github.com/mbhangui/indimail-mta/wiki/indimail-srs.5) - indimail srs configuration files  
 [maildir (5)](https://github.com/mbhangui/indimail-mta/wiki/maildir.5) - directory for incoming mail messages  
 [mbox (5)](https://github.com/mbhangui/indimail-mta/wiki/mbox.5) - file containing mail messages  
-[qmail-control (5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-control.5) - qmail configuration files  
 [qmail-header (5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-header.5) - format of a mail message  
 [qmail-log (5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-log.5) - the qmail activity record  
-[qmail-srs (5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-srs.5) - qmail srs configuration files  
 [qmail-users (5)](https://github.com/mbhangui/indimail-mta/wiki/qmail-users.5) - assign mail addresses to users  
 [rewriting (5)](https://github.com/mbhangui/indimail-mta/wiki/rewriting.5) - syntactic changes to mail-address host names  
 [tcp-environ (5)](https://github.com/mbhangui/indimail-mta/wiki/tcp-environ.5) - TCP-related environment variables  
@@ -675,6 +675,7 @@ install_man_pages()
 	do
 		cd $base/indimail-mta/$i-x
 		echo cd $base/indimail-mta/$i-x
+		make -s
 		./installer $base/wikis/man < MAN > /dev/null
 	done
 	for i in libdkim libsrs2
