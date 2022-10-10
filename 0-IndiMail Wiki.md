@@ -3449,32 +3449,36 @@ Now that we have described the SRS parameters, we can go ahead and configure SRS
 
 1. Configure <u>srs domain</u> control file
 
-		cd /etc/indimail/control
-		echo srs.domain.tld > srs_domain
+		$ cd /etc/indimail/control
+		$ sudo bash
+		# echo srs.domain.tld > srs_domain
 
 2. Configure <u>srs_secrets</u>
 
-		cd /etc/indimail/control
-		tr -dc 'A-Za-z0-9!"#$%&'\''()*+,-./:;<=>?@[\]^_`{|}~' \
+		$ cd /etc/indimail/control
+		$ sudo bash
+		# tr -dc 'A-Za-z0-9!"#$%&'\''()*+,-./:;<=>?@[\]^_`{|}~' \
 			</dev/urandom | head -c 13 > srs_secrets
 
 3. Configure optional parameters
 
-		cd /etc/indimail/control
-		echo 7 > srs_maxage
-		echo 4 > srs_hashlength
-		echo 4 > srs_hashmin
-		echo = > srs_separator
-		echo 0 > srs_alwaysrewrite
+		$ cd /etc/indimail/control
+		$ sudo bash
+		# echo 7 > srs_maxage
+		# echo 4 > srs_hashlength
+		# echo 4 > srs_hashmin
+		# echo = > srs_separator
+		# echo 0 > srs_alwaysrewrite
 
 4. Configure indimail to receive mails for your SRS domain.
 
-		cd /etc/indimail/control
-		echo srs.domain.tld         > rcpthosts
-		echo srs.domain.tld:srs     > virtualdomains
-		cd /var/indimail/alias
-		echo "| /usr/bin/srsfilter" > .qmail-srs-default
-		svc -h /service/qmail-send.25
+		$ cd /etc/indimail/control
+		$ sudo bash
+		# echo srs.domain.tld         > rcpthosts
+		# echo srs.domain.tld:srs     > virtualdomains
+		# cd /var/indimail/alias
+		# echo "| /usr/bin/srsfilter" > .qmail-srs-default
+		# svc -h /service/qmail-send.25
 
 # SPF implementation in IndiMail
 
