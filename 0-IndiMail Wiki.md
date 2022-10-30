@@ -2877,7 +2877,7 @@ rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted mess
 Remote host said: 250 ok 1667103594 qp 20526
 ```
 
-If you are going to user <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>
+If you are going to use <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>
 
 # Relay Mechanism in IndiMail
 
