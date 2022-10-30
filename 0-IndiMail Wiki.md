@@ -2806,7 +2806,7 @@ Inact Date    : Not yet Inactivated
 Activ Date    : (127.0.0.1) Tue Jul  2 09:33:55 2019
 Delivery Time : No Mails Delivered yet / Per Day Limit not configured
 ```
-You will notice two additional fields - the hex salted password `a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375` and the clear text password following it (separated by a colon). This kind of password will allow you to use AUTH PLAIN, LOGIN, all CRAM methods and all SCRAM / SCRAM-PLUS methods. But the problem with enabling CRAM auth methods is that attackers can get hold of the clear text passwords for all your users if your database is stolen. If you use SCRAM authentication, you can disable all CRAM authentication methods and also not use the -<b>C</b> argument to <b>vpasswd</b>. This will give you the safety of of having all your passwrods encrypted in the database.
+You will notice two additional fields - the hex salted password `a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375` and the clear text password `supersecret` following it (separated by a colon). This kind of password will allow you to use AUTH PLAIN, LOGIN, all CRAM methods and all SCRAM / SCRAM-PLUS methods. But the problem with enabling CRAM auth methods is that attackers can get hold of the clear text passwords for all your users if your database is stolen. The hex salted password too allows the attacker to impersonate both client and the server. If you use SCRAM authentication, you can disable all CRAM authentication methods and also not use the -<b>C</b> argument to <b>vpasswd</b> (or <b>vmoduser</b>). This will give you the safety of of having all your passwords encrypted in the database.
 
 ## Authentication SMTP mechanism in qmail-smtpd
 
@@ -2827,32 +2827,54 @@ echo 1 > DISABLE_DIGEST_MD5
 Once you have enabled authentication methods, you can use tools like swak(1), gsasl(1) to test the method. Few examples are given below.
 
 ```
+# Using plaintext password
 $ gsasl --no-cb -d --hostname=argos.indimail.org --x509-ca-file="" -a manny@example.com --password supersecret --mechanism SCRAM-SHA-256 --smtp --connect argos:587
 
+# Using hex salted password
+$ gsasl --no-cb -d --hostname=argos.indimail.org --x509-ca-file="" -a manny@example.com --password a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375 --mechanism SCRAM-SHA-256 --smtp --connect argos:587
+
+# Using channel binding
 $ gsasl -d --hostname=argos.indimail.org --x509-ca-file="" -a manny@example.com --password supersecret --mechanism SCRAM-SHA-256-PLUS --smtp --connect argos:587
 
+# Using a CRAM method
 $ swaks --to testuser@example.com --server localhost -port 587 --a CRAM-SHA1 -au manny@example.com -ap supersecret
 ```
 
-NOTE: SCRAM authentication has a design flaw. It doesn't have a mechanism to negotiate the SCRAM variant to use. The result of this is that one will be restricted to create users wth passwords supporing just one fixed variant. You can use either SCRAM-SHA-1 or SCRAM-SHA-256 and not both. See https://blog.josefsson.org/2021/06/08/whats-wrong-with-scram/. The other way is to break the unique user+domain combination for <u>indimail</u> table in the MySQL database and store passwords for all variants when you add/modify users. That would make password management having gargantuan complications and prone to password mismatch within the different variants. And what do you do if these armchair RFC writers come up with a new SCRAM variant? Ask the users to change passwords to support the new SCRAM variant?
+NOTE: SCRAM authentication has a design flaw. It doesn't have a mechanism to negotiate the SCRAM variant to use, the iteration count to use. The result of this is that one will be restricted to create users wth passwords supporing just one fixed variant and a fixed iteration count. You can use either SCRAM-SHA-1 or SCRAM-SHA-256 and not both. See https://blog.josefsson.org/2021/06/08/whats-wrong-with-scram/. The other way is to break the unique user+domain combination for <u>indimail</u> table in the MySQL database and store passwords for all variants when you add/modify users. That would make password management having gargantuan complications and prone to password mismatch within the different variants. And what do you do if these armchair RFC writers come up with a new SCRAM variant? Ask the users to change passwords to support the new SCRAM variant? And if you want to put yourself in a soup, imagine few users having a different iteration count!!!
 
 ## Enabling authentication methods for qmail-remote
 
 qmail-remote supports the same authentication mechanism that qmail-smtpd supports but as a client. It requires the user credentials to be present in the file <u>/etc/indimail/control/smtproutes</u> or the environment variable <b>SMTPROUTE</b>. As an example, let us use the same password for the user `manny` that we set above
 
 ```
-$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="CRAM-MD5" qmail-remote example.com testuser@example.com "" 10 manny@example.com </tmp/a
-rFrom: <testuser@example.com> RCPT: <manny@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+(
+ echo "From: manny@example.com"
+ echo "To: testuser@example.com"
+ echo "Subject: Test message"
+ echo "Date: $(date --rfc-email)"
+ echo
+ echo "Test message
+) > /tmp/mail.txt
+
+# use plain text password and authenticate using CRAM-MD5
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="CRAM-MD5" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1661621762 qp 126027
 
-$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com testuser@example.com "" 10 manny@example.com </tmp/a
-rFrom: <testuser@example.com> RCPT: <manny@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+# use plain text password and authenticate using CRAM-SHA-256 without channel binding
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1661621906 qp 126055
 
-$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256-PLUS" qmail-remote example.com testuser@example.com "" 10 testuser01@example.com </tmp/a
-rFrom: <testuser@example.com> RCPT: <manny@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+# use plain text password and authenticate using CRAM-SHA-256 with channel binding
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256-PLUS" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1667103629 qp 20543
 
-$ gsasl --no-cb -d --hostname=argos.indimail.org --x509-ca-file="" -a manny@example.com --password supersecret --mechanism SCRAM-SHA-256 --smtp --connect argos:587
+# use hex salted password and authenticate using CRAM-SHA-256 without channel binding
+$ env SALTED_PASSWORD=1 SMTPROUTE='example.com:127.0.0.1:587 manny@example.com a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1667103594 qp 20526
 ```
 
 If you are going to user <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>
