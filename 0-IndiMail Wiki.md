@@ -2899,20 +2899,29 @@ $ sudo chmod 600 remote_auth remote_auth.cdb
 $ env SALTED_PASSWORD=1 SMTPROUTE='example.com:127.0.0.1:587 /s' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1667151965 qp 136468
+```
 
+Here is an another example of doing the same thing as above, but using <b>ctrlenv</b>(8) to set environment variables based on an address. Here we create a cdb file ctrlenv.cdb for fast lookups.
+
+```
 # demonstrating ctrlenv
 $ cd /etc/indimail/control
-$ cat > ctrlenv <<EOF
-+manny@example.com:SALTED_PASSWORD=1,SMTPROUTE=example.com:127.0.0.1:587 /s,AUTH_SMTP=SCRAM-SHA-256:
+$ cat > ctrlenvdemo <<EOF
+=manny@example.com:SALTED_PASSWORD=1,SMTPROUTE=example.com:127.0.0.1:587 /s,AUTH_SMTP=SCRAM-SHA-256:
 .
 EOF
-$ sudo cdb-database ctrlenv
-$ sudo chown qmailr:root ctrlenv ctrlenv.cdb
-$ sudo chmod 600 ctrlenv ctrlenv.cdb
+$ sudo cdb-database ctrlenvdemo
+$ sudo chown qmailr:root ctrlenvdemo ctrlenvdemo.cdb
+$ sudo chmod 600 ctrlenvdemo ctrlenvdemo.cdb
 
-$ ctrlenv -f ctrlenv.cdb -a manny@example.com qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
+$ ctrlenv -f ctrlenvdemo.cdb -a manny@example.com qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1667189684 qp 67360
+
+# You need not use the file ctrlenvdemo.cdb. You can directly use the file ctrlenvdemo if you have very few records.
+$ ctrlenv -f ctrlenvdemo -a manny@example.com qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1667190974 qp 91502
 ```
 
 # Relay Mechanism in IndiMail
