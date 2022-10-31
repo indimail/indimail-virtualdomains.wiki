@@ -2855,26 +2855,29 @@ qmail-remote supports the same authentication mechanism that qmail-smtpd support
  echo "Subject: Test message"
  echo "Date: $(date --rfc-email)"
  echo
- echo "Test message
+ echo "Test message"
 ) > /tmp/mail.txt
 
+$ ls -l /tmp/mail.txt
+-rw-r--r-- 1 mbhangui mbhangui 123 Oct 31 09:55 /tmp/mail.txt
+
 # use plain text password and authenticate using CRAM-MD5
-$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="CRAM-MD5" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="CRAM-MD5" qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1661621762 qp 126027
 
 # use plain text password and authenticate using CRAM-SHA-256 without channel binding
-$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1661621906 qp 126055
 
 # use plain text password and authenticate using CRAM-SHA-256 with channel binding
-$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256-PLUS" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+$ env SMTPROUTE='example.com:127.0.0.1:587 manny@example.com supersecret' AUTH_SMTP="SCRAM-SHA-256-PLUS" qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1667103629 qp 20543
 
 # use hex salted password and authenticate using CRAM-SHA-256 without channel binding
-$ env SALTED_PASSWORD=1 SMTPROUTE='example.com:127.0.0.1:587 manny@example.com a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+$ env SALTED_PASSWORD=1 SMTPROUTE='example.com:127.0.0.1:587 manny@example.com a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1667103594 qp 20526
 ```
@@ -2882,6 +2885,8 @@ Remote host said: 250 ok 1667103594 qp 20526
 If you are going to use <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>. Instead of using <u>smtproutes</u> you can use the cdb file <u>remote_auth.cdb</u> to store credentials for authenticated smtp. This step involves using the program cdb-database to create remote\_auth.cdb.
 
 ```
+# demonstrating use of remote_auth.cdb for storing credentials for remote authenticated SMTP
+
 $ cd /etc/indimail/control
 $ cat > remote_auth <<EOF
 =manny@example.com:manny@example.com a8bac1a24c7aa2725630c9ab6813a631b366c79c6bc959bf344d3af8e685a375:
@@ -2891,9 +2896,23 @@ $ sudo cdb-database remote_auth
 $ sudo chown qmailr:root remote_auth remote_auth.cdb
 $ sudo chmod 600 remote_auth remote_auth.cdb
 
-$ env SALTED_PASSWORD=1 SMTPROUTE='example.com:127.0.0.1:587 /s' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 10 testuser@example.com </tmp/mail.txt
+$ env SALTED_PASSWORD=1 SMTPROUTE='example.com:127.0.0.1:587 /s' AUTH_SMTP="SCRAM-SHA-256" qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
 rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
 Remote host said: 250 ok 1667151965 qp 136468
+
+# demonstrating ctrlenv
+$ cd /etc/indimail/control
+$ cat > ctrlenv <<EOF
++manny@example.com:SALTED_PASSWORD=1,SMTPROUTE=example.com:127.0.0.1:587 /s,AUTH_SMTP=SCRAM-SHA-256:
+.
+EOF
+$ sudo cdb-database ctrlenv
+$ sudo chown qmailr:root ctrlenv ctrlenv.cdb
+$ sudo chmod 600 ctrlenv ctrlenv.cdb
+
+$ ctrlenv -f ctrlenv.cdb -a manny@example.com qmail-remote example.com manny@example.com "" 123 testuser@example.com </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1667189684 qp 67360
 ```
 
 # Relay Mechanism in IndiMail
