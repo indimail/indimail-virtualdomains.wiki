@@ -2882,7 +2882,7 @@ rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted mess
 Remote host said: 250 ok 1667103594 qp 20526
 ```
 
-If you are going to use <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>. Instead of using <u>smtproutes</u> you can use the cdb file <u>remote_auth.cdb</u> to store credentials for authenticated smtp. This step involves using the program cdb-database to create remote\_auth.cdb.
+If you are going to use <u>smtproutes</u> file to store user credentials, have the file owned by <b>qmailr</b> and permissions <b>0600</b>. Instead of using <u>smtproutes</u> you can use the cdb file <u>remote_auth.cdb</u> to store credentials for authenticated smtp. This step involves using the <b>cdb-database</b> program to create <u>remote_auth.cdb</u> from the text file <u>remote_auth</u>.
 
 ```
 # demonstrating use of remote_auth.cdb for storing credentials for remote authenticated SMTP
@@ -2901,7 +2901,7 @@ rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted mess
 Remote host said: 250 ok 1667151965 qp 136468
 ```
 
-Here is an another example of doing the same thing as above, but using <b>ctrlenv</b>(8) to set environment variables based on an address. Here we create a cdb file ctrlenv.cdb for fast lookups.
+Here is an another example of doing the same thing as above, but using <b>ctrlenv</b> program to set environment variables based on an address. Here we create a cdb file <u>ctrlenvdemo.cdb</u> for fast lookups using the <b>cdb-database</b> program.
 
 ```
 # demonstrating ctrlenv
