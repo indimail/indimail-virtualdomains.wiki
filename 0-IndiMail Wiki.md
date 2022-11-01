@@ -1769,7 +1769,7 @@ WARNING: For security, <b>qmail-local</b> replaces any dots in ext with colons b
 
 <b>qmail-send</b> has the ability to control delivery rates of jobs scheduled for delivery. Every queue can have a directory named <b>ratelimit</b> where you can store rate control definition for a domain. These rate control definition files can be created using the <b>drate</b> command. All you need to provide is a mathematical expression that defines your rate. e.g. 100/3600 means 100 emails per hour. This rate control works at the queue level. indimail-mta uses multiple queues. Each queue has its own delivery handled by by its own set of <b>todo-proc</b>, <b>qmail-send</b>, <b>qmail-lspawn</b>, <b>qmail-rspawn</b>, <b>qmail-clean</b> daemons. Enforcing rate control on such a queue has a practical problem of having to define rate control definition for each and every queue.
 
-To avoid the practical problem of rate limiting every queue, we can use a dedicated queue to handle rate controllled delivery. The default indimail installation creates a special queue named as <b>slowq</b> and uses a daemon <b>slowq-send</b> instead of <b>qmail-send</b> to process the <u>slowq</u> queue. This is done by calling <b>slowq-start<b> instead of <b>qscheduler</b> / <b>qmail-start</b>. <b>slowq-send</b> doesn't have its own <b>todo-proc</b> process. We don't require it as we aren't looking at high delivery rates for this queue. <b>slowq-start</b> is invoked using a supervised service in <u>/service/slowq</u>.
+To avoid the practical problem of rate limiting every queue, we can use a dedicated queue to handle rate controllled delivery. The default indimail installation creates a special queue named as <b>slowq</b> and uses a daemon <b>slowq-send</b> instead of <b>qmail-send</b> to process the <u>slowq</u> queue. This is done by calling <b>slowq-start</b> instead of <b>qscheduler</b> / <b>qmail-start</b>. <b>slowq-send</b> doesn't have its own <b>todo-proc</b> process. We don't require it as we aren't looking at high delivery rates for this queue. <b>slowq-start</b> is invoked using a supervised service in <u>/service/slowq</u>.
 
 To create this special slowq service for delivery rate control you can use svctool as below. This will also create the queue <u>/var/indimail/queue/slowq</u> and logs to be in <u>/var/log/svc/slowq/current</u>.
 
@@ -3021,17 +3021,19 @@ If you use the control file /etc/indimail/control/relaymailfrom, you should real
 
 IndiMail has a feature called **CHECKRECIPIENT** which allows indimail to check at SMTP, if the recipient to whom the mail is being addressed exists. It is always better to reject such users at SMTP rather than later during the actual delivery to the mailbox. Due to spam, in most of the cases, the Return Path will be forged or undeliverable. Hence you will be left with a condition where plenty of bounces will be left on your system, impacting the performance of your messaging system.
 
-**CHECKRECIPIENT** can be also be used to reject mails for inactive users, overquota users and users who do not have the privilege to receive mails. **CHECKRECIPIENT** can be enabled by setting the environment variable **CHECKRECIPIENT** to one of the following values
+**CHECKRECIPIENT** can also be used to reject mails for inactive users, overquota users and users who do not have the privilege to receive mails. **CHECKRECIPIENT** can be enabled by setting the environment variable **CHECKRECIPIENT** to one of the following values
 
 1. Reject the user if not present in IndiMail's MySQL database
-2. Reject the user if not present in IndiMail's MySQL database and recipients.cdb
-3. Reject user if not present in recipients.cdb
+2. Reject the user if not present in IndiMail's MySQL database and not found through <u>recipients</u> extension
+3. Reject user if not found through <u>recipients</u> extension
 
-You can selectively turn on **CHECKRECIPIENT** for selective domains by including those domains (prefixing the domain with '@' sign) in the control file /etc/indimail/control/chkrcptdomains.
+The recipients extension has been taken from [s/qmail](https://www.fehcom.de/sqmail/sqmail.html), an excellent modern replacement for qmail.
+
+You can selectively turn on **CHECKRECIPIENT** for selective domains by including those domains (prefixing the domain with '@' sign) in the control file <u>/etc/indimail/control/chkrcptdomains</u>.
 
 If the environment variable MAX\_RCPT\_ERRCOUNT is set <b>qmail-smtpd</b> will reject an email if in a SMTP session, the number of such recipients who do not exist, exceed MAX\_RCPT\_ERRCOUNT.
 
-**CHECKRECIPIENT** also causes the RCPT TO command to be delayed by 5 seconds for every non-existent recipient, to make harvesting of email addresses difficult.
+To make harvesting of email addresses difficult, **CHECKRECIPIENT** causes the RCPT TO command to be delayed by 5 seconds for every non-existent recipient.
 
 If you do not have large number of users
 
@@ -3043,6 +3045,63 @@ $ sudo /bin/bash
 # exit
 $
 ```
+
+indimail-mta allows you many ways to create addresses that will be served by the MTA. In many cases addresses that you will configure which will not be present in the MySQL database. Such addresses can be aliases, autoresponders, forwards, addresses using .qmail files, local users in /etc/passwd. The recipients extension allows you to create rules or databases to accept such addresses and reject all other non-existent addresses. The recipient extension uses the cotrol file <u>/etc/indimail/control/recipients</u>. This control file contains list of external resources providing acceptable, full-qualified envelope addresses ('RCPT TO: <recip@domain>') to be used for recipient verification during the SMTP session. The external sources can be either <b>fastforward</b> compliant cdbs including the envelope addresses, where the path to a cdb has to be referenced relative to <u>/etc/indimail directory</u> - or - <b>checkpassword</b> compatible Plugable Authentication Modules (PAM), receiving the envelope address on FD 3 as 'recip@domain\0\0\0' and returning '0' in case of success and '1' in case of failure. The use of a PAM is indicated with a delimiting '|' and it will be called with up to five additional parameters; while a cdb follows a ':', which can be omitted. The list of external sources is consulted line-by-line for each recipient envelope address until the first positive answer, or a final negative response is encountered. Which external source to be queried, depends on the domain part of the recipient envelope address specified on the left side of the <u>recipients</u> file, while the external resource is provided right from the delimiter.
+
+The address's domain part is evaluted in lower-case.
+
+	* An entry '@example.com' serves as exact match for the domain address
+	* An entry 'example.com' is used to match 'example.com' and in addition all subdomain addresses '*.example.com'; provided if present in <u>control/rcpthosts</u>.
+	* The entry '*' will match all domains for the respective lookup.
+	* Reversely, domains flagged as '!domain.com' are not queried and all recipients for this domain are accepted.
+	* Additionally, a '!*' can be used as wildcard for all domains not encountered before in <u>recipients</u> (passthrough).
+
+The <u>control/recipients</u> file is always constructed like `domain:cdb`, `domain|pam`, or simply `cdb`. Few examples are given below
+
+```
+!nocheck.com
+@mydomain.com:users/recipients.cdb
+example.com|ldap_pam ldapserver host port DN passwd
+*:control/fastforward.cdb
+*|ldap_pam otherserver
+!*
+```
+
+Here is how the above will work
+
+	* The first line allows all addresses for nocheck.com to be accepted without any query. 
+	* The second example will query all address for mydomain.com to be searched in <u>users/recipients.cdb</u>.
+	* The third example, ldap\_pam will be executed with the arguments following it and the email address written to descriptor 3. If <b>ldap_pam</b> exits 0, the address will be assumed to exist.
+	* In the fourth example, all addresses that do not match the first 3 lines will be searched in control/fastforward.cdb.
+	* In the fifth example, all addresses that don't match the first 4 lines, <b>ldap_pam</b> will be executed and the address sent on descriptor 3.
+	* The last line allows all non-matching addresses to passthrough and get accepted.
+
+A simple scheme would be to have your local domain as the line `@localdomain:users/recipients.cdb` in <u>control/recipients</u>. Then add any local users to <u>users/recipients</u> and rebuild the <u>users/recipients.cdb</u> database
+
+```
+qmail-cdb -r
+```
+
+You can use <b>test-recipients</b> to test your addresses in MySQL or through the <b>recipients</b> extension.
+
+```
+# test if manny@example.com is present in MySQL database
+# This will query the inlookup daemon which requires user
+# to have qmaild privileges. You can also use indimail user
+# provided the FIFO gets create with 0666 file mode
+
+$ sudo bash
+# setuidgid -g qmail qmaild test-recipients -s testuser01@example.com
+test-recipients: user found in MySQL
+# setuidgid -g indimail indimail env FIFO_MODE=0666 test-recipients -s testuser01@example.com
+test-recipients: user found in MySQL
+
+# test if manny@nocheck.com is allowed by the recipients extension
+$ test-recipient -r manny@nocheck.com
+test-recipient: user found in cdb
+```
+
+Once can use the script <b>make-recipients</b> to create a database for <b>recipients</b> extension.
 
 # SMTP Access List
 
@@ -3550,7 +3609,7 @@ Indimail's SPF implementation has been adapted from [SPF implementation for qmai
 	
 	You can also add mechanisms to trust known mail servers like backup MX servers, though I suggest that you should at least also use tcprules or envrules (to modify <b>SPFBEHAVIOR</b>).
 
-* <b>spfguess</b> You can specify a line with guess rules. Guess rules means: Rules that are used if the domain doesn't publish SPF rules. The local spfrules are always executed afterwards. It is suggested to use <i>a/24 mx/24 ptr</i>. This isn't needed but generally gives good results (for spam filters scoring Received-SPF lines). The filename can be overriden by <b>SPFGUESS\fR environment variable.
+* <b>spfguess</b> You can specify a line with guess rules. Guess rules means: Rules that are used if the domain doesn't publish SPF rules. The local spfrules are always executed afterwards. It is suggested to use <i>a/24 mx/24 ptr</i>. This isn't needed but generally gives good results (for spam filters scoring Received-SPF lines). The filename can be overriden by <b>SPFGUESS</b> environment variable.
 
 * <b>spfexp</b> You can override the default SPF explanation if you want. The explanation is the line returned to the SMTP sender when a mail is rejected at the SMTP level. You can use macro expansion. If a domain specifies its own explanation it is going to be used instead.
 
@@ -3558,7 +3617,7 @@ Indimail's SPF implementation has been adapted from [SPF implementation for qmai
 	
 		550 the expanded SPF explanation (#5.7.1)
 
-	If you want the macro expansion explained look at the SPF draft. The filename can be overriden by <b>SPFEXP\fR environment variable.
+	If you want the macro expansion explained look at the SPF draft. The filename can be overriden by <b>SPFEXP</b> environment variable.
 
 * spfipv6 You can turn on spf for ipv6 connections by setting to value 1 or 0 to disable. You can override this control file with environment variable <b>USE\_SPFIPV6</b>.
 
