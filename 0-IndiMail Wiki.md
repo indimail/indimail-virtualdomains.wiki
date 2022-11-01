@@ -3019,7 +3019,7 @@ If you use the control file /etc/indimail/control/relaymailfrom, you should real
 
 # CHECKRECIPIENT - Check Recipients during SMTP
 
-IndiMail has a feature called **CHECKRECIPIENT** which allows indimail to check at SMTP, if the recipient to whom the mail is being addressed exists. It is always better to reject such users at SMTP rather than later during the actual delivery to the mailbox. Due to spam, in most of the cases, the Return Path will be forged or undeliverable. Hence you will be left with a condition where plenty of bounces will be left on your system, impacting the performance of your messaging system.
+IndiMail has a feature called **CHECKRECIPIENT** which allows indimail to check at SMTP, if the recipient to whom the mail is being addressed exists. If an address doesn't exist, it is always better to reject such users at SMTP rather than later during the actual delivery to the mailbox. Due to spam, in most of the cases, the Return Path will be forged or undeliverable. Hence you will be left with a condition where plenty of bounces will be left on your system, impacting the performance of your messaging system.
 
 **CHECKRECIPIENT** can also be used to reject mails for inactive users, overquota users and users who do not have the privilege to receive mails. **CHECKRECIPIENT** can be enabled by setting the environment variable **CHECKRECIPIENT** to one of the following values
 
