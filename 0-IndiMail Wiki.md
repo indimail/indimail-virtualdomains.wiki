@@ -203,13 +203,13 @@ IndiMail is a messaging Platform comprising of multiple software packages includ
 
 [**indimail-auth**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-auth "indimail-auth")
 
-* [nssd - providing Name Service Switch](https://github.com/mbhangui/indimail-virtualdomains/tree/master/nssd-xi "nssd")
+* [nssd - providing Name Service Switch](https://github.com/mbhangui/indimail-virtualdomains/tree/master/nssd-x "nssd")
 * [pam-multi - PAM modules for flexible, configurable authentication methods](https://github.com/mbhangui/indimail-virtualdomains/tree/master/pam-multi-x "pam-multi")
 
 [**indimail-utils**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-utils "indimail-utils")
 
 * Utilities ([altermime](http://pldaniels.com/altermime/ "altermime"), [ripMIME](https://pldaniels.com/ripmime/ "ripmime"), [mpack](https://github.com/mbhangui/indimail-virtualdomains/tree/master/mpack-x "mpack"), [fortune](https://en.wikipedia.org/wiki/Fortune_\(Unix\ "fortune") and [flash](https://github.com/mbhangui/indimail-virtualdomains/tree/master/flash-x "flash"))
-* [logalert](https://github.com/mbhangui/indimail-virtualdomains/tree/master/logalert-0.3 "logalert")
+* [logalert](https://github.com/mbhangui/indimail-virtualdomains/tree/master/logalert-x "logalert")
 
 [**indimail-spamfilter**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/bogofilter-x "bogofilter")
 
@@ -217,13 +217,13 @@ IndiMail is a messaging Platform comprising of multiple software packages includ
 
 Core **IndiMail** consists of three main packages - [indimail-mta](https://github.com/mbhangui/indimail-mta "indimail-mta"), [indimail-virtualdomains](https://github.com/mbhangui/indimail-virtualdomains "indimail-virtualdomains") and [indimail-access](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-access "indimail-access")
 
-* **indimail-mta** is a re-engineered version of [qmail](http://cr.yp.to/qmail.html "qmail").  **indimail-mta** provides you a MTA with all the features and functionality of **[qmail](http://cr.yp.to/qmail.html "qmail")** plus many additional features. <b>indimail-mta</b> is an independent package. You can install it without requiring <b>indimail-virtualdomains</b> or <b>indimail-access</b>.
+* **indimail-mta** is a re-engineered version of [qmail](http://cr.yp.to/qmail.html "qmail"). **indimail-mta** provides you a MTA with all the features and functionality of **[qmail](http://cr.yp.to/qmail.html "qmail")** plus many additional features. <b>indimail-mta</b> is an independent package. You can install it without requiring <b>indimail-virtualdomains</b> or <b>indimail-access</b>.
 * **indimail-virtualdomains** provides you tools to create and manage multiple virtual domains with its own set of users, who can send and receive mails. <b>indimail-virtualdomains</b> is dependent on <b>indimail-mta</b> to function.
-* **indimail-access** provides you IMAP/POP3 protocols & fetchmail utility. It allows the users to access their emails delivered by <b>indimail-mta</b> locally on a host to users in /etc/passwd or to <b>virtual users</b> on a host (or multiple hosts) on the network having <b>virtual domains</b> created by <b>indimail-virtualdomains</b>.
+* **indimail-access** provides you IMAP/POP3 protocols using [courier-imap](https://www.courier-mta.org/imap/) & mail retrieval using [fetchmail](https://www.fetchmail.info/) program. It allows the users to access their emails delivered by <b>indimail-mta</b> locally on a host to users in /etc/passwd or to <b>virtual users</b> on a host (or multiple hosts) on the network having <b>virtual domains</b> created by <b>indimail-virtualdomains</b>. It is not a **MUST** that you have to install the indimail-access package. Since indimail-mta provides multiple authentication methods, protocols, PAM, NSS modules/plugins, you should be able to use your favourite IMAP/POP3 servier with indimail.
 
 This document will refer to **IndiMail** as a combined package of indimail-virtualdomains, indimail-mta & other packages namely indimail-access, indimail-auth, indimail-utils, indimail-spamfilter.
 
-When you install indimail-virtualdomains, a shared library from the package is dynamically loaded by indimail-mta to provide virtual domain support in indimail-mta, along with the ability to work with IMAP/POP3 retrieval daemons.
+When you install indimail-virtualdomains, a shared library from the package is dynamically loaded by indimail-mta to provide virtual domain support in indimail-mta, along with the ability to work with IMAP/POP3 retrieval daemons. The shared library is a file named <u>indimail.so</u> and is placed in your system directory for shared libraries (<u>/lib</u>, <u>/lib64</u>, etc).
 
 indimail-virtualdomains provides programs to manage multiple virtual domains on a single host. It allows extending any of the domains across multiple servers. With indimail-mta installed, two compoments - **qmail-rspawn**, **qmail-remote** can act as an SMTP router/interceptor. Both the components use a **MySQL** database to know the location of each and every user. Similarly, the Mail Delivery Agent (MDA) **vdelivermail** uses the same MySQL database, allowing it to re-route any email to any server where the user's mailbox is present. Additionally, indimail-virtualdomains provide **proxyimap** and **proxypop3** - proxies for IMAP and POP3 protocols, to retrieve the user's mailbox from any server. To deliver or retrieve any email, the user doesn't have to connect to any specific serer. This is a very powerful feature which allows IndiMail to provide native horizontal scalability. It knows the location of each and every user and can distribute or retrieve mails for any user residing on any server located anywhere on the network. If one uses IndiMail, one can simply add one more server and cater to more users without changing any configuration, software or hardware of existing servers. To add a server is so easy. You setup a new server, copy a file named <u>mcdinfo</u> from an existing server, add an entry to the <u>mcdinfo</u> file and run the <b>dbinfo</b> command and instantaly the new server becomes part of the existing cluster and all other hosts in the cluster become aware of the new server. To remove a server is also very easy. Just edit and remove entry for a host in the <u>mcdinfo</u> file on any host and run the <u>dbinfo</u> command.
 
@@ -231,9 +231,9 @@ Since the location of every user is known, the architecure does not force a file
 
 ![architecture](indimail_arch.png "IndiMail Architecture")
 
-IndiMail allows servers to be distributed anywhere geographically. This is useful especially if you have users at different parts of the globe. e.g. Your Brazil users can have their server located in Brazil, Bombay users in Bombay, Delhi users in Delhi. And yet when your Brazil users comes to Delhi for a visit, he or she can access all emails sitting in Delhi by accessing the Delhi server. IndiMail provides this distributed feature using proxies for SMTP, IMAP and POP3 protocols. The proxy servers run using [ucspi-tcp](https://cr.yp.to/ucspi-tcp.html "ucspi-tcp") and are by default configured under supervise. You can use any IMAP/POP3 server behind the proxy. You can extend the domain across multiple servers without using any kind of NAS storage.
+IndiMail allows servers to be distributed anywhere geographically. This is useful especially if you have users at different parts of the globe. e.g. Your Brazil users can have their server located in Brazil, Bombay users in Bombay, Delhi users in Delhi. And yet when your Brazil users comes to Delhi for a visit, he or she can access all emails sitting in Delhi by accessing the Delhi server. IndiMail provides this distributed feature using proxies for SMTP, IMAP and POP3 protocols. The proxy servers run using [ucspi-tcp](https://cr.yp.to/ucspi-tcp.html "ucspi-tcp") and are by default configured under supervise. You can use any IMAP/POP3 server behind the proxy. You can extend the domain across multiple servers without using any kind of NAS storage. Without something like indimail, to horizontally scale your email domain across multiple hosts, you will have to have your storage accessible on all hosts which do mail delivery or mail retrieval.
 
-The ability of IndiMail to know user's location also allows IndiMail to setup a heterogeneous messaging environment. If you have IndiMail, you can have a server running MS exchange, few servers running IBM Lotus Notes, and few servers running IndiMail and all using a single domain. A utility called 'hostcntrl' allows you to add foreign users to IndiMail's database.  This feature also allows you to migrate your users from a proprietary platform to IndiMail without causing downtime or disruption to existing users. In fact, this method has been used very successfully in migrating corporate users out of MS Exchange & IBM Lotus Notes to IndiMail without the end users realizing it.
+The ability of IndiMail to know user's location also allows IndiMail to setup a heterogeneous messaging environment. If you have IndiMail, you can have a server running MS exchange, few servers running IBM Lotus Notes, and few servers running IndiMail and all using a single domain. A utility called `hostcntrl` allows you to add foreign users to IndiMail's database. This feature also allows you to migrate your users from a proprietary platform to IndiMail without causing downtime or disruption to existing users. In fact, this method has been used very successfully in migrating corporate users out of MS Exchange & IBM Lotus Notes to IndiMail without the end users realizing it.
 
 To migrate from an existing proprietary mail server like MS Exchange requires 5 steps.
 
@@ -243,19 +243,19 @@ To migrate from an existing proprietary mail server like MS Exchange requires 5 
 4. Modify your user's mail configuration to use SMTP, IMAP Proxy, POP3 Proxy ports on the IndiMail server (**proxypop3**, **proxyimap**)
 5. Change the MX to point to the indimail-mta server.
 
-IndiMail is highly configurable. No hard-coded directories of qmail like /var/qmail/control or /var/qmail/queue. All directories are configurable at run time. IndiMail has multiple queues and the queue destination directories are also configurable. You can have one IndiMail installation cater to multiple instances having different properties / configuration.  To set up a new IndiMail instance requires you to just set few environment variables. Unlike qmail/netqmail, IndiMail doesn't force you to recompile each time you require a new instance.  Multiple queues eliminates what is known as ['the silly qmail syndrome'](https://qmail.jms1.net/silly-qmail.shtml "silly-qmail-syndrome") and gives IndiMail the capability to perform better than a stock qmail installation. IndiMail's multiple queue architecture allows it to achieve tremendous inject rates using commodity hardware as can be read [here](http://groups.google.co.in/group/indimail/browse_thread/thread/f9e0b6214d88ca6d#). You can see a pictorial representation of the queue as well as read the [indimail-mta INTERNALS](#indimail-mta-internals).
+IndiMail is highly configurable. No hard-coded directories of qmail like /var/qmail/control or /var/qmail/queue. All directories are configurable at run time. IndiMail has multiple queues and the queue destination directories are also configurable. You can have one IndiMail installation cater to multiple instances having different properties / configuration. To set up a new IndiMail instance requires you to just set few environment variables. Unlike qmail/netqmail, IndiMail doesn't force you to recompile each time you require a new instance. Multiple queues help you to distribute your IO load across multiple disks at software level. On older filesystems which have performance issues with large number of files in a single directory, the multi-queue property eliminates what is known as ['the silly qmail syndrome'](https://qmail.jms1.net/silly-qmail.shtml "silly-qmail-syndrome") and gives IndiMail the capability to perform better than a stock qmail installation. IndiMail's multiple queue architecture allows it to achieve tremendous inject rates using commodity hardware as can be read [here](http://groups.google.co.in/group/indimail/browse_thread/thread/f9e0b6214d88ca6d#). On a modern filesystem like [EXT4](https://en.wikipedia.org/wiki/Ext4), [ZFS](https://en.wikipedia.org/wiki/ZFS), [BTRFS](https://en.wikipedia.org/wiki/Btrfs), [XFS](https://en.wikipedia.org/wiki/XFS) you can do good with just a single queue. You can see a pictorial representation of the queue as well as read the [indimail-mta INTERNALS](#indimail-mta-internals).
 
 IndiMail is a pure messaging solution. It does not provide calendars, todo lists, address books, meeting requests and a web mail front-end. However, you can use [RoundCubemail](https://roundcube.net/ "RoundCubemail") or any web mail front-end that works with IMAP or POP3 protocol with IndiMail. If you decide to install [RoundCubemail](https://roundcube.net/ "RoundCubemail"), you can install the **ircube** package from the IndiMail's DNF/YUM/Debian [Repository](https://build.opensuse.org/package/show/home:indimail/ircube "ircube") to have a fully functional web mail front-end. The ircube package provides plugins for Rouncube Mail to manage your passwords, vacation and SPAM filters.
 
 IndiMail administrators can use a web administration tool called **iwebadmin**. It can be installed from source from [here](https://github.com/mbhangui/indimail-virtualdomains/tree/master/iwebadmin-x "iwebadmin") or from the [DNF/YUM/Debian Repository](https://build.opensuse.org/package/show/home:indimail/iwebadmin "iwebadmin Repository") on the openSUSE build Service.
 
-IndiMail comes with a power tcl/tk administration client called [**indium**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indium-1.1 "indium"). It can be installed from source from [here](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indium-1.1 "indium") or from the [DNF/YUM/Debian Repository](https://build.opensuse.org/package/show/home:indimail/indium "indium repository") on the openSUSE Build Service.
+IndiMail comes with a tcl/tk administration client called [**indium**](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indium-x "indium"). It can be installed from source from [here](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indium-x "indium") or from the [DNF/YUM/Debian Repository](https://build.opensuse.org/package/show/home:indimail/indium "indium repository") on the openSUSE Build Service.
 
 To install IndiMail you can take the help of the following documents in the [indimail-x/doc subdirectory](https://github.com/mbhangui/indimail-virtualdomains/tree/master/indimail-x/doc "Documents Subdirectory") of [indimail-virtualdomains](https://github.com/mbhangui/indimail-virtualdomains "indimail-virtualdomains") github repository. You can also jump to the section [Installing Indimail using DNF/YUM/APT Repository](#installing-indimail-using-dnfyumapt-repository) towards the bottom of this document.
 
 File | Description
------ | --------------------
-README-indimail.md|Introduction to IndiMail (this file)
+---- | --------------------
+README-indimail.md|Introduction to IndiMail (this file which is also available as a wiki)
 [INSTALL-indimail.md](https://github.com/mbhangui/indimail-virtualdomains/blob/master/.github/INSTALL-indimail.md)|Detailed Source Installation Instructions. A simpler version is [this](https://github.com/mbhangui/indimail-virtualdomains/blob/master/README.md)
 [INSTALL-RPM.md](https://github.com/mbhangui/indimail-virtualdomains/blob/master/.github/INSTALL-RPM.md)|Install Instructions using RPM
 [INSTALL-MYSQL.md](https://github.com/mbhangui/indimail-virtualdomains/blob/master/.github/INSTALL-MYSQL.md)|MySQL specific Installation Instructions
@@ -263,17 +263,23 @@ README-indimail.md|Introduction to IndiMail (this file)
 [Quick-INSTALL.md](https://github.com/mbhangui/indimail-virtualdomains/blob/master/.github/Quick-INSTALL.md)|A minimal documentation on Installation/Configuration
 [Man Pages](https://github.com/mbhangui/indimail-virtualdomains/wiki/1-Man-Pages)|Link to Man Pages for all General commands, administrative commands, file formats, APIs and Miscelleneous topics
 
-If you have enough experience on your belt you can dive into this [document](https://github.com/mbhangui/indimail-virtualdomains/blob/master/README.md "README").
+If you desire to do a full source installation and have enough experience on your belt, you can dive into this [document](https://github.com/mbhangui/indimail-virtualdomains/blob/master/README.md "README").
 
-Once you have installed IndiMail, you will find all man pages in /usr/share/man and documents in /usr/share/indimail/doc. You can do man indimail to get started with understanding IndiMail.
+Once you have installed IndiMail, you will find all man pages in /usr/share/man and documents in /usr/share/indimail/doc. You can do read the man page for indimail-mta, indimail in section 7 of man pages, to get started with understanding IndiMail.
+
+```
+$ man indimail-mta
+$ man indimail
+$ man indimail-control
+```
 
 #DISCLAIMER
 
-There is no warranty implied or otherwise with this package. I believe in OpenSource Philosophy and this is an attempt to give back to the OpenSource community. However, I welcome anyone who can provide some assistance for building few missing features (building new features, testing and documentation).
+There is no warranty implied or otherwise with this package. I believe in OpenSource Philosophy and this is an attempt to give back to the OpenSource community. I welcome anyone who can report bugs or provide some assistance for building few missing features (building new features, testing and documentation).
 
 # LICENSING
 
-IndiMail uses GPLv3 License. See file [LICENSE](https://github.com/mbhangui/indimail-virtualdomains/blob/master/LICENSE "GPLv3"). Additional licenses (if any) may be found in subfolder of each component that IndiMail uses.
+IndiMail uses GPLv3 License. See file [LICENSE](https://github.com/mbhangui/indimail-virtualdomains/blob/master/LICENSE "GPLv3"). Additional licenses (if any) may be found in subfolder of each component that IndiMail uses. If you need some other license for your use, let me know.
 
 # TERMINOLOGY used for commands
 
@@ -288,15 +294,18 @@ $ sudo command - command requires root privilege to run. sudo was used to gain r
 Here's the data flow in the indimail-mta suite:
 
 ```
- qmail-smtpd ----> qmail-queue or qmail-multi ---> todo-proc
-               /                                  /   \
+ qmail-smtpd ----> qmail-queue, qmail-multi   ---> todo-proc
+               /    or qmail-queue clients        /   \
 qmail-inject _/                                  /     \___ qmail-clean
                               __________________/
                              |
                              |       .--> qmail-rspawn ---> qmail-remote
                        qmail-send -->.
                                      .--> qmail-lspawn ---> qmail-local
+
 ```
+
+As a minimum, you an go through the following online man pages - [qmail-smtpd](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8), [qmail-inject](https://github.com/mbhangui/indimail-mta/wiki/qmail-inject.8), [sendmail](https://github.com/mbhangui/indimail-mta/wiki/isendmail.8), [qmail-queue](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue.8), [qmail-multi](https://github.com/mbhangui/indimail-mta/wiki/qmail-multi.8), [qmail-queue-clients](https://github.com/mbhangui/indimail-mta/wiki/qmail-queue-clients.7), [qmail-internals](https://github.com/mbhangui/indimail-mta/wiki/qmail-internals.8), [qmail-send](https://github.com/mbhangui/indimail-mta/wiki/qmail-send.8), [todo-proc](https://github.com/mbhangui/indimail-mta/wiki/todo-proc.8), [qmail-lspawn](https://github.com/mbhangui/indimail-mta/wiki/qmail-lspawn.8), [qmail-local](https://github.com/mbhangui/indimail-mta/wiki/qmail-local.8), [qmail-rspawn](https://github.com/mbhangui/indimail-mta/wiki/qmail-rspawn.8), [qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8), [dot-qmail](https://github.com/mbhangui/indimail-mta/wiki/dot-qmail.5), [qmail-clean](https://github.com/mbhangui/indimail-mta/wiki/qmail-clean.8), [qscheduler](https://github.com/mbhangui/indimail-mta/wiki/qscheduler.8) and [indimail-control](https://github.com/mbhangui/indimail-mta/wiki/indimail-control.5).
 
 The diagram below shows how <b>qmail-multi</b>(8) and <b>qmail-queue</b>(8) works ![qmail-multi](qmail_multi.png)
 
@@ -349,7 +358,7 @@ Guarantee: If queueX/mess/<u>inode</u> exists, it has inode number <u>inode</u>.
 *   Received: indimail-mta queue 37166 by host argos.indimail.org (invoked by uid 555); Sat, 22 Oct 2022 00:25:24 +0530
 *   Received: indimail-mta queue 37166 by host argos.indimail.org (invoked by uid xxx); Sat, 22 Oct 2022 16:40:55 +0530
 *   Received: indimail-mta queue 37166 by host argos.indimail.org (invoked from network ::1, by uid 1024); Sat, 22 Oct 2022 13:59:50 +0530
-* 	Received: indimail-mta queue 37166 by host argos.indimail.org (invoked for bounce); 26 Sep 1995 04:46:54 -0000
+*   Received: indimail-mta queue 37166 by host argos.indimail.org (invoked for bounce); 26 Sep 1995 04:46:54 -0000
 *   Received: indimail-virtual 37166 by host argos.indimail.org (invoked by uid 555); Sat Oct 22 00:25:51 2022
 *   Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with (TLSv1.3 TLS_AES_256_GCM_SHA384 encrypted) ESMTPSA; Sat, 22 Oct 2022 00:25:24 +0530
 *   Received: indimail-mta qmtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with (TLSv1.3 TLS_AES_256_GCM_SHA384 encrypted) ESMTPSA; Sat, 22 Oct 2022 00:25:24 +0530
@@ -359,25 +368,25 @@ Guarantee: If queueX/mess/<u>inode</u> exists, it has inode number <u>inode</u>.
 
 where:
 
-* 	37166 is <b>qmail-queue</b>'s process ID.
-* 	invoked by alias means <b>qmail-queue</b> was invoked by a process with uid of alias user. This will be through <b>qmail-local</b> reading & processing a dot-qmail file
-* 	invoked by uid xxx <b>qmail-queue</b> was invoked by a process with uid of xxx. This will be through <b>qmail-inject</b>, <b>sendmail</b> or any user run program that calls <b>qmail-queue</b>. The uid of the user is xxx. When the uid is 555, it will be delivery to a virtual domain address.
-* 	invoked from network means <b>qmail-queue</b> was invoked by user qmaild received from ::1. This means the mail was sent using SMTP by connecting to the IP ::1.
-* 	invoked from bounce means that this was a bounce generated by <b>qmail-send</b> running under uid qmails
-*   Received: indimail-virtual 37166 by host argos.indimail.org (invoked by uid 555). This is the Received line put by <b>vdelivermail</b> delivering to a virtual domain address.
-*   Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with (TLSv1.3 TLS_AES_256_GCM_SHA384 encrypted) ESMTPSA - This is the Received line put by <b>qmail-smtpd</b> which tells the HELO argument was argos.indimail.org, using encrypted channel with TLSv1.3 and TLS_AES_256_GCM_SHA384 cipher. Also this was an authenticated SMTP session using the account testuser01@example.com
-* 	26 Sep 1995 04:46:54 -OOOO is the time and date at which <b>qmail-queue</b> created the message.
+* 37166 is <b>qmail-queue</b>'s process ID.
+* invoked by alias means <b>qmail-queue</b> was invoked by a process with uid of alias user. This will be through <b>qmail-local</b> reading & processing a dot-qmail file
+* invoked by uid xxx <b>qmail-queue</b> was invoked by a process with uid of xxx. This will be through <b>qmail-inject</b>, <b>sendmail</b> or any user run program that calls <b>qmail-queue</b>. The uid of the user is xxx. When the uid is 555, it will be delivery to a virtual domain address.
+* invoked from network means <b>qmail-queue</b> was invoked by user qmaild received from ::1. This means the mail was sent using SMTP by connecting to the IP ::1.
+* invoked from bounce means that this was a bounce generated by <b>qmail-send</b> running under uid qmails
+* Received: indimail-virtual 37166 by host argos.indimail.org (invoked by uid 555). This is the Received line put by <b>vdelivermail</b> delivering to a virtual domain address.
+* Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with (TLSv1.3 TLS_AES_256_GCM_SHA384 encrypted) ESMTPSA - This is the Received line put by <b>qmail-smtpd</b> which tells the HELO argument was argos.indimail.org, using encrypted channel with TLSv1.3 and TLS_AES_256_GCM_SHA384 cipher. Also this was an authenticated SMTP session using the account testuser01@example.com
+* 26 Sep 1995 04:46:54 -OOOO is the time and date at which <b>qmail-queue</b> created the message.
 
 <b>qmail-queue</b> places a messages in the queue in four stages:
 
-1. 	To add a message to the queue, <b>qmail-queue</b> first creates a file in a separate directory, queueX/pid, with a unique name. The filesystem assigns that file a unique inode number. <b>qmail-queue</b> looks at that number, say 3016451. By the guarantee above, message 3016451 must be in state S1.
-2. 	The queueX/pid file is renamed to queueX/mess/split/<u>inode</u>, and the message is written to the file, moving to state S2. Here split is the remainder left from dividing inode number by the compile time conf-split value. For example, if inode is 3016451 and conf-split is the default, 151, then split is 75 (3016451 divided by 151 is 19976 which gives a remainder of (3016451 - 19976 * 151) = 75)
-3.	The file queueX/intd/<u>inode</u> is created and the envelope is written to it in the form
+1. To add a message to the queue, <b>qmail-queue</b> first creates a file in a separate directory, queueX/pid, with a unique name. The filesystem assigns that file a unique inode number. <b>qmail-queue</b> looks at that number, say 3016451. By the guarantee above, message 3016451 must be in state S1.
+2. The queueX/pid file is renamed to queueX/mess/split/<u>inode</u>, and the message is written to the file, moving to state S2. Here split is the remainder left from dividing inode number by the compile time conf-split value. For example, if inode is 3016451 and conf-split is the default, 151, then split is 75 (3016451 divided by 151 is 19976 which gives a remainder of (3016451 - 19976 * 151) = 75)
+3. The file queueX/intd/<u>inode</u> is created and the envelope is written to it in the form
 
 	`u1011\0p28966\0Ftuser@example.com\0Tuser1@a.com\0Tuser2@b.com\0`
 
 	It means the above message was sent by user tuser@example.com with uid 1011, process ID 28966 to two users <u>user1@a.com</u>, <u>user2@b.com</u>. At this point, we have moved to state S3
-4.	queueX/todo/<u>inode</u> is linked to queueX/intd/<u>inode</u>, moving the state to S4. At this instant, message has been successfully queued for further classification into local or remoe delivery by <b>todo-proc</b>. After classification, <b>todo-proc</b> communicates the inode number to <b>qmail-send</b>for delivery.
+4. queueX/todo/<u>inode</u> is linked to queueX/intd/<u>inode</u>, moving the state to S4. At this instant, message has been successfully queued for further classification into local or remoe delivery by <b>todo-proc</b>. After classification, <b>todo-proc</b> communicates the inode number to <b>qmail-send</b>for delivery.
 
 At the moment queueX/todo/<u>inode</u> is created, the message has been queued. <b>qmail-send</b> eventually (within 25 minutes notices the new message, but to speed things up, <b>qmail-queue</b> writes a single byte to lock/trigger, a named pipe that <b>qmail-send</b> watches. When trigger contains readable data, qmail- send is awakened, empties trigger, and scans the todo directory.
 
@@ -387,11 +396,11 @@ Once a message is deposited in one of the indimail's queues, it will be sent by 
 
 ### qscheduler, qmail-start, slowq-start, qmta-send
 
-<b>qscheduler</b> invokes multiple instances of <b>qmail-start</b> to invoke <b>qmail-send</b>, <b>todo-proc</b>, <b>qmail-lspawn</b>, <b>qmail-rspawn</b>, and <b>qmail-clean</b>, under the proper uids and gids for multiple queues. It starts multiple instances of <b>qmail-send</b>, <b>todo-proc</b>, <b>qmail-lspawn</b>, <b>qmail-rspawn</b> and <b>qmail-clean</b>. The number of instances it runs is defined by the environment variable <b>QUEUE\_COUNT</b>. For each instance the queue is defined by <b>qscheduler</b> by setting the environment variable <b>QUEUEDIR</b>. A queue is defined by the integers defined by environment variables <b>QUEUE\_START</b> and <b>QUEUE\_COUNT</b> as described in section [IndiMail Queue Mechanism](#indimail-queue-mechanism). <b>qscheduler</b> also monitors <b>qmail-send</b> and <b>todo-proc</b> and restart them if they go down. Apart from having a fixed number of queues defined by <b>QUEUE\_COUNT</b>, <b>qscheduler</b> can set the number of queues dynamically based on queue load. The dynamic queue option can be set by passing \-d option to <b>qscheduler</b>
+<b>qscheduler</b> invokes multiple instances of <b>qmail-start</b> to invoke <b>qmail-send</b>, <b>todo-proc</b>, <b>qmail-lspawn</b>, <b>qmail-rspawn</b>, and <b>qmail-clean</b> under the proper uids and gids for each of the multiple queues. The number of instances it runs is defined by the environment variable <b>QUEUE\_COUNT</b>. For each instance the queue is defined by <b>qscheduler</b> by setting the environment variable <b>QUEUEDIR</b>. A queue is defined by the integers defined by environment variables <b>QUEUE\_START</b> and <b>QUEUE\_COUNT</b> as described in section [IndiMail Queue Mechanism](#indimail-queue-mechanism). <b>qscheduler</b> also monitors <b>qmail-send</b> and <b>todo-proc</b> and restart them if they go down. Apart from having a fixed number of queues defined by <b>QUEUE\_COUNT</b>, <b>qscheduler</b> can set the number of queues dynamically based on queue load. The dynamic queue option can be set by passing \-d option to <b>qscheduler</b>
 
 <b>qmail-start</b> invokes <b>qmail-send</b>, <b>todo-proc</b>, <b>qmail-lspawn</b>, <b>qmail-rspawn</b>, and <b>qmail-clean</b>, under the proper uids and gids for a single queue. These five daemons cooperate to deliver messages from the queue. <b>qmail-start</b> should be used if you desire to run only one queue. For running multiple parallel queues run <b>qscheduler</b>.
 
-<b>slowq-start</b> invokes <b>slowq-send</b>, <b>qmail-lspawn></b>, <b>qmail-rspawn</b>, and <b>qmail-clean</b>, under the proper uids and gids for a single queue. <b>slowq-send</b> is a special daemon that does the work of both <b>todo-proc</b> and <b>qmail-send</b> but handles a single, special queue named <u>slowq</u>. It also has an inbuilt dedicated todo processor and doesn't require a seperate <b>todo-proc</b> process.  These four daemons cooperate to deliver messages from the queue with control on the delivery rates. We will talk about this in the chapter [Controlling Delivery Rates](#controlling-delivery-rates).
+<b>slowq-start</b> invokes <b>slowq-send</b>, <b>qmail-lspawn></b>, <b>qmail-rspawn</b>, and <b>qmail-clean</b>, under the proper uids and gids for a single queue. <b>slowq-send</b> is a special daemon that does the work of both <b>todo-proc</b> and <b>qmail-send</b> but handles a single, special queue named <u>slowq</u>. It also has an inbuilt dedicated todo processor and doesn't require a seperate <b>todo-proc</b> process. These four daemons cooperate to deliver messages from the queue with control on the delivery rates. We will talk about this in the chapter [Controlling Delivery Rates](#controlling-delivery-rates).
 
 <b>qmta-send</b> does the work of <b>todo-proc</b>, <b>qmail-send</b>, <b>qmail-lspawn</b>, <b>qmail-rspawn</b> and <b>qmail-clean</b> in a single daemon. It handles a single special queue named <u>qmta</u>. You can use <b>qmta-send</b> instead of <b>todo-proc</b>/<b>qmail-send</b> for small systems which have negligible or sporadic mail traffic. Single Board Computers are an excellent fit for <b>qmta-send</b>. <b>qmta-send</b> can be started on the command line, in RC scripts or in cron/shell scripts. It can be invoked to do just one time delivery without running as a daemon. It can also be enabled to start at boot by enabling <b>qmta-service</b> <b>systemd.unit(5)</b> configuration using the <b>systemctl(1)</b> command. You can learn more about <b>qmta-send</b> in the chapter [qmta - Using a minimal standalone qmta-send MTA](#qmta---using-a-minimal-standalone-qmta-send-mta)
 
@@ -411,12 +420,12 @@ Once a message has been queued, <b>todo-proc</b> must decide which recipients ar
 
 <b>todo-proc</b> does the preprocessing and like queuing, this is done in stages:
 
-1. 	When <b>todo-proc</b> notices queueX/todo/<u>inode</u>, it knows that the message <u>inode</u> is in S4. <b>todo-proc</b> deletes queueX/info/split/<u>inode</u>, queueX/local/split/<u>inode</u>, and queueX/remote/split/<u>inode</u>, if they exist. Then it reads through queueX/todo/<u>inode</u>.
-2. 	A new queueX/info/split/inode is created, containing the envelope sender address.
-3. 	If the message has local recipients, they're added to queueX/local/split/<u>inode</u>.
-4. 	If the message has remote recipients, they're added to queueX/remote/split/<u>inode</u>.
-5. 	queueX/intd/<u>inode</u> is deleted. The message is still in S4 at this point.
-6. 	queueX/todo/<u>inode</u> is deleted, moving to stage S5. At this instant the message has been succcesfully preprocessed. Recipients are considered local if the domain is listed in control/locals or the entire recipient or domain is listed in control/virtualdomains. If the recipient is virtual, the local part ofthe address is rewritten as specified in virtualdomains.
+1. When <b>todo-proc</b> notices queueX/todo/<u>inode</u>, it knows that the message <u>inode</u> is in S4. <b>todo-proc</b> deletes queueX/info/split/<u>inode</u>, queueX/local/split/<u>inode</u>, and queueX/remote/split/<u>inode</u>, if they exist. Then it reads through queueX/todo/<u>inode</u>.
+2. A new queueX/info/split/inode is created, containing the envelope sender address.
+3. If the message has local recipients, they're added to queueX/local/split/<u>inode</u>.
+4. If the message has remote recipients, they're added to queueX/remote/split/<u>inode</u>.
+5. queueX/intd/<u>inode</u> is deleted. The message is still in S4 at this point.
+6. queueX/todo/<u>inode</u> is deleted, moving to stage S5. At this instant the message has been succcesfully preprocessed. Recipients are considered local if the domain is listed in control/locals or the entire recipient or domain is listed in control/virtualdomains. If the recipient is virtual, the local part ofthe address is rewritten as specified in virtualdomains.
 
 #### Delivery
 
@@ -426,8 +435,8 @@ Messages at S5 are handled as follows. Initially, all recipients in queueX/local
 
 <b>qmail-send</b> may handle queueX/bounce/split/<u>inode</u> at any time, as follows: it
 
-1. 	injects a new bounce message, created from queueX/bounce/split/<u>inode</u> and queueX/mess/split/<u>inode</u>;
-2. 	deletes queueX/bounce/split/<u>inode</u>.
+1. injects a new bounce message, created from queueX/bounce/split/<u>inode</u> and queueX/mess/split/<u>inode</u>;
+2. deletes queueX/bounce/split/<u>inode</u>.
 
 When all addresses in queueX/local/split/<u>inode</u> are DONE, <b>qmail-send</b> deletes queueX/local/split/<u>inode</u>. Same for queueX/remote/split/<u>inode</u>. 
 
@@ -611,9 +620,9 @@ Attempt ======= after =======      == delay until next =
 
 When both queueX/local/split/<u>inode</u> and queueX/remote/split/<u>inode</u> have been removed, the message is dequeued by:
 
-1. 	Processing queueX/bounce/split/<u>inode</u>, if it exists.
-2. 	Deleting queueX/info/split/<u>inode</u>.
-3. 	Deleting queueX/mess/split/<u>inode</u>.
+1. Processing queueX/bounce/split/<u>inode</u>, if it exists.
+2. Deleting queueX/info/split/<u>inode</u>.
+3. Deleting queueX/mess/split/<u>inode</u>.
 
 Partially queued and partially dequeued messages left when a system crash interrupts <b>qmail-queue</b> or <b>qmail-send</b> are deleted by <b>qmail-send</b> using <b>qmail-clean</b>, another long-running daemon started by <b>qmail-start</b>. Messages with a queueX/mess/split/<u>inode</u> file and possibly an queueX/intd/<u>inode</u> but no todo, info, local, remote, or bounce, are safe to delete after 36 hours because <b>qmail-queue</b> kills itself after 24 hours. Similarly, files in the pid directory more than 36 hours old are also deleted.
 
@@ -910,7 +919,7 @@ You can automate the above service creation for systemd by running the initsvc(1
 
 ```
 # /usr/sbin/initsvc -on  (to enable indimail service)
-# /usr/sbin/initsvc -off   (to disable indimail service)
+# /usr/sbin/initsvc -off (to disable indimail service)
 ```
 
 You can now also query the status of the running IndiMail service by using the systemctl command
@@ -2325,7 +2334,7 @@ If you want to setup a SMTP service, you can setup mini-smtpd service. In case y
 
 ```
 sudo ./svctool --smtp=25 --servicedir=/service --skipsend --no-multi \
-	--qmailqueue=/usr/sbin/qmail-qmqpc --qmailsmtpd=/usr/sbin/mini-smtpd \
+    --qmailqueue=/usr/sbin/qmail-qmqpc --qmailsmtpd=/usr/sbin/mini-smtpd \
     --cntrldir=control --localip=0 --maxdaemons=20 --maxperip=5 \
     --memory=104857600 --min-free=52428800 \
     --rbl=-rzen.spamhaus.org --rbl=-rdnsbl-1.uceprotect.net
@@ -2351,7 +2360,7 @@ Install qmta (you can use yum / dnf / apt-get depending on your distribution)
 
 $ apt-get update && apt-get install qmta
 Reading package lists... Done
-Building dependency tree       
+Building dependency tree
 Reading state information... Done
 The following additional packages will be installed:
   libqmail libsrs2
@@ -2432,7 +2441,7 @@ Just like for indimail-mini installation, If you want to setup a SMTP service, y
 
 ```
 sudo ./svctool --smtp=25 --servicedir=/service --skipsend --no-multi \
-	--qmailqueue=/usr/sbin/qmail-qmqpc --qmailsmtpd=/usr/sbin/mini-smtpd \
+    --qmailqueue=/usr/sbin/qmail-qmqpc --qmailsmtpd=/usr/sbin/mini-smtpd \
     --cntrldir=control --localip=0 --maxdaemons=20 --maxperip=5 \
     --memory=104857600 --min-free=52428800 \
     --rbl=-rzen.spamhaus.org --rbl=-rdnsbl-1.uceprotect.net
@@ -3187,7 +3196,13 @@ MYSQL> values ('testuser@example.com');
 
 If you have all the 3 versions of control files existing, IndiMail will first do a cdb lookup, followed by MySQL lookup and finally look into the plain text control file.
 
-Version 1.7.4 of indiMail and above comes with a utility named **qmail-sql** which allows you to create the MySQL table and also insert values from command line or convert an existing plain text version to MySQL.
+Version 1.7.4 of indiMail and above comes with a utility named **qmail-sql** which allows you to create the MySQL table and also insert values from command line or convert an existing plain text version to MySQL. The below command will create a file <u>badmailfrom.sql</u> in <u>/etc/indimail/control</u> directory and table named <b>bmf</b> in MySQL
+
+```
+qmail-sql -s localhost -u indimail -p ssh-1.5- -d indimail -t bmf badmailfrom
+```
+
+Support for control files in MySQL support gets enabled by configuring the control file <u>mysql_lib</u> in <u>/etc/indimail/control</u> directory. This file should contain the full path to the MySQL shared library. e.g. `/usr/lib64/mysql/libmysqlclient.so.21.2.30`. The command `svctool --fixsharedlibs` updates this file. In case you are not using indimail-virtualdomains or do not have MySQL server installed or do not want MySQL to be installed, you can choose to not have the <u>mysql_lib</u> control file.
 
 # Inlookup database connection pooling service
 
@@ -5388,7 +5403,7 @@ The matrix room and libera.chat channel have been bridged so joining either one 
 
 There are four Mailing Lists for IndiMail
 
-1. indimail-support  - You can subscribe for Support [here](https://lists.sourceforge.net/lists/listinfo/indimail-support "Support"). You can mail [indimail-support](mailto:indimail-support@lists.sourceforge.net) for support Old discussions can be seen [here](https://sourceforge.net/mailarchive/forum.php?forum_name=indimail-support)
+1. indimail-support - You can subscribe for Support [here](https://lists.sourceforge.net/lists/listinfo/indimail-support "Support"). You can mail [indimail-support](mailto:indimail-support@lists.sourceforge.net) for support Old discussions can be seen [here](https://sourceforge.net/mailarchive/forum.php?forum_name=indimail-support)
 2. indimail-devel - You can subscribe [here](https://lists.sourceforge.net/lists/listinfo/indimail-devel "Devel Support"). You can mail [indimail-devel](mailto:indimail-devel@lists.sourceforge.net) for development activities. Old discussions can be seen [here]
 (https://sourceforge.net/mailarchive/forum.php?forum_name=indimail-devel)
 3. indimail-announce - This is only meant for announcement of New Releases or patches. You can subscribe [here](http://groups.google.com/group/indimail "Announce")
@@ -5673,7 +5688,7 @@ Some of the features available in this package
 38. Can work with external virus scanners (QHPSI, or Len Budney's qscanq)
 39. qmail-queue custom error patch by Flavio Curti <fcu-software at no-way.org>
 40. Domainkey-Signature, DKIM-Signature with ADSP/SSP
-41. Greylisting Capability -  [Look Here](http://www.gossamer-threads.com/lists/qmail/users/136740?page=last "Greylisting")
+41. Greylisting Capability - [Look Here](http://www.gossamer-threads.com/lists/qmail/users/136740?page=last "Greylisting")
 42. nssd - Name Service Switch daemon which extends systems password database to lookup IndiMail's database for authentication
 43. pam-multi - Generic PAM which allows external program using PAM to authenticate against IndiMail's database. Using pam-multi and nssd, you can use any IMAP server like dovecot, etc with IndiMail.
 44. Post execution Handle - Allows extending indimail's functionality by writing simple scripts
