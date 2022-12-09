@@ -4320,16 +4320,16 @@ After installation, you just need to go to http://127.0.0.1/cgi-bin/iwebadmin
 
 The screen shots are below
 
-![iwebadmin1](iwebadmin1.png)
-![iwebadmin2](iwebadmin2.png)
-![iwebadmin3](iwebadmin3.png)
-![iwebadmin4](iwebadmin4.png)
-![iwebadmin5](iwebadmin5.png)
-![iwebadmin6](iwebadmin6.png)
-![iwebadmin7](iwebadmin7.png)
-![iwebadmin9](iwebadmin8.png)
-![iwebadmin9](iwebadmin9.png)
-![iwebadmin10](iwebadmin10.png)
+![iwebadmin login](iwebadmin_login.jpg)
+![iwebadmin menu](iwebadmin_menu.jpg)
+![list accounts](iwebadmin_accounts.jpg)
+![modify accounts](modify_account.jpg)
+![iwebadmin forwards](iwebadmin_forwards.jpg)
+![autoresponder list](mail_autoresponder1.jpg)
+![autoresponder modify](mail_autoresponder2.jpg)
+![mailinglist list](mailing_list1.jpg)
+![mailinglist modify](mailing_list2.jpg)
+![mailinglist new](mailing_list_new.jpg)
 
 
 # Publishing statistics for IndiMail Server
