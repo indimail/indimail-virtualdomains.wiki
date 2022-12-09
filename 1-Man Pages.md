@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 363 manuals for indimail, indimail-mta and associated software, and 167 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 365 manuals for indimail, indimail-mta and associated software, and 167 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -145,7 +145,7 @@ This page documents 363 manuals for indimail, indimail-mta and associated softwa
 [xsender (1)](https://github.com/mbhangui/indimail-mta/wiki/xsender.1) - locate all messages from one sender  
   
 ### indimail-virtualdomains
-47 manuals  
+48 manuals  
 
 [altermime (1)](https://github.com/mbhangui/indimail-mta/wiki/altermime.1) - MIME encoded email pack alteration tool  
 [crc (1)](https://github.com/mbhangui/indimail-mta/wiki/crc.1) - checksum files  
@@ -161,6 +161,7 @@ This page documents 363 manuals for indimail, indimail-mta and associated softwa
 [iwebadmin (1)](https://github.com/mbhangui/indimail-mta/wiki/iwebadmin.1) - CGI program for indimail administration frontend  
 [lockfile (1)](https://github.com/mbhangui/indimail-mta/wiki/lockfile.1) - conditional semaphore-file creator  
 [logclient (1)](https://github.com/mbhangui/indimail-mta/wiki/logclient.1) - Send incremental messages in log files to a log server  
+[mailstat (1)](https://github.com/mbhangui/indimail-mta/wiki/mailstat.1) - shows mail-arrival statistics  
 [mpack (1)](https://github.com/mbhangui/indimail-mta/wiki/mpack.1) - pack a file in MIME format  
 [munpack (1)](https://github.com/mbhangui/indimail-mta/wiki/munpack.1) - unpack messages in MIME or split-uuencode format  
 [printdir (1)](https://github.com/mbhangui/indimail-mta/wiki/printdir.1) - display directory structure layout for a virtual domain  
@@ -263,15 +264,16 @@ This page documents 363 manuals for indimail, indimail-mta and associated softwa
 [tai64nunix (8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nunix.8) - Convert external TAI64N timestamps to fractional seconds since epoch.  
   
 ### indimail-mta
-69 manuals  
+70 manuals  
 
 [cdb-database (8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
-[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - runs another program with environment modified, according to a match in control file having key value pairs, where key can be any ...  
+[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - runs another program with environment modified, according to a match in control file having key value pairs, key being any address  
 [dk-filter (8)](https://github.com/mbhangui/indimail-mta/wiki/dk-filter.8) - sign/verify using DK/DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
 [dknewkey (8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [dktest (8)](https://github.com/mbhangui/indimail-mta/wiki/dktest.8) - exercise the domainkeys library  
 [greydaemon (8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
+[ipmeprint (8)](https://github.com/mbhangui/indimail-mta/wiki/ipmeprint.8) - (unknown subject)  
 [irmail (8)](https://github.com/mbhangui/indimail-mta/wiki/irmail.8) - handle remote mail received via uucp  
 [isendmail (8)](https://github.com/mbhangui/indimail-mta/wiki/isendmail.8) - IndiMail to Sendmail compatibility interface  
 [ldap-checkpwd (8)](https://github.com/mbhangui/indimail-mta/wiki/ldap-checkpwd.8) - LDAP checkpassword Interface  
