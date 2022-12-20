@@ -3,7 +3,6 @@
 Table of Contents
 =================
 
-   * [Table of Contents](#table-of-contents)
    * [INTRODUCTION](#introduction)
    * [LICENSING](#licensing)
    * [TERMINOLOGY used for commands](#terminology-used-for-commands)
@@ -96,6 +95,8 @@ Table of Contents
       * [Using envdir for SMTP service under supervise(8)](#using-envdir-for-smtp-service-under-supervise8)
    * [Using spamassasin with IndiMail](#using-spamassasin-with-indimail)
    * [SPF implementation in IndiMail](#spf-implementation-in-indimail)
+      * [SPF Macro Support](#spf-macro-support)
+      * [SPF Macro Syntax](#spf-macro-syntax)
    * [SRS implementation in IndiMail](#srs-implementation-in-indimail)
       * [Configuration Parameters](#configuration-parameters)
    * [Greylisting in IndiMail](#greylisting-in-indimail)
