@@ -40,10 +40,10 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [rblsmtpd (1)](https://github.com/mbhangui/indimail-mta/wiki/rblsmtpd.1) - blocks mail from RBL-listed sites for any SMTP server that can run under tcpserver (1)  
 [recordio (1)](https://github.com/mbhangui/indimail-mta/wiki/recordio.1) - records the input and output of a program.  
 [tcpcat (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpcat.1) - prints data from a remote host.  
-[tcpclient (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1) - creates an outgoing TCP IPv4 or IPv6 connection.  
+[tcpclient (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1) - creates an outgoing TLS/non-TLS TCP IPv4/IPv6 connection.  
 [tcprules (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1) - compiles rules for tcpserver (1).  
 [tcprulescheck (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprulescheck.1) - checks tcprules  
-[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accepts incoming TCP connections.  
+[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accepts incoming TLS/non-TLS TCP connections  
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
@@ -78,7 +78,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [datemail (1)](https://github.com/mbhangui/indimail-mta/wiki/datemail.1) - insert local time in RFC 822 Date header before injecting mail  
 [dnsblcheck (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsblcheck.1) - check ip address in DNS blacklist database  
 [dnscname (1)](https://github.com/mbhangui/indimail-mta/wiki/dnscname.1) - do CNAME dns lookup for a FQDN  
-[dnsfq (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfq.1) - retrieve AAAA and A records for a fqdn  
+[dnsfq (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfq.1) - retrieve PTR record for a fqdn  
 [dnsmxip (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmxip.1) - retrieve mail exchanger records for a fqdn  
 [dnsptr (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsptr.1) - do a PTR lookup and display retrieved fqdn  
 [dnstlsarr (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstlsarr.1) - DANE/TLSA RR Tester. Display TLSA RR record for a host  
