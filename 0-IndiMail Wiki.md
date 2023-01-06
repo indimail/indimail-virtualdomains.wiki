@@ -46,13 +46,19 @@ Table of Contents
       * [qmail-users](#qmail-users)
       * [Extension Addresses](#extension-addresses)
    * [Controlling Delivery Rates](#controlling-delivery-rates)
+   * [Delivery Instructions for a virtual domain](#delivery-instructions-for-a-virtual-domain)
+   * [Setting up TLS for SMTP (qmail-smtpd) and Remote Delivery (qmail-remote)](#setting-up-tls-for-smtp-qmail-smtpd-and-remote-delivery-qmail-remote)
+      * [Using tcpserver to provide encrypted SMTPS service](#using-tcpserver-to-provide-encrypted-smtps-service)
+      * [Using dotls provide encrypted SMTPS service or STARTTLS capability](#using-dotls-provide-encrypted-smtps-service-or-starttls-capability)
+      * [Using qmail-smtpd](#using-qmail-smtpd)
+      * [Setting up qmail-remote to do STARTTLS](#setting-up-qmail-remote-to-do-starttls)
+      * [Updating RSA and DH parameters](#updating-rsa-and-dh-parameters)
    * [Distributing your outgoing mails from Multiple IP addresses](#distributing-your-outgoing-mails-from-multiple-ip-addresses)
    * [Handling Bounces](#handling-bounces)
       * [Bounce Address Tag Validation (BATV)](#bounce-address-tag-validation-batv)
       * [Using environment variable BOUNCEPROCESSOR](#using-environment-variable-bounceprocessor)
       * [Using environment variable BOUNCERULES or control files bounce.envrules.](#using-environment-variable-bouncerules-or-control-files-bounceenvrules)
       * [Using BOUNCEQUEUE environment variable to queue bounces](#using-bouncequeue-environment-variable-to-queue-bounces)
-   * [Delivery Instructions for a virtual domain](#delivery-instructions-for-a-virtual-domain)
    * [Setting Disclaimers in your emails](#setting-disclaimers-in-your-emails)
       * [Option 1 - using /etc/indimail/control/filterargs](#option-1---using-etcindimailcontrolfilterargs)
       * [Option 2 - Set the FILTERARGS environment variable](#option-2---set-the-filterargs-environment-variable)
@@ -1886,6 +1892,225 @@ Once the delivery rate for a configured domain reaches the configured rate, emai
 2021-06-05 21:06:48.734762500 end msg 933364 slowq
 ```
 
+# Delivery Instructions for a virtual domain
+
+IndiMail uses a modified version of qmail as the MTA. For local deliveries, <b>qmail-lspawn</b> reads a series of local delivery commands from descriptor 0, invokes <b>qmail-local</b> to perform the deliveries. <b>qmail-local</b> reads a mail message and delivers to to a user by the procedure described in dot-qmail(5). IndiMail uses <b>vdelivermail</b> as the local delivery agent.
+A virtual domain is created by the command vadddomain(1).
+
+`$ sudo vadddomain example.com some_password`
+
+The above command creates a virtual domain with delivery instructions in /var/indimail/domains/example.com/.qmail-default file. A line in this file is of the form
+
+```
+/usr/sbin/vdelivermail '' delivery_instruction_for_non_existing_user
+```
+
+The `delivery_instruction_for_non_existing_user` can have one of the following 5 forms
+
+ 1. delete
+ 2. bounce-no-mailbox
+ 3. Maildir
+ 4. emailAddress
+ 5. IPaddress
+
+* Using **delete** as the delivery instruction causes IndiMail to discard all mails addressed to non-existing users. The original sender does not get notified of the delivery. On a real messaging system serving real users, you will not want to do this.
+* The instruction **bounce-no-mailbox** causes a bounce to be generated to the sender in case an email is addressed to a non-existing user. This is the most common usage in .qmail-default which most IndiMail installations will have
+* The instruction **Maildir** causes emails to be addressed to non-existing users to be saved in a Maildir. Here Maildir should refer to a full path of an existing Maildir.
+* The instruction **emailAddress** causes emails to be addressed to non-existing users to be forwarded to an email address emailAddress.
+* The instruction **IPaddress** causes emails to be addressed to non-existing users to be redirected to a remote SMTP server at IP IPaddress. The format of IPaddress is domain:ip:port where domain is the domain name, ip is the IP address of the remote SMTP server and port is the SMTP port on the remote SMTP server. It is expected that the non-existing user is present on the remote system. This type of delivery is used by IndiMail on a clustered setup. In a clustered setup, users are distributed across multiple server. A particular user will be located only on one particular server. However, the same domain will be present on multiple servers.
+
+In the delivery instruction in .**qmail-default**, you can replace **vdelivermail** with **vfilter** to perform in-line filtering use IndiMail's poweful vfilter. You can create filters using the program **vcfilter**.
+
+# Setting up TLS for SMTP (qmail-smtpd) and Remote Delivery (qmail-remote)
+
+indimail-mta supports multiple methods to achieve Transport Layer Security for both incoming and outgoing delivery through SMTP. It all depends on how you configure few variables. We will discuss below various methods along with examples. The example will demonstrate the versality of programs like [tcpserver](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1), [tcpclient](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1), [qmail-smtpd](https://github.com/mbhangui/indimail-mta/wiki/qmail-smtpd.8) and [qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8). You can also use [dotls](https://github.com/mbhangui/indimail-mta/wiki/dotls.1) - A transparent TLS/SSL proxy that can help you to secure traffic for non-tls distributions like qmail, netqmail and others.
+
+## Using tcpserver to provide encrypted SMTPS service
+
+tcpserver(1) which comes with indimail-mta by itself provides TLS. All you have to do is use -n option and provide a Privacy Enhanced Mail (PEM) file for the certificate. The below example shows how to do that. It also shows the flexibility of indimail-mta to queue the mail anywhere of your chosing and deliver the mail to its destination.
+
+First let us create a queue and start an encrypted ucspi-tcp service using tcpserver on port 2025. You can use port 25 too, but then you will have to run tcpserver as root. We will use queue-fix to create a queue in the home directory. For me it is /home/manny. The [queue-fix](https://github.com/mbhangui/indimail-mta/wiki/queue-fix.8) command will create a queue named demo. We will use two terminals. One for running tcpserver to accept mail using SMTP protocol and another for running tcpclient to carry out a simple SMTP transaction.
+
+**Terminal 1** run tcpserver
+
+```
+# create a queue in your home directory
+$ cd /home/manny
+$ sudo queue-fix demo
+$ tcpserver -n /etc/indimail/certs/servercert.pem 0 2025 \
+    env BIGTODO=0 CONFSPLIT=23 QUEUEDIR=/home/manny/demo qmail-smtpd
+tcpserver: status: 0/40
+```
+
+**Terminal 2** run tcpclient
+
+Here we demonstrate a SMTP transaction using tcpclient. You can also use the openssl command `openssl s_client -connect localhost:2025`
+
+```
+$ tcpclient -n "" 0 2025
+220 argos.indimail.org (NO UCE) ESMTP IndiMail 1.283 Fri, 6 Jan 2023 19:51:47 +0530
+mail from:<manvendra@indimail.org>
+250 ok
+rcpt to:<manny@argos.indimail.org>
+250 ok
+data
+354 go ahead
+To: Manny <manny@argos.indimail.org>
+From: Manvendra <manvendra@indimail.org>
+Subject: Test message for Demo purpose
+
+This is a test message
+.
+250 ok 1673014999 qp 68729
+quit
+221 argos.indimail.org closing connection
+```
+
+On Terminal2 you should see that the mail has been successfully queued.
+
+```
+... contd. from above
+tcpserver: status: 1/40
+tcpserver: pid 68722 from ::1
+tcpserver: ok 68722 [::1]2025 [::1]:49105:maxperip=20
+qmail-smtpd: pid 68723 gsasl header version=2.2.0 library version=2.2.0
+qmail-smtpd: pid 68723 from ::1 HELO <unknown> MAIL from <manvendra@indimail.org> RCPT <manny@argos.indimail.org> AUTH <local-rcpt> Size: 141 TLS=tcpserver
+tcpserver: status: 0/40
+```
+
+To deliver the message from this custom queue all you have to do is run qmail-start
+
+```
+$ sudo env QUEUEDIR=/home/manny/demo CONFSPLIT=23 BIGTODO=0 qmail-start ./Maildir/
+info: qmail-send: /home/mbhangui/demo: ratelimit=OFF, loglock=disabled, conf split=23
+status: local 0/10 remote 0/20 demo
+info: todo-proc: /home/mbhangui/demo: conf split=23, todo chunk size=1, bigtodo=no
+new msg 33829336 demo
+info msg 33829336: bytes 566 from <manvendra@indimail.org> qp 68729 uid 0 demo
+local: manvendra@indimail.org manny@argos.indimail.org 33829336 566 bytes demo opendir mode
+starting delivery 1: msg 33829336 to local manny@argos.indimail.org demo
+status: local 1/10 remote 0/20 demo
+delivery 1: success: did_0+1+0/qp_68839/ demo
+status: local 0/10 remote 0/20 demo
+end msg 33829336 qmail-send: demo
+```
+
+The next interesting thing that I will tell you is about the Received header in the message. indimail-mta puts encryption details about the channel through which the mail was received via SMTP. In this case it tells you that the encryption provider was tcpserver.
+
+```
+Received: indimail-mta smtpd 68723 (::1)
+  by argos.indimail.org with ESMTPS
+  (tls provider tcpserver, TLS Server=TLSv1.3, Client=TLSv1.3, Ciphers=TLS_AES_256_GCM_SHA384); Fri, 6 Jan 2023 19:52:09 +0530
+```
+
+indimail-mta has five programs that provide TLS encryption - tcpserver, tcpclient, dotls, qmail-smtpd and qmail-remote. Out of these tcpclient, dotls support STARTTLS method to connect to any SMTP server. qmail-smtpd supports native SMTPS as well as STARTTLS. qmail-remote can connect to any SMTPS server as well as use STARTTLS to start delayed encryption.
+
+## Using dotls provide encrypted SMTPS service or STARTTLS capability
+
+The method we used above, where we used tcpserver, only SMTP clients that have the ability to do TLS/SSL encryption can transact. To support clients that doo not have this ability, a SMTP server needs to provide the STARTTLS capability. Using dotls is very simple. All you have to do is insert dotls in your tcpserver command line. The first examples shows how to use dotls to provide SMTPS. The second example shows how to use dotls to provide STARTTLS capablity. Like the earlier example you can use tcpclient or openssl command to carry out a SMTP transaction. When you use dotls, the Received: headers will show the TLS provider as dotls. The dotls program is as generic as it can be. It can be used for any program that can be run on the tcpserver command line.
+
+**Provide SMTPS cabability using dotls**
+
+```
+$ tcpserver 0 2025 /usr/bin/dotls /usr/sbin/qmail-smtpd
+```
+
+**Provide SMTPS STARTTLS cabability using dotls**
+
+```
+$ tcpserver 0 2025 /usr/bin/dotls -s smtp /usr/sbin/qmail-smtpd
+```
+
+## Using qmail-smtpd
+
+In the preciding examples I showed how to use tcpserver and dotls to carry out a secure SMTP transaction. In fact, qmail-smtpd by itself supports native SMTPS as well as STARTTLS capability. To use SMTPS all you have to do is set the SMTPS environment variable.
+
+```
+$ tcpserver 0 2025 env BIGTODO=0 SMTPS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd
+```
+
+Without the SMTPS environment variable qmail-smtpd supports STARTTLS capability. Here we show how tcpclient can be used even for non-encrypted connection. You can use the popular `telnet` command too. In fact the tcpclient binary that comes with indimail-mta can be used like telnet for both encrypted as well as non-encrypted connections.
+
+```
+$ tcpserver 0 2025 env BIGTODO=0 SMTPS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
+[1] 69996
+
+$ tcpclient 0 25
+220 argos.indimail.org (NO UCE) ESMTP IndiMail 1.283 Fri, 6 Jan 2023 20:29:32 +0530
+ehlo
+250-argos.indimail.org [::1]
+250-PIPELINING
+250-8BITMIME
+250-SIZE 10000000
+250-ETRN
+250-STARTTLS
+250 HELP
+```
+
+The TLS/SSL connection can be customized by the following control files
+
+*tlsservermethod* - The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1, TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1.2 for OpenSSL Version \< 1.0.1. OpenSSL Version >= 1.0.1 uses TLS_server_method() where the actual protocol version used will be negotiated to the highest version mutually supported by the client and the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3
+
+*tlsserverciphers* - A set of OpenSSL cipher strings. Multiple ciphers contained in a string should be separated by a colon. If the environment variable **TLS_CIPHER_LIST** is set to such a string, it takes precedence.  *tlsclients*  A list of email addresses. When relay rules would reject an incoming message, **qmail-smtpd** can allow it if the client presents a certificate that can be verified against the CA list in *clientca.pem* and the certificate email address is in *tlsclients*.
+
+*servercert.pem* - SSL certificate to be presented to clients in TLS-encrypted sessions.  Should contain both the certificate and the private key. Certifying Authority (CA) and intermediate certificates can be added at the end of the file. The filename can be overriden by the environment variable **SERVERCERT**. The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
+
+*clientca.pem* - A list of Certifying Authority (CA) certificates that are used to verify the client-presented certificates during a TLS-encrypted session. The filename can be overriden by the environment variable **CLIENTCA**. The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
+
+*clientcrl.pem* - A list of Certificate Revocation Lists (CRLs). If present it should contain the CRLs of the CAs in *clientca.pem* and client certs that will be checked for revocation. The filename can be overriden by the environment variable **CLIENTCRL**. The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
+
+*rsa512.pem* - If this 512 bit RSA key is provided, **qmail-smtpd** will use it for TLS sessions instead of generating one on-the-fly. The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
+
+*dh1024.pem* - If these 1024 bit DH parameters are provided, **qmail-smtpd** will use them for TLS sessions instead of generating one on-the-fly (which is very timeconsuming). The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
+
+*dh512.pem* - 512 bit counterpart for **dh1024.pem.** The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
+
+## Setting up qmail-remote to do STARTTLS
+
+[qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8) will issue the STARTTLS command if it finds the remote server supports STARTTLS and it finds a valid certificate in <u>/etc/indimail/certs/clientcert.pem</u>. qmail-remote will revert to non-encrypted session if the TLS connection fails. The TLS/SSL connection can be customized by the following control files
+*tlsclientmethod* - The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1, TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1_2 for OpenSSL Version \< 1.0.1. Without this control file OpenSSL Version >= 1.0.1 uses TLS_client_method(3ossl) where the actual protocol version used will be negotiated to the highest version mutually supported by the client and the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. The default location of /etc/indimail/control can be overriden by environment variable **CONTROLDIR**.
+
+*tlsclientciphers* - A set of OpenSSL client cipher strings. Multiple ciphers contained in a string should be separated by a colon. The default location of /etc/indimail/control can be overriden by environment variable **CONTROLDIR**
+
+*notlhosts* - domains for which **qmail-remote** will not initiate TLS sesson. This file in /etc/indimail/control or directory defined by the **CONTROLDIR** envirnoment variable, shouldn't be confused with /etc/indimail/certs/*notlshosts* directory in the directory or the directory defined by the **CERTDIR** environment variable.
+
+For TLS sessions, the default location of /etc/indimail/certs can be overriden by environment variable CERTDIR. This affects the location of below files/directories *clientcert.pem*, *servercert.pem*, *tlshosts/\<FQDN>.pem*, *tlshosts/exhaustivelist*, *notlshosts/\<FQDN>*, *notlshosts/host*.
+
+*clientcert.pem* - SSL certificate that is used to authenticate with the remote server during a TLS session. If clientcert.pem does not exist, **qmail-remote** will not negotiate TLS. The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR. *clientcert.pem* can be overriden by environment variable **CLIENTCERT**.
+
+*tlshosts/\<FQDN>.pem* - **qmail-remote** requires TLS authentication from servers for which this file exists (**\<FQDN>** is the fully-qualified domain name of the remote SMTP server). One of the *dNSName* or the *CommonName* attributes have to match. The file contains the trusted CA certificates. The default location of /etc/indimail/certs can be overriden by environment variable **CERTDIR**.
+
+*tlshosts/exhaustivelist* - if this file exists no TLS will be tried on hosts other than those for which a file **tlshosts/\<FQDN>.pem** exists. The default location of /etc/indimail/certs can be overriden by environment variable **CERTDIR**.
+
+**WARNING:** this option may cause mail to be delayed, bounced, doublebounced, or lost.
+
+*notlshosts/\<FQDN>* - **qmail-remote** will not try TLS on servers for which this file exists (**\<FQDN>** is the fully-qualified domain name of the remote SMTP server). *(tlshosts/\<FQDN>.pem* takes precedence over this file however). The default location of /etc/indimail/certs can be overriden by environment variable **CERTDIR**.
+
+*notlshosts/host* - **qmail-remote** will not try TLS on servers for which this file exists (**host** is the domain name of the recipient). *(tlshosts/\<FQDN>.pem* takes precedence over this file however). The default location of /etc/indimail/certs can be overriden by environment variable **CERTDIR**.
+
+## Updating RSA and DH parameters
+
+A script *update_tmprsadh* in cron uses the following openssl commands to pre-generate 2048 bites RSA and DH parameters. You can pass --maxbits argument to *update_tmprsadh* to generate these with higher bits. You can set the environment variable **SSL_BITS** to make tcpclient choose specific bits for the RSA/DH parameters. These files are generated in /etc/indimail/certs. *update_rmprsadh* is installed to be run by cron if you have installed indimail from Open Build Service.
+
+```
+/usr/bin/openssl genrsa  -out    rsa2048.pem 2048
+/usr/bin/openssl dhparam -out -2  dh2048.pem 2048
+```
+
+Some ciphersuites may use ephemeral Diffie-Hellman (DH) key exchange. In these cases, the session data is negotiated using the ephemeral/temporary DH key and the key supplied and certified by the certificate chain is only used for signing. Anonymous ciphers (without a permanent server key) also use ephemeral DH keys.
+
+Using ephemeral DH key exchange yields forward secrecy as the connection can only be decrypted when the DH key is known. By generating a temporary DH key inside the server application that is lost when the application is left, it becomes impossible for an attacker to decrypt past sessions, even if they get hold of the normal (certified) key, as this key was only used for signing.
+
+In order to perform a DH key exchange the server must use a DH group (DH parameters) and generate a DH key. The server will always generate a new DH key during the negotiation.
+
+As generating DH parameters is extremely time consuming, an application should not generate the parameters on the fly. DH parameters can be reused, as the actual key is newly generated during the negotiation.
+
+Typically applications should use well known DH parameters that have built-in support in OpenSSL. The macro SSL_set_dh_auto(3ossl) configures OpenSSL to use the default built-in DH parameters for the SSL object.  Passing a value of 1 in the onoff parameter switches the feature on, and passing a value of 0 switches it off. The default setting is off.
+
+If "auto" DH parameters are switched on then the parameters will be selected to be consistent with the size of the key associated with the server's certificate. If there is no certificate (e.g. for PSK ciphersuites), then it it will be consistent with the size of the negotiated symmetric cipher key.
+
+Applications may supply their own DH parameters instead of using the built-in values. This approach is discouraged and applications should in preference use the built-in parameter support described above.  Applications wishing to supply their own DH parameters should call SSL_set0_tmp_dh_pkey(3ossl) to supply the parameters for SSL. The parameters should be supplied in the dhpkey argument as an EVP_PKEY containg DH parameters. Ownership of the dhpkey value is passed to the SSL_CTX or SSL object as a result of this call, and so the caller should not free it if the function call is succesful..
+
 # Distributing your outgoing mails from Multiple IP addresses
 
 Some mail providers like hotmail, yahoo restrict the number of connections from a single IP and the number of mails that can be delivered in an hour from a single IP. To increase your ability to deliver large number of genuine emails from your users to such sites, you may want to send out mails from multiple IP addresses.
@@ -2028,35 +2253,6 @@ $ sudo /bin/bash
 ```
 
 disables bounces system-wide. Though disabling bounces may not be the right thing to do but in some situations where bounces are not at all needed, disabling bounces will surely result in performance improvements of your system, especially so if your system does mass-mailing.
-
-# Delivery Instructions for a virtual domain
-
-IndiMail uses a modified version of qmail as the MTA. For local deliveries, <b>qmail-lspawn</b> reads a series of local delivery commands from descriptor 0, invokes <b>qmail-local</b> to perform the deliveries. <b>qmail-local</b> reads a mail message and delivers to to a user by the procedure described in dot-qmail(5). IndiMail uses <b>vdelivermail</b> as the local delivery agent.
-A virtual domain is created by the command vadddomain(1).
-
-`$ sudo vadddomain example.com some_password`
-
-The above command creates a virtual domain with delivery instructions in /var/indimail/domains/example.com/.qmail-default file. A line in this file is of the form
-
-```
-/usr/sbin/vdelivermail '' delivery_instruction_for_non_existing_user
-```
-
-The `delivery_instruction_for_non_existing_user` can have one of the following 5 forms
-
- 1. delete
- 2. bounce-no-mailbox
- 3. Maildir
- 4. emailAddress
- 5. IPaddress
-
-* Using **delete** as the delivery instruction causes IndiMail to discard all mails addressed to non-existing users. The original sender does not get notified of the delivery. On a real messaging system serving real users, you will not want to do this.
-* The instruction **bounce-no-mailbox** causes a bounce to be generated to the sender in case an email is addressed to a non-existing user. This is the most common usage in .qmail-default which most IndiMail installations will have
-* The instruction **Maildir** causes emails to be addressed to non-existing users to be saved in a Maildir. Here Maildir should refer to a full path of an existing Maildir.
-* The instruction **emailAddress** causes emails to be addressed to non-existing users to be forwarded to an email address emailAddress.
-* The instruction **IPaddress** causes emails to be addressed to non-existing users to be redirected to a remote SMTP server at IP IPaddress. The format of IPaddress is domain:ip:port where domain is the domain name, ip is the IP address of the remote SMTP server and port is the SMTP port on the remote SMTP server. It is expected that the non-existing user is present on the remote system. This type of delivery is used by IndiMail on a clustered setup. In a clustered setup, users are distributed across multiple server. A particular user will be located only on one particular server. However, the same domain will be present on multiple servers.
-
-In the delivery instruction in .**qmail-default**, you can replace **vdelivermail** with **vfilter** to perform in-line filtering use IndiMail's poweful vfilter. You can create filters using the program **vcfilter**.
 
 # Setting Disclaimers in your emails
 
@@ -5494,7 +5690,7 @@ Note: todo-proc is a dedicated todo processor whose basic working comes from the
  * Control files spamignore, blackholedsender, badmailfrom, relaymailfrom, badrcptto,<br />  chkrcptdomains, goodrcptto, blackholercpt, badip can be specified in plain text, cdb format or in MySQL tables.
  * relaying and message rewriting for authorized clients
  * authenticated SMTP PLAIN, LOGIN, CRAM-MD5 (HMAC), CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5, SCRAM-SHA-1, SCRAM-SHA-256, SCRAM-SHA-1-PLUS, SCRAM-SHA-256-PLUS (RFC 1321, RFC 2104, RFC 2554, RFC 2617, RFC 5802, RFC 7677, RFC 5056, RFC 5929, RFC 9l66). Supports tls-unique and tls-exporter channel bindings.
- * STARTLS extension, TLS
+ * STARTTLS extension, TLS
  * Support for SMTPS
  * POP/IMAP before SMTP
  * ETRN (RFC 1985)
