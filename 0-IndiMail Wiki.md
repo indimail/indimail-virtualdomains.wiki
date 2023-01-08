@@ -2016,6 +2016,7 @@ Here we use /var/qmail/bin/qmail-smtpd which comes from netqmail. This will work
 ```
 $ tcpserver 0 2025 /usr/bin/dotls /var/qmail/bin/qmail-smtpd &
 [1] 251063
+
 $ tcpclient -n "" 0 2025
 220 argos.indimail.org ESMTP
 help
@@ -2024,12 +2025,16 @@ help
 
 **Provide SMTPS STARTTLS cabability using dotls**
 
-Here we use /var/qmail/bin/qmail-smtpd which comes from notqmail. This will work for qmail, netqmail and s/qmail too. Not a single line needs to be modified to provide STARTTLS on behalf these third party SMTP servers. You could also have used `openssl s_client -starttls smtp -connect localhost:2025`
-
+Here we use /var/qmail/bin/qmail-smtpd which comes from notqmail. This will work for qmail, netqmail and s/qmail too. Not a single line needs to be modified to provide STARTTLS on behalf these third party SMTP servers. Here we have used telnet to connect to port 2025. You could also have used `openssl s_client -starttls smtp -connect localhost:2025`. However, telnet cannot be used once you issue the starttls command. For that you can use tcpclient or the openssl command.
 
 ```
+# Run tcpserver in the background
+
 $ tcpserver 0 2025 /usr/bin/dotls -s smtp /var/qmail/bin/qmail-smtpd &
 [1] 251597
+
+# First example: using telnet to connect to port 2025
+
 $ telnet 0 2025
 Trying 0.0.0.0...
 Connected to 0.
@@ -2042,15 +2047,30 @@ ehlo
 250 8BITMIME
 help
 214 notqmail home page: https://notqmail.org
+
+# Second example: using tcpclient to connect to port 2025
+# and issue the STARTTLS command
+
+$ tcpclient -s smtp -n "" 0 2025
+220 argos.indimail.org ESMTP
+ehlo
+250-argos.indimail.org
+250-PIPELINING
+250 8BITMIME
+help
+214 notqmail home page: https://notqmail.org
 ```
 
 ## Using qmail-smtpd to provide SMTPS and STARTTLS
 
-In the preciding examples we learnt how to use tcpserver and dotls to carry out a secure SMTP transaction. In fact, qmail-smtpd by itself has native SMTPS/STARTTLS capability. To use SMTPS all you have to do is set the SMTPS environment variable. You can use TLS/SSL capability of tcpclient to connect to the SMTPS service
+In the preceding examples we learnt how to use tcpserver and dotls to carry out a secure SMTP transaction. In fact, qmail-smtpd by itself has native SMTPS/STARTTLS capability. indimail-mta's qmail-smtpd can work without tcpserver providing TLS capabilities. To use SMTPS all you have to do is set the SMTPS environment variable. You can use TLS/SSL capability of tcpclient to connect to the SMTPS service
 
 ```
-$ tcpserver 0 2025 env BIGTODO=0 SMTPS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd
+# Run tcpserver in the background
+
+$ tcpserver 0 2025 env BIGTODO=0 SMTPS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
 [1] 180420
+
 $ tcpclient -n "" 0 2025
 qmail-smtpd: pid 180431 gsasl header version=2.2.0 library version=2.2.0
 qmail-smtpd: pid 180431 from ::1 ssl-version=TLSv1.3
@@ -2059,11 +2079,15 @@ quit
 221 argos.indimail.org closing connection
 ```
 
-Without the SMTPS environment variable qmail-smtpd supports STARTTLS capability. Here we show how tcpclient can be used even for non-encrypted connection. You can use the popular `telnet` command too. In fact the tcpclient binary that comes with indimail-mta can be used like telnet for both encrypted as well as non-encrypted connections.
+Without the SMTPS environment variable qmail-smtpd supports STARTTLS capability. Here we show how tcpclient can be used even for non-encrypted connection. You can use the popular `telnet` command too. In fact the tcpclient binary that comes with indimail-mta can be used like telnet for both encrypted as well as non-encrypted connections. However, with telnet you cannot use STARTTLS. For that we can use tcpclient as shown in the second example below
 
 ```
-$ tcpserver 0 2025 env BIGTODO=0 SMTPS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
+# Run tcpserver in the background
+
+$ tcpserver 0 2025 env BIGTODO=0 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
 [1] 69996
+
+# First example: using telnet to connect to port 2025
 
 $ tcpclient 0 2025
 220 argos.indimail.org (NO UCE) ESMTP IndiMail 1.283 Fri, 6 Jan 2023 20:29:32 +0530
@@ -2075,6 +2099,24 @@ ehlo
 250-ETRN
 250-STARTTLS
 250 HELP
+
+# Second example: using tcpclient to connect to port 2025
+# and issue the STARTTLS command
+
+$ tcpclient -s smtp -n "" 0 2025
+220 argos.indimail.org (NO UCE) ESMTP IndiMail 1.284 Sun, 8 Jan 2023 20:49:04 +0530
+ehlo
+250-argos.indimail.org [::1]
+250-PIPELINING
+250-8BITMIME
+250-SIZE 10000000
+250-ETRN
+250 HELP
+help
+214-This is IndiMail SMTP Version 1.284
+214-https://github.com/mbhangui/indimail-mta
+214-This server supports the following commands:
+214 HELO EHLO RSET NOOP MAIL RCPT DATA VRFY ETRN HELP QUIT
 ```
 
 When you setup qmail-smtpd to do the encryption, you will find the following `Received` header
