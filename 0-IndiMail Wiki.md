@@ -2007,20 +2007,41 @@ indimail-mta has five programs that provide TLS encryption - tcpserver, tcpclien
 
 ## Using dotls provide encrypted SMTPS service or STARTTLS capability
 
-The method we used above, where we used tcpserver, only those SMTP clients that have the ability to do TLS/SSL encryption can transact. To support clients that do not have this ability, a SMTP server needs to provide the STARTTLS capability. But many SMTP servers don't have TLS/SSL capability and neither do they have STARTTLS capability. A proxy that sits between the client and a plain-text communication SMTP server can solve this problem. The program dotls is exacty that - a proxy that provides an encrypted channel on behalf of programs that do not support TLS/SSL. Using dotls is very simple. All you have to do is insert dotls in your tcpserver command line. The first examples shows how to use dotls to provide SMTPS. The second example shows how to use dotls to provide STARTTLS capability. Here we demonstrate how to use dotls to provide SMTPS or STARTTLS for qmail, netqmail, notqmail which do not have native SMTPS/STARTTLS capability in their SMTP server. Just like the earlier example you can use tcpclient or openssl command to carry out a SMTP transaction. When you use dotls, the `Received` headers will show the TLS provider as dotls. The dotls program is as generic as it can be. It can be used for any program that can be run on the tcpserver command line.
+The method we used above, where we used tcpserver, only those SMTP clients that have the ability to do TLS/SSL encryption can transact. To support clients that do not have this ability, a SMTP server needs to provide the STARTTLS capability. But many SMTP servers don't have TLS/SSL capability and neither do they have STARTTLS capability. A proxy that sits between the client and a plain-text communication SMTP server can solve this problem. The program dotls is exacty that - a proxy that provides an un-encrypted channel on behalf of programs that do not support TLS/SSL and STARTTLS capability for clients that support TLS/SSL using STARTTLS. Using dotls is very simple. All you have to do is insert dotls in your tcpserver command line. The first examples shows how to use dotls to provide SMTPS. The second example shows how to use dotls to provide STARTTLS capability. Here we demonstrate how to use dotls to provide SMTPS or STARTTLS for qmail, netqmail, notqmail which do not have native SMTPS/STARTTLS capability in their SMTP server. Just like the earlier example you can use tcpclient or openssl command to carry out a SMTP transaction. When you use dotls, the `Received` headers will show the TLS provider as dotls. The dotls program is as generic as it can be. It can be used for any program that can be run on the tcpserver command line.
 
 **Provide SMTPS cabability using dotls**
 
-Here we use /var/qmail/bin/qmail-smtpd which comes from qmail, netqmail, notqmail. Not a single line needs to be modified to provide TLS/STARTTLS on behalf these third party SMTP servers.
+Here we use /var/qmail/bin/qmail-smtpd which comes from netqmail. This will work for qmail, notqmail and s/qmail too. Not a single line needs to be modified to provide SMTPS for these third party SMTP servers. Since telnet doesn't support TLS, we use tcpclient to connect to the SMTPS port. You can very well use `openssl s_client -connect localhost:2025`
 
 ```
-$ tcpserver 0 2025 /usr/bin/dotls /var/qmail/bin/qmail-smtpd
+$ tcpserver 0 2025 /usr/bin/dotls /var/qmail/bin/qmail-smtpd &
+[1] 251063
+$ tcpclient -n "" 0 2025
+220 argos.indimail.org ESMTP
+help
+214 netqmail home page: http://qmail.org/netqmail
 ```
 
 **Provide SMTPS STARTTLS cabability using dotls**
 
+Here we use /var/qmail/bin/qmail-smtpd which comes from notqmail. This will work for qmail, netqmail and s/qmail too. Not a single line needs to be modified to provide STARTTLS on behalf these third party SMTP servers. You could also have used `openssl s_client -starttls smtp -connect localhost:2025`
+
+
 ```
-$ tcpserver 0 2025 /usr/bin/dotls -s smtp /var/qmail/bin/qmail-smtpd
+$ tcpserver 0 2025 /usr/bin/dotls -s smtp /var/qmail/bin/qmail-smtpd &
+[1] 251597
+$ telnet 0 2025
+Trying 0.0.0.0...
+Connected to 0.
+Escape character is '^]'.
+220 argos.indimail.org ESMTP
+ehlo
+250-argos.indimail.org
+250-PIPELINING
+250-STARTTLS
+250 8BITMIME
+help
+214 notqmail home page: https://notqmail.org
 ```
 
 ## Using qmail-smtpd to provide SMTPS and STARTTLS
