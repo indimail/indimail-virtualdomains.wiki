@@ -2167,7 +2167,7 @@ $ ls -l /tmp/mail.txt
 # Run tcpserver in the background on terminal 1 which will run qmail-smtpd with STARTTLS capability enabled
 # This capability will be seen by qmail-remote when it does EHLO
 
-$ tcpserver 0 2025 env BIGTODO=0 STARTTLS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
+$ tcpserver 0 2025 env STARTTLS=1 BIGTODO=0 CONFSPLIT=23 QUEUE_START=1 QUEUE_COUNT=5 QUEUE_BASE=/var/indimail/queue qmail-smtpd &
 [1] 7641
 
 # Run qmail-remote by setting SMTPROUTE variable to your localhost. Run this on terminal 2
