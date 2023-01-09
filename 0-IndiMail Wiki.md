@@ -2079,12 +2079,12 @@ quit
 221 argos.indimail.org closing connection
 ```
 
-Without the SMTPS environment variable qmail-smtpd supports STARTTLS capability. Here we show how tcpclient can be used even for non-encrypted connection. You can use the popular `telnet` command too. In fact the tcpclient binary that comes with indimail-mta can be used like telnet for both encrypted as well as non-encrypted connections. However, with telnet you cannot use STARTTLS. For that we can use tcpclient as shown in the second example below
+Without the SMTPS environment variable qmail-smtpd supports STARTTLS capability if it finds the environment variable <b>STARTTLS</b> set. Here we show how tcpclient can be used even for non-encrypted connection. You can use the popular `telnet` command too. In fact the tcpclient binary that comes with indimail-mta can be used like telnet for both encrypted as well as non-encrypted connections. However, with telnet you cannot use STARTTLS. For that we can use tcpclient as shown in the second example below (you can also use `openssl s_client -starttls smtp localhost:2025`)
 
 ```
 # Run tcpserver in the background
 
-$ tcpserver 0 2025 env BIGTODO=0 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
+$ tcpserver 0 2025 env BIGTODO=0 STARTTLS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
 [1] 69996
 
 # First example: using telnet to connect to port 2025
@@ -2101,7 +2101,9 @@ ehlo
 250 HELP
 
 # Second example: using tcpclient to connect to port 2025
-# and issue the STARTTLS command
+# and issue the STARTTLS command. You will not see the STARTTLS
+# capability because tcpclient has already issued the STARTTLS
+# command
 
 $ tcpclient -s smtp -n "" 0 2025
 220 argos.indimail.org (NO UCE) ESMTP IndiMail 1.284 Sun, 8 Jan 2023 20:49:04 +0530
@@ -2127,9 +2129,9 @@ Received: indimail-mta smtpd 176367 from localhost (HELO argos.indimail.org) (::
 ```
 The TLS/SSL connection can be customized by the following control files
 
-*tlsservermethod* - The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1, TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1.2 for OpenSSL Version \< 1.0.1. OpenSSL Version >= 1.0.1 uses TLS_server_method() where the actual protocol version used will be negotiated to the highest version mutually supported by the client and the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3
+*tlsservermethod* - The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1, TLSv1\_1, TLSv1\_2, TLSv1\_3. The default is TLSv1.2 for OpenSSL Version \< 1.0.1. OpenSSL Version >= 1.0.1 uses TLS\_server\_method() where the actual protocol version used will be negotiated to the highest version mutually supported by the client and the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3
 
-*tlsserverciphers* - A set of OpenSSL cipher strings. Multiple ciphers contained in a string should be separated by a colon. If the environment variable **TLS_CIPHER_LIST** is set to such a string, it takes precedence.  *tlsclients*  A list of email addresses. When relay rules would reject an incoming message, **qmail-smtpd** can allow it if the client presents a certificate that can be verified against the CA list in *clientca.pem* and the certificate email address is in *tlsclients*.
+*tlsserverciphers* - A set of OpenSSL cipher strings. Multiple ciphers contained in a string should be separated by a colon. If the environment variable **TLS\_CIPHER\_LIST** is set to such a string, it takes precedence.  *tlsclients*  A list of email addresses. When relay rules would reject an incoming message, **qmail-smtpd** can allow it if the client presents a certificate that can be verified against the CA list in *clientca.pem* and the certificate email address is in *tlsclients*.
 
 *servercert.pem* - SSL certificate to be presented to clients in TLS-encrypted sessions.  Should contain both the certificate and the private key. Certifying Authority (CA) and intermediate certificates can be added at the end of the file. The filename can be overriden by the environment variable **SERVERCERT**. The default location of /etc/indimail/certs can be overriden by environment variable CERTDIR.
 
@@ -2145,8 +2147,45 @@ The TLS/SSL connection can be customized by the following control files
 
 ## Setting up qmail-remote to do STARTTLS
 
-[qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8) will issue the STARTTLS command if it finds the remote server supports STARTTLS and it finds a valid certificate in <u>/etc/indimail/certs/clientcert.pem</u>. qmail-remote will revert to non-encrypted session if the TLS connection fails. The TLS/SSL connection can be customized by the following control files
-*tlsclientmethod* - The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1, TLSv1_1, TLSv1_2, TLSv1_3. The default is TLSv1_2 for OpenSSL Version \< 1.0.1. Without this control file OpenSSL Version >= 1.0.1 uses TLS_client_method(3ossl) where the actual protocol version used will be negotiated to the highest version mutually supported by the client and the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. The default location of /etc/indimail/control can be overriden by environment variable **CONTROLDIR**.
+[qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8) will issue the STARTTLS command if it finds the remote server supports STARTTLS and it finds a valid certificate in <u>/etc/indimail/certs/clientcert.pem</u>. qmail-remote will revert to non-encrypted session if the TLS connection fails. Let's us invoke qmail-remote on the command line to simulate sending an email through a TLS session.
+
+```
+# create a sample rfc-822 email in /tmp/mail.txt
+
+(
+ echo "From: manny@example.com"
+ echo "To: mbhangui@argos.indimail.org"
+ echo "Subject: Test message"
+ echo "Date: $(date --rfc-email)"
+ echo
+ echo "Test message"
+) > /tmp/mail.txt
+
+$ ls -l /tmp/mail.txt
+-rw-r--r-- 1 mbhangui mbhangui 130 Jan  9 10:26 /tmp/mail.txt
+
+# Run tcpserver in the background on terminal 1 which will run qmail-smtpd with STARTTLS capability enabled
+# This capability will be seen by qmail-remote when it does EHLO
+
+$ tcpserver 0 2025 env BIGTODO=0 STARTTLS=1 CONFSPLIT=23 QUEUEDIR=/home/mbhangui/demo qmail-smtpd &
+[1] 7641
+
+# Run qmail-remote by setting SMTPROUTE variable to your localhost. Run this on terminal 2
+
+$ env SMTPROUTE='argos.indimail.org:127.0.0.1:2025' qmail-remote argos.indimail.org manny@example.com "" 130 mbhangui@argos.indimail.org </tmp/mail.txt
+rFrom: <manny@example.com> RCPT: <mbhangui@argos.indimail.org> K127.0.0.1 accepted message - Protocol SMTP.
+Remote host said: 250 ok 1673240254 qp 7784
+
+# This is what qmail-smtpd will log on descriptor 2 on terminal 1 when qmail-remote above does a SMTP transaction
+
+qmail-smtpd: pid 7783 gsasl header version=2.2.0 library version=2.2.0
+qmail-smtpd: pid 7783 from ::ffff:127.0.0.1 ssl-version=TLSv1.3
+qmail-smtpd: pid 7783 from ::ffff:127.0.0.1 HELO <argos.indimail.org> MAIL from <manny@example.com> RCPT <mbhangui@argos.indimail.org> AUTH <local-rcpt> Size: 130 TLS=TLSv1.3
+```
+
+The TLS/SSL connection can be customized by the following control files
+
+*tlsclientmethod* - The TLS protocol list. Accepted values are SSLv23, SSLv3, TLSv1, TLSv1\_1, TLSv1\_2, TLSv1\_3. The default is TLSv1\_2 for OpenSSL Version \< 1.0.1. Without this control file OpenSSL Version >= 1.0.1 uses TLS\_client\_method(3ossl) where the actual protocol version used will be negotiated to the highest version mutually supported by the client and the server. The supported protocols are SSLv3, TLSv1, TLSv1.1, TLSv1.2 and TLSv1.3. The default location of /etc/indimail/control can be overriden by environment variable **CONTROLDIR**.
 
 *tlsclientciphers* - A set of OpenSSL client cipher strings. Multiple ciphers contained in a string should be separated by a colon. The default location of /etc/indimail/control can be overriden by environment variable **CONTROLDIR**
 
@@ -2168,7 +2207,7 @@ For TLS sessions, the default location of /etc/indimail/certs can be overriden b
 
 ## Updating RSA and DH parameters
 
-A script *update_tmprsadh* in cron uses the following openssl commands to pre-generate 2048 bites RSA and DH parameters. You can pass --maxbits argument to *update_tmprsadh* to generate these with higher bits. You can set the environment variable **SSL_BITS** to make tcpclient choose specific bits for the RSA/DH parameters. These files are generated in /etc/indimail/certs. *update_rmprsadh* is installed to be run by cron if you have installed indimail from Open Build Service.
+A script *update\_tmprsadh* in cron uses the following openssl commands to pre-generate 2048 bites RSA and DH parameters. You can pass --maxbits argument to *update\_tmprsadh* to generate these with higher bits. You can set the environment variable **SSL\_BITS** to make tcpclient choose specific bits for the RSA/DH parameters. These files are generated in /etc/indimail/certs. *update\_rmprsadh* is installed to be run by cron if you have installed indimail from Open Build Service.
 
 ```
 cd /etc/indimail/certs
@@ -2184,11 +2223,11 @@ In order to perform a DH key exchange the server must use a DH group (DH paramet
 
 As generating DH parameters is extremely time consuming, an application should not generate the parameters on the fly. DH parameters can be reused, as the actual key is newly generated during the negotiation.
 
-Typically applications should use well known DH parameters that have built-in support in OpenSSL. The macro SSL_set_dh_auto(3ossl) configures OpenSSL to use the default built-in DH parameters for the SSL object.  Passing a value of 1 in the onoff parameter switches the feature on, and passing a value of 0 switches it off. The default setting is off.
+Typically applications should use well known DH parameters that have built-in support in OpenSSL. The macro SSL\_set\_dh\_auto(3ossl) configures OpenSSL to use the default built-in DH parameters for the SSL object.  Passing a value of 1 in the onoff parameter switches the feature on, and passing a value of 0 switches it off. The default setting is off.
 
 If "auto" DH parameters are switched on then the parameters will be selected to be consistent with the size of the key associated with the server's certificate. If there is no certificate (e.g. for PSK ciphersuites), then it it will be consistent with the size of the negotiated symmetric cipher key.
 
-Applications may supply their own DH parameters instead of using the built-in values. This approach is discouraged and applications should in preference use the built-in parameter support described above.  Applications wishing to supply their own DH parameters should call SSL_set0_tmp_dh_pkey(3ossl) to supply the parameters for SSL. The parameters should be supplied in the dhpkey argument as an EVP_PKEY containg DH parameters. Ownership of the dhpkey value is passed to the SSL_CTX or SSL object as a result of this call, and so the caller should not free it if the function call is succesful..
+Applications may supply their own DH parameters instead of using the built-in values. This approach is discouraged and applications should in preference use the built-in parameter support described above.  Applications wishing to supply their own DH parameters should call SSL\_set0\_tmp\_dh\_pkey(3ossl) to supply the parameters for SSL. The parameters should be supplied in the dhpkey argument as an EVP\_PKEY containg DH parameters. Ownership of the dhpkey value is passed to the SSL\_CTX or SSL object as a result of this call, and so the caller should not free it if the function call is succesful..
 
 # Distributing your outgoing mails from Multiple IP addresses
 
