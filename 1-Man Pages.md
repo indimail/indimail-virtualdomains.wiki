@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 365 manuals for indimail, indimail-mta and associated software, and 167 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 365 manuals for indimail, indimail-mta and associated software, and 168 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -43,7 +43,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [tcpclient (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1) - creates an outgoing TLS/non-TLS TCP IPv4/IPv6 connection.  
 [tcprules (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1) - compiles rules for tcpserver (1).  
 [tcprulescheck (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprulescheck.1) - checks tcprules  
-[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accepts incoming TLS/non-TLS TCP connections  
+[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accepts incoming TLS/non-TLS TCP IPv4/IPv6 connections  
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
@@ -470,7 +470,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [login\_tasks (3)](https://github.com/mbhangui/indimail-mta/wiki/login_tasks.3) - perform set of important tasks on login  
   
 ### libqmail
-162 manuals  
+163 manuals  
 
 [add\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/add_of.3) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/mbhangui/indimail-mta/wiki/alloc.3) - allocate memory  
@@ -533,6 +533,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [imult16 (3)](https://github.com/mbhangui/indimail-mta/wiki/imult16.3) - integer multiplication with overflow checking  
 [imult32 (3)](https://github.com/mbhangui/indimail-mta/wiki/imult32.3) - integer multiplication with overflow checking  
 [imult64 (3)](https://github.com/mbhangui/indimail-mta/wiki/imult64.3) - integer multiplication with overflow checking  
+[iopause (3)](https://github.com/mbhangui/indimail-mta/wiki/iopause.3) - stateful handling of events based on the poll interface or file descriptors  
 [leapsecs (3)](https://github.com/mbhangui/indimail-mta/wiki/leapsecs.3) - handle UTC leap seconds  
 [mess822 (3)](https://github.com/mbhangui/indimail-mta/wiki/mess822.3) - parse a mail message header in RFC 822 format  
 [mess822\_addr (3)](https://github.com/mbhangui/indimail-mta/wiki/mess822_addr.3) - extract addresses from an RFC 822 field  
