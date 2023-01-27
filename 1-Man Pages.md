@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 365 manuals for indimail, indimail-mta and associated software, and 168 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 365 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -470,7 +470,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [login\_tasks (3)](https://github.com/mbhangui/indimail-mta/wiki/login_tasks.3) - perform set of important tasks on login  
   
 ### libqmail
-163 manuals  
+166 manuals  
 
 [add\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/add_of.3) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/mbhangui/indimail-mta/wiki/alloc.3) - allocate memory  
@@ -562,8 +562,10 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [qgetservbyport\_r (3)](https://github.com/mbhangui/indimail-mta/wiki/qgetservbyport_r.3) - get service entry (reentrant)  
 [qgetservent (3)](https://github.com/mbhangui/indimail-mta/wiki/qgetservent.3) - get service entry  
 [qgetservent\_r (3)](https://github.com/mbhangui/indimail-mta/wiki/qgetservent_r.3) - get service entry (reentrant)  
+[qprintf (3)](https://github.com/mbhangui/indimail-mta/wiki/qprintf.3) - formatted output conversion  
 [qsetgrent (3)](https://github.com/mbhangui/indimail-mta/wiki/qsetgrent.3) - get group file entry  
 [qsetpwent (3)](https://github.com/mbhangui/indimail-mta/wiki/qsetpwent.3) - get password file entry  
+[qsnprintf (3)](https://github.com/mbhangui/indimail-mta/wiki/qsnprintf.3) - formatted output conversion  
 [qtime (3)](https://github.com/mbhangui/indimail-mta/wiki/qtime.3) - transform date and time to ASCII  
 [range\_ptrinbuf (3)](https://github.com/mbhangui/indimail-mta/wiki/range_ptrinbuf.3) - range check pointer in buffer  
 [range\_str2inbuf (3)](https://github.com/mbhangui/indimail-mta/wiki/range_str2inbuf.3) - range check for string in buffer  
@@ -596,6 +598,7 @@ This page documents 365 manuals for indimail, indimail-mta and associated softwa
 [stralloc (3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3) - dynamically allocated strings  
 [sub\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/sub_of.3) - subtract two integers, check for arithmetic overflow  
 [subgetopt (3)](https://github.com/mbhangui/indimail-mta/wiki/subgetopt.3) - get option character from command line  
+[subprintf (3)](https://github.com/mbhangui/indimail-mta/wiki/subprintf.3) - formatted output conversion  
 [substdio (3)](https://github.com/mbhangui/indimail-mta/wiki/substdio.3) - the Sub-Standard Input/Output Library  
 [substdio\_copy (3)](https://github.com/mbhangui/indimail-mta/wiki/substdio_copy.3) - copy an entire input to output  
 [substdio\_in (3)](https://github.com/mbhangui/indimail-mta/wiki/substdio_in.3) - substdio input routines  
