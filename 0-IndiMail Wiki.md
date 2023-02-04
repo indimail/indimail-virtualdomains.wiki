@@ -95,6 +95,7 @@ Table of Contents
    * [Setting limits for your domain](#setting-limits-for-your-domain)
    * [SPAM and Virus Filtering](#spam-and-virus-filtering)
    * [SPAM Control using bogofilter](#spam-control-using-bogofilter)
+   * [Training bogofilter](#training-bogofilter)
    * [SPAM Control using badip control file](#spam-control-using-badip-control-file)
    * [Virus Scanning using QHPSI](#virus-scanning-using-qhpsi)
       * [Using tcprules](#using-tcprules)
@@ -3655,10 +3656,14 @@ If you have installed indimail-spamfilter package, you will have [bogofilter](ht
 
 On of the easiest method to enable bogofilter is to set few environment variable for indimail's <b>qmail-spamfilter</b>(8) the frontend for <b>qmail-queue</b>(8) program. e.g. to enable spam filter on the incoming SMTP on port 25:
 
-bogofilter requires training to work. You can refer to Section 3, Step 8 in the document [INSTALL](INSTALL-indimail.md). You can also have a pre-trained database installed by installing the **bogofilter-wordlist** package.
+bogofilter requires training to work. The next section tells you how to carry out this training. You can also have a pre-trained database installed by installing the **bogofilter-wordlist** package, but it is possible that this may not work well in your setup. You can also refer to Section 3, Step 10 in the document [INSTALL-indimail.md](https://github.com/mbhangui/indimail-virtualdomains/blob/master/.github/INSTALL-indimail.md).
 
 ```
 $ sudo /bin/bash
+# mv /service/qmail-smtpd.25/variables/QMAILQUEUE /service/qmail-smtpd.25/variables/SPAMQUEUE
+# echo /usr/sbin/qmail-spamfilter > /service/qmail-smtpd.25/variables/QMAILQUEUE
+# mv /service/qmail-smtpd.465/variables/QMAILQUEUE /service/qmail-smtpd.465/variables/SPAMQUEUE
+# echo /usr/sbin/qmail-spamfilter > /service/qmail-smtpd.465/variables/QMAILQUEUE
 # echo "/usr/bin/bogofilter -p -d /etc/indimail" > /service/qmail-smtpd.25/variables/SPAMFILTER
 # echo "0" > /service/qmail-smtpd.25/variables/SPAMEXITCODE
 # echo "0" > /service/qmail-smtpd.25/variables/REJECTSPAM
@@ -3676,6 +3681,22 @@ The method describe above is a global SPAM filter. It will happen for all users,
 There is another way you can do spam filtering - during local delivery (you could do for remote delivery, but what would be the point?). IndiMail allows you to call an external program during local/remote delivery by settting **QMAILLOCAL** / **QMAILREMOTE** environment variable. You could use any method to call bogofilter (either directly in *filterargs* control file, or your own script). You can see a Pictorial representation of how this happens. ![LocalFilter](indimail_spamfilter_local.png)
 
 You can also use <b>vcfilter</b>(1) to set up a filter that will place your spam emails in a designated folder for SPAM. Refer to the chapter [Writing Filters for IndiMail](#writing-filters-for-indiMail) for more details.
+
+# Training bogofilter
+
+Training bogofilter requires creating a bogofilter databases with corpus of HAM and SPAM emails with SPAM comprising roughly 30% of the total. A good way to start is download an initial corpus from the spamassasin database. Do not run the below curl command with root privileges.
+
+```
+$ mkdir /home/manny/bogofilter
+$ cd /home/manny/bogofilter
+$ curl -s https://raw.githubusercontent.com/mbhangui/indimail-virtualdomains/master/bogofilter-wordlist-x/download.sh | sh
+$ curl -s https://raw.githubusercontent.com/mbhangui/indimail-virtualdomains/master/bogofilter-wordlist-x/training.sh | sh
+$ sudo cp wordlist.db /etc/indimail
+$ sudo chmod 644 /etc/indimail/wordlist.db
+$ sudo chown indimail:indimail /etc/indimail/wordlist.db
+```
+
+The above steps will download the spamsassin corpus in the directory /home/manny/bogofilter/training and also create a bogofilter spam database wordlist.db trained from spamassasin corpus at http://spamassassin.apache.org/old/publiccorpus. You can keep on updating the subfolders easy\_ham\_2 and spam\_2 subfolders in /home/manny/bogofilter/training directory and run the training.sh script.
 
 # SPAM Control using badip control file
 
