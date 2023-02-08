@@ -3241,6 +3241,8 @@ rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted mess
 Remote host said: 250 ok 1667151965 qp 136468
 ```
 
+There is much more you can do with <u>remote_auth.cdb</u>. Please look at the [CONTROL FILES](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8#control-files) section in the man page for [qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8).
+
 Here is an another example of doing the same thing as above, but using <b>ctrlenv</b> program to set environment variables based on an address. Here we create a cdb file <u>ctrlenvdemo.cdb</u> for fast lookups using the <b>cdb-database</b> program.
 
 ```
