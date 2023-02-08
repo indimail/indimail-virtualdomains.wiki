@@ -3175,7 +3175,7 @@ NOTE: SCRAM authentication has a design flaw. It doesn't have a mechanism to neg
 
 ## Enabling authentication methods for qmail-remote
 
-qmail-remote supports the same authentication mechanism that qmail-smtpd supports. It requires the user credentials to be present in the file <u>/etc/indimail/control/smtproutes</u> or the environment variable <b>SMTPROUTE</b>. The format of this file can be any one of the below forms. You can read in more detail in the [qmail-remote man page](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8).
+qmail-remote supports the same authentication mechanism that qmail-smtpd supports. It requires the user credentials to be present in the file <u>/etc/indimail/control/smtproutes</u> or the environment variable <b>SMTPROUTE</b>. The format of this file can be any one of the below forms. You can read in more detail in the [qmail-remote](https://github.com/mbhangui/indimail-mta/wiki/qmail-remote.8) man page.
 
 ```
 domain:relay username password
