@@ -3184,6 +3184,14 @@ domain:relay:port username password
 domain:relay:port username password envstr
 domain:relay:port:penalty:max_tolerance username password
 domain:relay:port:penalty:max_tolerance username password envstr
+
+# wildcard entries
+:relay:port
+:relay:port username password
+:relay:port username password envstr
+:relay:port:penalty:max_tolerance
+:relay:port:penalty:max_tolerance username password
+:relay:port:penalty:max_tolerance username password envstr
 ```
 
 As an example, let us use the same password for the user `manny` that we set above
