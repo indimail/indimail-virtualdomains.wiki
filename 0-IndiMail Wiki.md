@@ -4725,7 +4725,7 @@ You need to execute the following steps (assuming your web server document root 
 `$ sudo /usr/sbin/svctool --mrtg=/var/www/html/mailmrtg --servicedir=/service`
 
 After carrying out the above step,  check the status of mrtg service
-
+![MRTG Graphs](mrtg.mov "MRTG Graphs")
 ```
 $ sudo svstat /service/mrtg
 /service/mrtg/: up 35254 seconds pid 2443
