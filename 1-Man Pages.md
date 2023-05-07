@@ -271,7 +271,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [cdb-database (8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
 [create\_services (8)](https://github.com/mbhangui/indimail-mta/wiki/create_services.8) - IndiMail/indimail-mta Service Creation Tool  
-[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - runs another program with environment modified, according to a match in control file having key value pairs, key being any address  
+[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - runs another program with environment modified, according to a match in control file having key value ...  
 [dk-filter (8)](https://github.com/mbhangui/indimail-mta/wiki/dk-filter.8) - sign/verify using DK/DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
 [dknewkey (8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [greydaemon (8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
