@@ -190,13 +190,14 @@ IndiMail is a messaging Platform comprising of multiple software packages includ
 [**indimail-mta**](https://github.com/mbhangui/indimail-mta "indimail-mta")
 
 * [qmail](http://cr.yp.to/qmail.html "qmail")
+* [daemontools](https://cr.yp.to/daemontools.html "daemontools")
 * [ucspi-tcp](https://cr.yp.to/ucspi-tcp.html "ucspi-tcp")
 * [serialmail](https://cr.yp.to/serialmail.html "serialmail")
 * [qmailanalog](http://cr.yp.to/qmailanalog.html "qmailanalog")
-* [dotforward](https://cr.yp.to/dot-forward.html "dot-foward")
+* [dot-forward](https://cr.yp.to/dot-forward.html "dot-foward")
 * [fastforward](https://cr.yp.to/fastforward.html "fastforward")
 * [mess822](https://cr.yp.to/mess822.html "mess822")
-* [daemontools](https://cr.yp.to/daemontools.html "daemontools")
+* [libtai](http://cr.yp.to/libtai.html "libtai")
 * [dkim](https://en.wikipedia.org/wiki/DomainKeys_Identified_Mail "DKIM")
 * [SRS2](https://en.wikipedia.org/wiki/Sender_Rewriting_Scheme "SRS2")
 
@@ -5746,16 +5747,29 @@ Currently, the list of supported distributions for IndiMail is
           o SUSE Linux Enterprise 15 SP4
 
     * Red Hat
-          o Fedora 36
           o Fedora 37
+          o Fedora 38
           o Red Hat Enterprise Linux 7
+          o Red Hat Enterprise Linux 8
+          o Red Hat Enterprise Linux 9
+          o EPEL 8
+          o EPEL 9
           o Scientific Linux 7
           o CentOS 7
           o CentOS 8
           o CentOS 8 Stream
-          o CentOS 8 Stream
+          o CentOS 9 Stream
+          o RockyLinux 8
+          o RockyLinux 9
+          o OracleLinux 8
+          o OracleLinux 9
           o AlmaLinux 8
           o AlmaLinux 9
+
+    Some of the above distributions are available on copr - https://copr.fedorainfracloud.org/coprs/cprogrammer/indimail/).
+    You can install indimail packages on a redhat/fedora system by doing
+
+    $ sudo dnf copr enable cprogrammer/indimail
 
     * Debian
           o Debian 10.0
