@@ -2975,7 +2975,7 @@ quota : 5242880 [5.00 Mb]
 curr quota : 0S,0C
 Mail Store IP : 192.168.1.100 (Clustered - local)
 Mail Store ID : 1000
-Sql Database : 192.168.1.100:indimail:ssh-1.5-
+Sql Database : 192.168.1.100:indimail:abcdefgh
 Table Name : indimail
 Relay Allowed : NO
 Days inact : 0 days 00 Hrs 00 Mins 00 Secs
@@ -3033,7 +3033,7 @@ quota         : 524288000 [500.00 MiB]
 curr quota    : 0S,0C
 Mail Store IP : 192.168.2.107 (Clustered - local
 Mail Store ID : 100
-Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+Sql Database  : 192.168.2.107:indimail:abcdefgh:3306:ssl
 TCP/IP Port   : 3306
 Use SSL       : Yes
 SSL Cipher    : TLS_AES_256_GCM_SHA384
@@ -3078,7 +3078,7 @@ quota         : 524288000 [500.00 MiB]
 curr quota    : 0S,0C
 Mail Store IP : 192.168.2.107 (Clustered - local
 Mail Store ID : 100
-Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+Sql Database  : 192.168.2.107:indimail:abcdefgh:3306:ssl
 TCP/IP Port   : 3306
 Use SSL       : Yes
 SSL Cipher    : TLS_AES_256_GCM_SHA384
@@ -3133,7 +3133,7 @@ quota         : 524288000 [500.00 MiB]
 curr quota    : 0S,0C
 Mail Store IP : 192.168.2.107 (Clustered - local
 Mail Store ID : 100
-Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+Sql Database  : 192.168.2.107:indimail:abcdefgh:3306:ssl
 TCP/IP Port   : 3306
 Use SSL       : Yes
 SSL Cipher    : TLS_AES_256_GCM_SHA384
@@ -3167,7 +3167,7 @@ quota         : 524288000 [500.00 MiB]
 curr quota    : 0S,0C
 Mail Store IP : 192.168.2.107 (Clustered - local
 Mail Store ID : 100
-Sql Database  : 192.168.2.107:indimail:ssh-1.5-:3306:ssl
+Sql Database  : 192.168.2.107:indimail:abcdefgh:3306:ssl
 TCP/IP Port   : 3306
 Use SSL       : Yes
 SSL Cipher    : TLS_AES_256_GCM_SHA384
@@ -3553,16 +3553,16 @@ $
 
 # IndiMail Control Files Formats
 
-A little known feature of IndiMail allows some of your control files to be in plain text, cdb or in MySQL. These control files include authdomains, badhelo, badext, badmailfrom, badrcptto, blackholedsender, blackholedrcpt, chkrcptdomains, goodrcptto, relaymailfrom and spamignore. If you have quite a large number of entries in any of the above control files, you can expect a significant performance gains by having these control files in cdb or MySQL.
+A little known feature of IndiMail allows some of your control files to be in plain text, cdb or in MySQL. These control files include authdomains, badhelo, badext, badmailfrom, badrcptto, blackholedsender, blackholedrcpt, chkrcptdomains, goodrcptto, relaymailfrom and spamignore. If you have quite a large number of entries in any of the above control files, you can expect significant performance gains by having these control files in cdb or MySQL.
 
 The mechanism is quite simple. For example, if you have the control file badmailfrom, <b>qmail-smtpd</b> will use badmailfrom. If you have the file badmailfrom.cdb, <b>qmail-smtpd</b> will first do cdb lookup in badmailfrom.cdb. To create badmailfrom.cdb, you need to run the command.
 
 `$ sudo /usr/bin/qmail-cdb badmailfrom`
 
-You can also have your entries in a MySQL table. Let say you have a MySQL server on the server localhost, a database named 'indimail' with user 'indimail' having password 'ssh-1.5-'. To enable the control file in MySQL you need to create the control file with a .sql extension. The following enables the badmailfrom in MySQL
+You can also have your entries in a MySQL table. Let say you have a MySQL server on the server localhost, a database named 'indimail' with user 'indimail' having password 'abcdefgh'. To enable the control file in MySQL you need to create the control file with a .sql extension. The following enables the badmailfrom in MySQL
 
 ```
-# echo "localhost:indimail:ssh-1.5-:indimail:badmailfrom" > badmailfrom.sql
+# echo "localhost:indimail:abcdefgh:indimail:badmailfrom" > badmailfrom.sql
 ```
 
 Once you have created a file badmailfrom.sql, <b>qmail-smtpd</b> will connect to the MySQL server on localhost and look for entry in the column 'email' in the table badmailfrom. If this table does not exist, <b>qmail-smtpd</b> will create an empty table using the following SQL create statement
@@ -3585,7 +3585,7 @@ If you have all the 3 versions of control files existing, IndiMail will first do
 Version 1.7.4 of indiMail and above comes with a utility named **qmail-sql** which allows you to create the MySQL table and also insert values from command line or convert an existing plain text version to MySQL. The below command will create a file <u>badmailfrom.sql</u> in <u>/etc/indimail/control</u> directory and table named <b>bmf</b> in MySQL
 
 ```
-qmail-sql -s localhost -u indimail -p ssh-1.5- -d indimail -t bmf badmailfrom
+qmail-sql -s localhost -u indimail -p abcdefgh -d indimail -t bmf badmailfrom
 ```
 
 Support for control files in MySQL support gets enabled by configuring the control file <u>mysql_lib</u> in <u>/etc/indimail/control</u> directory. This file should contain the full path to the MySQL shared library. e.g. `/usr/lib64/mysql/libmysqlclient.so.21.2.30`. The command `svctool --fixsharedlibs` updates this file. In case you are not using indimail-virtualdomains or do not have MySQL server installed or do not want MySQL to be installed, you can choose to not have the <u>mysql_lib</u> control file.
@@ -3908,7 +3908,7 @@ file /etc/pam.d/pam-multi
 #
 # $Id: pam-multi.in,v 1.2 2020-09-29 10:59:57+05:30 Cprogrammer Exp mbhangui $
 #
-# auth     required  pam-multi.so argv0 -m [select pw_passwd from indimail where pw_name='%u' and pw_domain='%d'] -u indimail -p ssh-1.5- -D indimail -H localhost -P 3306 -d
+# auth     required  pam-multi.so argv0 -m [select pw_passwd from indimail where pw_name='%u' and pw_domain='%d'] -u indimail -p abcdefgh -D indimail -H localhost -P 3306 -d
 # auth     required  pam-multi.so argv0 -s /usr/lib/indimail/modules/iauth.so
 # account  required  pam-multi.so argv0 -s /usr/lib/indimail/modules/iauth.so
 # add -d argument to debug pam-multi lines
@@ -3920,7 +3920,7 @@ account  required  pam-multi.so pam-multi -s /usr/lib/indimail/modules/iauth.so
 file /etc/pam.d/imap. The file /etc/pam.d/pop3 is identical except that it passes -i pop3 to pam-multi in the auth and account section.
 
 ```
-# auth     required  pam-multi.so argv0 -m [select pw_passwd from indimail where pw_name='%u' and pw_domain='%d'] -u indimail -p ssh-1.5- -D indimail -H localhost -P 3306 -d
+# auth     required  pam-multi.so argv0 -m [select pw_passwd from indimail where pw_name='%u' and pw_domain='%d'] -u indimail -p abcdefgh -D indimail -H localhost -P 3306 -d
 # auth     required  pam-multi.so argv0 -s /usr/lib/indimail/modules/iauth.so
 # account  required  pam-multi.so argv0 -i imap -s /usr/lib/indimail/modules/iauth.so
 # add -d argument to debug pam-multi lines
@@ -4691,7 +4691,7 @@ userdb {
 file /etc/dovecot/dovecot-sql.conf
 driver = mysql
 default_pass_scheme = MD5
-connect = host=/run/mysqld/mysqld.sock user=indimail password=ssh-1.5- dbname=indimail
+connect = host=/run/mysqld/mysqld.sock user=indimail password=abcdefgh dbname=indimail
 
 #
 user_query = SELECT pw_name,555 as uid, 555 as gid, pw_dir as home FROM indimail WHERE pw_name = '%n' AND pw_domain = '%d'
@@ -4833,7 +4833,7 @@ getspent    SELECT pw_name,pw_passwd,'1','0','99999','0','0','-1','0' \
 host        localhost
 database    indimail
 username    indimail
-password    ssh-1.5-
+password    abcdefgh
 socket      /var/run/mysqld/mysqld.sock
 pidfile     /run/indimail/nssd.pid
 threads     5
@@ -5768,10 +5768,10 @@ owners.
 
 Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
 
-mysql> CREATE USER indimail identified by 'ssh-1.5-';
-mysql> CREATE USER mysql    identified by '4-57343-';
-mysql> CREATE USER admin    identified by 'benhur20';
-mysql> CREATE USER repl     identified by 'slaveserver';
+mysql> CREATE USER indimail identified by 'abcdefgh';
+mysql> CREATE USER mysql    identified by 'jklmnopq';
+mysql> CREATE USER admin    identified by 'rstuvwxy';
+mysql> CREATE USER repl     identified by 'z1234567';
 mysql> GRANT ALL on *.* to 'mysql';
 mysql> GRANT SELECT,CREATE,ALTER,INDEX,INSERT,UPDATE,DELETE, \
         ->  CREATE TEMPORARY TABLES, \
@@ -5885,7 +5885,7 @@ mysql_host:mysql_user:mysql_pass:mysql_port
 You will use the first syntax when you have MySQL and IndiMail installed on the same host. You will use the second form when you have MySQL installed on a host different from the host on which you have installed IndiMail. The user mysql_user needs to have certain privileges, which we will discuss under the section MySQL Privileges.
 
 ```
-$ sudo /bin/sh -c “localhost:indimail:ssh-1.5-:/var/run/mysqld/mysqld.sock >
+$ sudo /bin/sh -c “localhost:indimail:abcdefgh:/var/run/mysqld/mysqld.sock >
     /etc/indimail/control/host.mysql
 ```
 
@@ -6041,9 +6041,9 @@ You can have these stored as /etc/indimail/svctool.cnf owned by root and with no
 $ ls -l /etc/indimail/svctool.cnf 
 -r-------- 1 root root 88 Nov  2  2018 /etc/indimail/svctool.cnf
 $ sudo cat /etc/indimail/svctool.cnf
-MYSQL_PASS="ssh-1.5-"
-PRIV_PASS="4-57343-"
-ADMIN_PASS="benhur20"
+MYSQL_PASS="abcdefgh"
+PRIV_PASS="jklmnopq"
+ADMIN_PASS="rstuvwxy"
 TMPDIR="/tmp/indimail"
 ```
 
