@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 367 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 450 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -44,11 +44,11 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [tcpclient (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpclient.1) - creates an outgoing TLS/non-TLS TCP IPv4/IPv6 connection.  
 [tcprules (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprules.1) - compiles rules for tcpserver (1).  
 [tcprulescheck (1)](https://github.com/mbhangui/indimail-mta/wiki/tcprulescheck.1) - checks tcprules  
-[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accepts incoming TLS/non-TLS TCP IPv4/IPv6 connections  
+[tcpserver (1)](https://github.com/mbhangui/indimail-mta/wiki/tcpserver.1) - accept incoming TCP IPv4/IPv6, UNIX and TLS/non-TLS connections  
 [who@ (1)](https://github.com/mbhangui/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
-94 manuals  
+97 manuals  
 
 [822addr (1)](https://github.com/mbhangui/indimail-mta/wiki/822addr.1) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/mbhangui/indimail-mta/wiki/822body.1) - print the body of a mail message  
@@ -68,6 +68,8 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [cdbget (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbget.1) - search for records in cdb  
 [cdbgetm (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbgetm.1) - search for multiple records matching a key in cdb  
 [cdbmake (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake.1) - write cdb by reading series of encoded records on input  
+[cdbmake-12 (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-12.1) - write cdb by reading key value pair records on input  
+[cdbmake-sv (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbmake-sv.1) - write cdb by reading /etc/services records on input  
 [cdbstats (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbstats.1) - read cdb on stdin and print statistics  
 [cdbtest (1)](https://github.com/mbhangui/indimail-mta/wiki/cdbtest.1) - read cdb on stdin and test it.  
 [checkaddr (1)](https://github.com/mbhangui/indimail-mta/wiki/checkaddr.1) - match address in 822addr output  
@@ -87,6 +89,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [drate (1)](https://github.com/mbhangui/indimail-mta/wiki/drate.1) - rate control email delivery for domains  
 [except (1)](https://github.com/mbhangui/indimail-mta/wiki/except.1) - reverse the exit code of a program  
 [fastforward (1)](https://github.com/mbhangui/indimail-mta/wiki/fastforward.1) - forward mail according to a cdb database  
+[filterit (1)](https://github.com/mbhangui/indimail-mta/wiki/filterit.1) - Filter incoming mails based on email headers  
 [filterto (1)](https://github.com/mbhangui/indimail-mta/wiki/filterto.1) - perhaps redirect mail to another address  
 [forward (1)](https://github.com/mbhangui/indimail-mta/wiki/forward.1) - forward new mail to one or more addresses.  
 [ifaddr (1)](https://github.com/mbhangui/indimail-mta/wiki/ifaddr.1) - check if address appears in a field in a message.  
@@ -157,7 +160,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [incrmesg (1)](https://github.com/mbhangui/indimail-mta/wiki/incrmesg.1) - Display incremental messages in log files  
 [incrypt (1)](https://github.com/mbhangui/indimail-mta/wiki/incrypt.1) - command line implementation of crypt(3)  
 [initsvc (1)](https://github.com/mbhangui/indimail-mta/wiki/initsvc.1) - Enable / Disable IndiMail services  
-[ischema (1)](https://github.com/mbhangui/indimail-mta/wiki/ischema.1) - indimail schema updater  
+[ischema (1)](https://github.com/mbhangui/indimail-mta/wiki/ischema.1) - indimail database schema updater  
 [ismaildup (1)](https://github.com/mbhangui/indimail-mta/wiki/ismaildup.1) - Duplicate Email eliminator  
 [iwebadmin (1)](https://github.com/mbhangui/indimail-mta/wiki/iwebadmin.1) - CGI program for indimail administration frontend  
 [lockfile (1)](https://github.com/mbhangui/indimail-mta/wiki/lockfile.1) - conditional semaphore-file creator  
@@ -211,8 +214,11 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [bogoutil (1)](https://github.com/mbhangui/indimail-mta/wiki/bogoutil.1) - Dumps, loads, and maintains bogofilter database files  
   
 ### courier-imap
-12 manuals  
+15 manuals  
 
+[authenumerate (1)](https://github.com/mbhangui/indimail-mta/wiki/authenumerate.1) - enumerate courier-imap accounts  
+[authtest (1)](https://github.com/mbhangui/indimail-mta/wiki/authtest.1) - Test courier-imap authentication modules  
+[courierlogins (1)](https://github.com/mbhangui/indimail-mta/wiki/courierlogins.1) - Display stats for POP3/IMAP logins from log files  
 [couriertcpd (1)](https://github.com/mbhangui/indimail-mta/wiki/couriertcpd.1) - the Courier mail server TCP server daemon  
 [couriertls (1)](https://github.com/mbhangui/indimail-mta/wiki/couriertls.1) - the Courier mail server TLS/SSL protocol wrapper  
 [mailbot (1)](https://github.com/mbhangui/indimail-mta/wiki/mailbot.1) - A MIME-aware autoresponder utility  
@@ -237,6 +243,63 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 
 [srs (1)](https://github.com/mbhangui/indimail-mta/wiki/srs.1) - command line interface to libsrs2  
   
+### tinydnssec
+16 manuals  
+
+[dnsfilter (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsfilter.1) - reverse-resolves IP addresses, converting them to host names.  
+[dnsgetroot (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsgetroot.1) - (unknown subject)  
+[dnsip (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip.1) - lookup IP addresses  
+[dnsip6 (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip6.1) - lookup IP addresses  
+[dnsip6q (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsip6q.1) - dns lookup tool  
+[dnsipq (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsipq.1) - dns lookup tool  
+[dnsmx (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsmx.1) - prints the MX records of fqdn  
+[dnsname (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsname.1) - does a reverse lookup for the IP address  
+[dnsnamex (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsnamex.1) - does a reverse lookup for the IP address  
+[dnsq (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsq.1) - sends a non-recursive DNS query to DNS server  
+[dnsqr (1)](https://github.com/mbhangui/indimail-mta/wiki/dnsqr.1) - asks for records of type t under the domain name fqdn  
+[dnstrace (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstrace.1) - dns lookup tool  
+[dnstracesort (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstracesort.1) - dns lookup tool  
+[dnstxt (1)](https://github.com/mbhangui/indimail-mta/wiki/dnstxt.1) - prints the TXT record of fqdn  
+[random-ip (1)](https://github.com/mbhangui/indimail-mta/wiki/random-ip.1) - generate random IP addresses  
+[tinydns-get (1)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-get.1) - is like dnsq(1), but obtains its results from data.cdb in the current directory  
+  
+### ezmlm-idx
+33 manuals  
+
+[ezmlm-accept (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-accept.1) - accept messages in moderation queue  
+[ezmlm-archive (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-archive.1) - create thread and author index for a mailing list archive  
+[ezmlm-cgi (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-cgi.1) - provide WWW access to the list archive  
+[ezmlm-check (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-check.1) - Mails back results of ezmlm list check  
+[ezmlm-checksub (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-checksub.1) - reject senders not subscribed to a mailing list  
+[ezmlm-clean (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-clean.1) - clean moderation directory  
+[ezmlm-confirm (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-confirm.1) - process user actions for message confirm and discard  
+[ezmlm-cron (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-cron.1) - Sets up digest request messages generation via crond  
+[ezmlm-dispatch (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-dispatch.1) - Dispatch an email to other ezmlm programs  
+[ezmlm-gate (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-gate.1) - Gate posts depending on message SENDER  
+[ezmlm-get (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-get.1) - handles mailing list archive retrieval and digests  
+[ezmlm-glconf (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-glconf.1) - create config file for global ezmlm-request address  
+[ezmlm-idx (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-idx.1) - create index for mailing list archive  
+[ezmlm-import (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-import.1) - import messages into an ezmlm archive  
+[ezmlm-issubn (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-issubn.1) - test to see if an address is subscribed to a mailing list  
+[ezmlm-limit (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-limit.1) - Limits traffic to list  
+[ezmlm-list (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-list.1) - show the addresses on a mailing list  
+[ezmlm-make (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-make.1) - create a new mailing list  
+[ezmlm-manage (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-manage.1) - automatically manage a mailing list  
+[ezmlm-moderate (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-moderate.1) - process moderator actions for message acceptance and rejection  
+[ezmlm-queue (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-queue.1) - queue messages using qmail-qmqpc, qmail-multi or qmail-queue  
+[ezmlm-reject (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-reject.1) - reject messages unsuitable for distribution  
+[ezmlm-request (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-request.1) - Process subject line and body ezmlm commands  
+[ezmlm-return (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-return.1) - handle mailing list bounces  
+[ezmlm-rmtab (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-rmtab.1) - remove the subscriber tables for a mailing list  
+[ezmlm-send (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-send.1) - distribute a message to a mailing list  
+[ezmlm-split (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-split.1) - distribute (un)subscribe requests to sublists  
+[ezmlm-store (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-store.1) - store messages posted to a moderated lists and send moderation requests to the moderator(s).  
+[ezmlm-sub (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-sub.1) - manually add addresses to a mailing list  
+[ezmlm-tstdig (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-tstdig.1) - Tests if a digest should be created  
+[ezmlm-unsub (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-unsub.1) - manually remove addresses from a mailing list  
+[ezmlm-warn (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-warn.1) - send out bounce warnings  
+[ezmlm-weed (1)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm-weed.1) - weed out useless messages  
+  
 ## Section 8 - System Administration Commands and Daemons
 
 ### daemontools
@@ -259,7 +322,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [svc (8)](https://github.com/mbhangui/indimail-mta/wiki/svc.8) - controls services monitored by supervise(8).  
 [svok (8)](https://github.com/mbhangui/indimail-mta/wiki/svok.8) - checks whether supervise(8) is running.  
 [svscan (8)](https://github.com/mbhangui/indimail-mta/wiki/svscan.8) - starts and monitors a collection of services  
-[svscanboot (8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8) - starts svscan (8) in the service directories, with output and error messages logged through multilog (8).  
+[svscanboot (8)](https://github.com/mbhangui/indimail-mta/wiki/svscanboot.8) - start svscan in service directories, with output/error logged through multilog.  
 [svstat (8)](https://github.com/mbhangui/indimail-mta/wiki/svstat.8) - prints the status of services monitored by supervise (8).  
 [tai64n (8)](https://github.com/mbhangui/indimail-mta/wiki/tai64n.8) - puts a precise timestamp on each line.  
 [tai64nlocal (8)](https://github.com/mbhangui/indimail-mta/wiki/tai64nlocal.8) - converts precise TAI64N timestamps to a human-readable format.  
@@ -271,7 +334,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [cdb-database (8)](https://github.com/mbhangui/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/mbhangui/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
 [create\_services (8)](https://github.com/mbhangui/indimail-mta/wiki/create_services.8) - IndiMail/indimail-mta Service Creation Tool  
-[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - runs another program with environment modified, according to a match in control file having key value ...  
+[ctrlenv (8)](https://github.com/mbhangui/indimail-mta/wiki/ctrlenv.8) - fetch environment from a control file using a key match and run a program  
 [dk-filter (8)](https://github.com/mbhangui/indimail-mta/wiki/dk-filter.8) - sign/verify using DK/DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
 [dknewkey (8)](https://github.com/mbhangui/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [greydaemon (8)](https://github.com/mbhangui/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
@@ -394,10 +457,35 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [pop3d (8)](https://github.com/mbhangui/indimail-mta/wiki/pop3d.8) - The Courier POP3 server  
 [pop3login (8)](https://github.com/mbhangui/indimail-mta/wiki/pop3login.8) - The Courier POP3 server  
   
-### libdkim
+### libdkim2
 1 manual  
 
 [dkim (8)](https://github.com/mbhangui/indimail-mta/wiki/dkim.8) - exercise the domainkeys library  
+  
+### tinydnssec
+21 manuals  
+
+[axfr-get (8)](https://github.com/mbhangui/indimail-mta/wiki/axfr-get.8) - a DNS zone-transfer client.  
+[axfrdns (8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns.8) - a DNS zone-transfer server.  
+[axfrdns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/axfrdns-conf.8) - sets up a DNS zone-transfer service.  
+[curvedns (8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns.8) - A DNSCurve-capable forwarding DNS server  
+[curvedns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns-conf.8) - sets up a DNSCurve capable forwarding service.  
+[curvedns-keygen (8)](https://github.com/mbhangui/indimail-mta/wiki/curvedns-keygen.8) - Generate private/public key pair for curvedns(8)  
+[dnscache (8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache.8) - a DNS cache.  
+[dnscache-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-conf.8) - sets up a DNS cache service.  
+[pickdns (8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns.8) - A load-balancing DNS server.  
+[pickdns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns-conf.8) - sets up a load-balancing DNS publication service.  
+[pickdns-data (8)](https://github.com/mbhangui/indimail-mta/wiki/pickdns-data.8) - Data tool for pickdns  
+[rbldns (8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns.8) - an IP-address-listing DNS server  
+[rbldns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-conf.8) - sets up an IP-address-listing DNS service.  
+[rbldns-data (8)](https://github.com/mbhangui/indimail-mta/wiki/rbldns-data.8) - data tool for rbldns  
+[tinydns (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns.8) - a DNS server.  
+[tinydns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-conf.8) - sets up a DNS publication service.  
+[tinydns-data (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-data.8) - data tool for tinydns  
+[tinydns-edit (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-edit.8) - edit the (source form of the) database served by tinydns/axfrdns  
+[tinydns-sign (8)](https://github.com/mbhangui/indimail-mta/wiki/tinydns-sign.8) - Signs records in tinydns-data(8) files  
+[walldns (8)](https://github.com/mbhangui/indimail-mta/wiki/walldns.8) - a reverse DNS wall  
+[walldns-conf (8)](https://github.com/mbhangui/indimail-mta/wiki/walldns-conf.8) - sets up a DNS wall service.  
   
 ## Section 5 - File Formats and Conventions
 
@@ -426,6 +514,20 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [procmailex (5)](https://github.com/mbhangui/indimail-mta/wiki/procmailex.5) - procmail rcfile examples  
 [procmailrc (5)](https://github.com/mbhangui/indimail-mta/wiki/procmailrc.5) - procmail rcfile  
 [procmailsc (5)](https://github.com/mbhangui/indimail-mta/wiki/procmailsc.5) - procmail weighted scoring technique  
+  
+### tinydnssec
+2 manuals  
+
+[dnscache-log (5)](https://github.com/mbhangui/indimail-mta/wiki/dnscache-log.5) - Format of the dnscache log  
+[qualification (5)](https://github.com/mbhangui/indimail-mta/wiki/qualification.5) - User's guide to name qualification  
+  
+### ezmlm-idx
+4 manuals  
+
+[ezmlm (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlm.5) - format of ezmlm directory  
+[ezmlmglrc (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmglrc.5) - set up the global ezmlm interface  
+[ezmlmrc (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmrc.5) - ezmlm-make configuration file  
+[ezmlmsubrc (5)](https://github.com/mbhangui/indimail-mta/wiki/ezmlmsubrc.5) - set up a minimal sublist  
   
 ## Section 7 - Miscellaneous
 
@@ -456,6 +558,11 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [maildropfilter (7)](https://github.com/mbhangui/indimail-mta/wiki/maildropfilter.7) - maildrop's filtering language  
 [maildropgdbm (7)](https://github.com/mbhangui/indimail-mta/wiki/maildropgdbm.7) - GDBM/DB support in maildrop  
   
+### tinydnssec
+1 manual  
+
+[djbdns (7)](https://github.com/mbhangui/indimail-mta/wiki/djbdns.7) - overview  
+  
 ## Section 3 - Library Functions
 
 ### indimail-mta
@@ -472,7 +579,7 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [login\_tasks (3)](https://github.com/mbhangui/indimail-mta/wiki/login_tasks.3) - perform set of important tasks on login  
   
 ### libqmail
-166 manuals  
+165 manuals  
 
 [add\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/add_of.3) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/mbhangui/indimail-mta/wiki/alloc.3) - allocate memory  
@@ -597,7 +704,6 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [str\_start (3)](https://github.com/mbhangui/indimail-mta/wiki/str_start.3) - compare prefixes of strings  
 [str\_str (3)](https://github.com/mbhangui/indimail-mta/wiki/str_str.3) - locate a substring  
 [str\_tok (3)](https://github.com/mbhangui/indimail-mta/wiki/str_tok.3) - extract tokens from strings  
-[stralloc (3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3) - dynamically allocated strings  
 [sub\_of (3)](https://github.com/mbhangui/indimail-mta/wiki/sub_of.3) - subtract two integers, check for arithmetic overflow  
 [subgetopt (3)](https://github.com/mbhangui/indimail-mta/wiki/subgetopt.3) - get option character from command line  
 [subprintf (3)](https://github.com/mbhangui/indimail-mta/wiki/subprintf.3) - formatted output conversion  
@@ -640,6 +746,11 @@ This page documents 367 manuals for indimail, indimail-mta and associated softwa
 [umult32 (3)](https://github.com/mbhangui/indimail-mta/wiki/umult32.3) - integer multiplication with overflow checking  
 [umult64 (3)](https://github.com/mbhangui/indimail-mta/wiki/umult64.3) - integer multiplication with overflow checking  
 [wait (3)](https://github.com/mbhangui/indimail-mta/wiki/wait.3) - check child process status  
+  
+### ezmlm-idx
+1 manual  
+
+[stralloc (3)](https://github.com/mbhangui/indimail-mta/wiki/stralloc.3) - dynamically allocated strings  
   
 # MISCELLANEOUS
 
@@ -687,7 +798,7 @@ install_man_pages()
 		make MAN
 		./installer $base/wikis/man < MAN > /dev/null
 	done
-	for i in libdkim libsrs2
+	for i in libdkim2 libsrs2
 	do
 		echo cd $base/indimail-mta/$i-x
 		cd $base/indimail-mta/$i-x
@@ -696,6 +807,19 @@ install_man_pages()
 	echo cd $base/libqmail
 	cd $base/libqmail
 	make DESTDIR=$base/wikis/man install-man >/dev/null
+
+	echo cd $base/tinydnssec/tinydnssec-x
+	cd $base/tinydnssec/tinydnssec-x
+	make -s man
+	./installer $base/wikis/man < MAN > /dev/null
+	cd $base/tinydnssec/tinydnssec-x/curvedns-0.88
+	make -s DESTDIR=$base/wikis/man install-man >/dev/null
+
+	echo cd $base/ezmlm-idx/ezmlm-idx-x
+	cd $base/ezmlm-idx/ezmlm-idx-x
+	make -s man
+	./installer $base/wikis/man < MAN > /dev/null
+
 	for i in indimail altermime flash fortune iwebadmin \
 		logalert mpack nssd pam-multi procmail ripmime fetchmail
 	do
@@ -793,7 +917,7 @@ find $base/wikis/man -type f -print | while read line
 do
 	fn=$(basename $line | sed -e 's{.[0-9]${{')
 	md_dir=$(dirname $line | sed -e 's/man/manpages/')
-	section=$(echo $line|cut -d. -f2)
+	section=$(basename $md_dir | cut -c4-)
 	printf "\rConverting %-30s" $(basename $line)
 	pandoc --from man --to gfm < $line > tmp.md
 	(
@@ -811,8 +935,8 @@ echo "Creating Home.md"
 for i in 1 3 5 7 8
 do
 	/bin/rm -f daemontools.$i.md ucspi-tcp.$i.md indimail-mta.$i.md indimail-virtualdomains.$i.md \
-		indimail-spamfilter.$i.md courier-imap.$i.md libdkim.$i.md libsrs2.$i.md libqmail.$i.md \
-		fetchmail.$i.md unknown.$i.md
+		indimail-spamfilter.$i.md courier-imap.$i.md libdkim2.$i.md libsrs2.$i.md libqmail.$i.md \
+		fetchmail.$i.md tinydnssec.$i.md ezmlm-idx.$i.md unknown.$i.md
 done
 for i in 1 3 5 7 8
 do
@@ -838,11 +962,20 @@ do
 		elif [ -f $base/indimail-mta/indimail-mta-x/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> indimail-mta.$i.md
 			continue
-		elif [ -f $base/indimail-mta/libdkim-x/$topic1.$i ] ; then
-			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libdkim.$i.md
+		elif [ -f $base/indimail-mta/libdkim2-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libdkim2.$i.md
 			continue
 		elif [ -f $base/indimail-mta/libsrs2-x/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libsrs2.$i.md
+			continue
+		elif [ -f $base/tinydnssec/tinydnssec-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> tinydnssec.$i.md
+			continue
+		elif [ -f $base/tinydnssec/tinydnssec-x/curvedns-0.88/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> tinydnssec.$i.md
+			continue
+		elif [ -f $base/ezmlm-idx/ezmlm-idx-x/$topic1.$i ] ; then
+			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> ezmlm-idx.$i.md
 			continue
 		elif [ -f $base/libqmail/base/$topic1.$i ] ; then
 			echo "[$topic2 ($i)]($url/$topic1.$i) - $*  " >> libqmail.$i.md
@@ -948,7 +1081,8 @@ do
 	esac
 	echo ""
 	for j in daemontools ucspi-tcp indimail-mta indimail-virtualdomains \
-		indimail-spamfilter courier-imap fetchmail libdkim libsrs2 libqmail
+		indimail-spamfilter courier-imap fetchmail libdkim2 libsrs2 libqmail \
+		tinydnssec ezmlm-idx
 	do
 		if [ -s $j.$i.md ] ; then
 			count=$(wc -l $j.$i.md | awk '{print $1}')
