@@ -336,7 +336,7 @@ This page documents 453 manuals for indimail, indimail-mta and associated softwa
 [cleanq (8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
 [create\_services (8)](https://github.com/indimail/indimail-mta/wiki/create_services.8) - IndiMail/indimail-mta Service Creation Tool  
 [ctrlenv (8)](https://github.com/indimail/indimail-mta/wiki/ctrlenv.8) - fetch environment from a control file using a key match and run a program  
-[dk-filter (8)](https://github.com/indimail/indimail-mta/wiki/dk-filter.8) - sign/verify using DK/DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
+[dk-filter (8)](https://github.com/indimail/indimail-mta/wiki/dk-filter.8) - sign/verify using DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
 [dknewkey (8)](https://github.com/indimail/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [greydaemon (8)](https://github.com/indimail/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
 [ipmeprint (8)](https://github.com/indimail/indimail-mta/wiki/ipmeprint.8) - (unknown subject)  
@@ -767,9 +767,12 @@ This page documents 453 manuals for indimail, indimail-mta and associated softwa
 # it then uses sorcery to convert them into github markdown
 # License: GPLv2
 
-# $Id: man2md,v 1.3 2022-09-12 23:32:52+05:30 Cprogrammer Exp mbhangui $
+# $Id: man2md,v 1.4 2023-12-31 18:21:35+05:30 Cprogrammer Exp mbhangui $
 
 # $Log: man2md,v $
+# Revision 1.4  2023-12-31 18:21:35+05:30  Cprogrammer
+# moved pages to indimail org
+#
 # Revision 1.3  2022-09-12 23:32:52+05:30  Cprogrammer
 # fixed typo
 #
