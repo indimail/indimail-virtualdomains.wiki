@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 453 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 452 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -330,13 +330,12 @@ This page documents 453 manuals for indimail, indimail-mta and associated softwa
 [tai64nunix (8)](https://github.com/indimail/indimail-mta/wiki/tai64nunix.8) - Convert external TAI64N timestamps to fractional seconds since epoch.  
   
 ### indimail-mta
-70 manuals  
+69 manuals  
 
 [cdb-database (8)](https://github.com/indimail/indimail-mta/wiki/cdb-database.8) - prepare cdb assignments for ctrlenv  
 [cleanq (8)](https://github.com/indimail/indimail-mta/wiki/cleanq.8) - clean up qscanq work directory  
 [create\_services (8)](https://github.com/indimail/indimail-mta/wiki/create_services.8) - IndiMail/indimail-mta Service Creation Tool  
 [ctrlenv (8)](https://github.com/indimail/indimail-mta/wiki/ctrlenv.8) - fetch environment from a control file using a key match and run a program  
-[dk-filter (8)](https://github.com/indimail/indimail-mta/wiki/dk-filter.8) - sign/verify using DKIM (SSP/ADSP optionally) and deliver a mail message for delivery  
 [dknewkey (8)](https://github.com/indimail/indimail-mta/wiki/dknewkey.8) - create a new domain key  
 [greydaemon (8)](https://github.com/indimail/indimail-mta/wiki/greydaemon.8) - greylisting daemon  
 [ipmeprint (8)](https://github.com/indimail/indimail-mta/wiki/ipmeprint.8) - (unknown subject)  
