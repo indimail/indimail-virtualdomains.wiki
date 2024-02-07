@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 452 manuals for indimail, indimail-mta and associated software, and 171 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 452 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -581,7 +581,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [login\_tasks (3)](https://github.com/indimail/indimail-mta/wiki/login_tasks.3) - perform set of important tasks on login  
   
 ### libqmail
-165 manuals  
+166 manuals  
 
 [add\_of (3)](https://github.com/indimail/indimail-mta/wiki/add_of.3) - add two integers, check for arithmetic overflow  
 [alloc (3)](https://github.com/indimail/indimail-mta/wiki/alloc.3) - allocate memory  
@@ -603,6 +603,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [array\_trunc (3)](https://github.com/indimail/indimail-mta/wiki/array_trunc.3) - reduce number of initialized bytes  
 [array\_truncate (3)](https://github.com/indimail/indimail-mta/wiki/array_truncate.3) - reduce number of initialized bytes  
 [assign (3)](https://github.com/indimail/indimail-mta/wiki/assign.3) - assign an integer value, check for truncation  
+[buffer (3)](https://github.com/indimail/indimail-mta/wiki/buffer.3) - generic read/write buffering  
 [byte (3)](https://github.com/indimail/indimail-mta/wiki/byte.3) - The byte library interface  
 [caldate (3)](https://github.com/indimail/indimail-mta/wiki/caldate.3) - calendar dates  
 [caldate\_mjd (3)](https://github.com/indimail/indimail-mta/wiki/caldate_mjd.3) - manipulate calendar dates  
