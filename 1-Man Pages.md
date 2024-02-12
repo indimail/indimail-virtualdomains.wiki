@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 452 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 459 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -12,9 +12,12 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 ## Section 1 - General Commands
 
 ### daemontools
-10 manuals  
+13 manuals  
 
 [inotify (1)](https://github.com/indimail/indimail-mta/wiki/inotify.1) - monitor file system events  
+[installer (1)](https://github.com/indimail/indimail-mta/wiki/installer.1) - create directories, create/copy files, named pipes and devices  
+[instcheck (1)](https://github.com/indimail/indimail-mta/wiki/instcheck.1) - create directories, create/copy files, named pipes and devices  
+[instcheck-daemontools (1)](https://github.com/indimail/indimail-mta/wiki/instcheck-daemontools.1) - create directories, create/copy files, named pipes and devices  
 [multipipe (1)](https://github.com/indimail/indimail-mta/wiki/multipipe.1) - supervise a pipeline of commands  
 [qfilelog (1)](https://github.com/indimail/indimail-mta/wiki/qfilelog.1) - log messages to a single file  
 [qlogselect (1)](https://github.com/indimail/indimail-mta/wiki/qlogselect.1) - selectively copy entries from a qmail log file  
@@ -26,7 +29,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [teepipe (1)](https://github.com/indimail/indimail-mta/wiki/teepipe.1) - copy stdin to a program and stdout  
   
 ### ucspi-tcp
-18 manuals  
+20 manuals  
 
 [addcr (1)](https://github.com/indimail/indimail-mta/wiki/addcr.1) - inserts a CR (015) before each LF (012)  
 [argv0 (1)](https://github.com/indimail/indimail-mta/wiki/argv0.1) - runs a program with a specified 0th argument.  
@@ -36,6 +39,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [finger@ (1)](https://github.com/indimail/indimail-mta/wiki/finger@.1) - gets user information from a remote host.  
 [fixcrio (1)](https://github.com/indimail/indimail-mta/wiki/fixcrio.1) - inserts missing CRs at the ends of lines.  
 [http@ (1)](https://github.com/indimail/indimail-mta/wiki/http@.1) - gets a web page from a remote host.  
+[instcheck-ucspi-tcp (1)](https://github.com/indimail/indimail-mta/wiki/instcheck-ucspi-tcp.1) - create directories, create/copy files, named pipes and devices  
 [mconnect (1)](https://github.com/indimail/indimail-mta/wiki/mconnect.1) - connects to a remote SMTP server.  
 [mconnect-io (1)](https://github.com/indimail/indimail-mta/wiki/mconnect-io.1) - connects to a remote SMTP server.  
 [rblsmtpd (1)](https://github.com/indimail/indimail-mta/wiki/rblsmtpd.1) - blocks mail from RBL-listed sites for any SMTP server that can run under tcpserver (1)  
@@ -45,10 +49,11 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [tcprules (1)](https://github.com/indimail/indimail-mta/wiki/tcprules.1) - compiles rules for tcpserver (1).  
 [tcprulescheck (1)](https://github.com/indimail/indimail-mta/wiki/tcprulescheck.1) - checks tcprules  
 [tcpserver (1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) - accept incoming TCP IPv4/IPv6, UNIX and TLS/non-TLS connections  
+[uinstaller (1)](https://github.com/indimail/indimail-mta/wiki/uinstaller.1) - create directories, create/copy files, named pipes and devices  
 [who@ (1)](https://github.com/indimail/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
-98 manuals  
+99 manuals  
 
 [822addr (1)](https://github.com/indimail/indimail-mta/wiki/822addr.1) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/indimail/indimail-mta/wiki/822body.1) - print the body of a mail message  
@@ -96,6 +101,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [iftocc (1)](https://github.com/indimail/indimail-mta/wiki/iftocc.1) - check for blind carbon copies  
 [iftoccfrom (1)](https://github.com/indimail/indimail-mta/wiki/iftoccfrom.1) - check if recipient is listed in To, CC or From field in a message  
 [inewaliases (1)](https://github.com/indimail/indimail-mta/wiki/inewaliases.1) - create a forwarding database from /etc/aliases  
+[instcheck-indimail-mta (1)](https://github.com/indimail/indimail-mta/wiki/instcheck-indimail-mta.1) - create directories, create/copy files, named pipes and devices  
 [maildir2mbox (1)](https://github.com/indimail/indimail-mta/wiki/maildir2mbox.1) - move mail from a maildir to an mbox  
 [maildircmd (1)](https://github.com/indimail/indimail-mta/wiki/maildircmd.1) - pipe a maildir through a command  
 [maildirdeliver (1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1) - deliver a mail message to a maildir  
@@ -245,7 +251,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [srs (1)](https://github.com/indimail/indimail-mta/wiki/srs.1) - command line interface to libsrs2  
   
 ### tinydnssec
-16 manuals  
+17 manuals  
 
 [dnsfilter (1)](https://github.com/indimail/indimail-mta/wiki/dnsfilter.1) - reverse-resolves IP addresses, converting them to host names.  
 [dnsgetroot (1)](https://github.com/indimail/indimail-mta/wiki/dnsgetroot.1) - (unknown subject)  
@@ -261,6 +267,7 @@ This page documents 452 manuals for indimail, indimail-mta and associated softwa
 [dnstrace (1)](https://github.com/indimail/indimail-mta/wiki/dnstrace.1) - dns lookup tool  
 [dnstracesort (1)](https://github.com/indimail/indimail-mta/wiki/dnstracesort.1) - dns lookup tool  
 [dnstxt (1)](https://github.com/indimail/indimail-mta/wiki/dnstxt.1) - prints the TXT record of fqdn  
+[instcheck-tinydnssec (1)](https://github.com/indimail/indimail-mta/wiki/instcheck-tinydnssec.1) - create directories, create/copy files, named pipes and devices  
 [random-ip (1)](https://github.com/indimail/indimail-mta/wiki/random-ip.1) - generate random IP addresses  
 [tinydns-get (1)](https://github.com/indimail/indimail-mta/wiki/tinydns-get.1) - is like dnsq(1), but obtains its results from data.cdb in the current directory  
   
