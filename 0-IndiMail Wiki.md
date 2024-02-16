@@ -416,7 +416,7 @@ where:
 * Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256) - This is the Received line put by [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) which tells the HELO argument was argos.indimail.org, using bits=256 channel with TLSv1.3 and TLS_AES_256_GCM_SHA384 cipher. Also this was an authenticated SMTP session using the account testuser01@example.com
 * Fri, 21 Oct 2022 23:04:36 +0530 is time and date (RFC 5322 format) at which [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) created the message.
 
-NOTE: You can hide hosts/IP addresses in the received header by setting <b>HIDE_HOST</b> environment variable to any non-empty string. You may want to do that to hide your internal IP addresses and hosts.
+**NOTE**: You can hide hosts/IP addresses in the received header by setting <b>HIDE_HOST</b> environment variable to any non-empty string. You may want to do that to hide your internal IP addresses and hosts.
 
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) places a messages in the queue in four stages:
 
@@ -665,7 +665,7 @@ When both queueX/local/split/<u>inode</u> and queueX/remote/split/<u>inode</u> h
 2. Deleting queueX/info/split/<u>inode</u>.
 3. Deleting queueX/mess/split/<u>inode</u>.
 
-Partially queued and partially dequeued messages left when a system crash interrupts [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) or [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) are deleted by [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) using [qmail-clean(8)](https://github.com/indimail/indimail-mta/wiki/qmail-clean.8), another long-running daemon started by [qmail-start(8)](https://github.com/indimail/indimail-mta/wiki/qmail-start.8). Messages with a queueX/mess/split/<u>inode</u> file and possibly an queueX/intd/<u>inode</u> but no todo, info, local, remote, or bounce, are safe to delete after 36 hours because [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) kills itself after 24 hours. Similarly, files in the pid directory more than 36 hours old are also deleted.
+Partially queued and partially dequeued messages, left when a system crash interrupts [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) or [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8), are deleted by [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) using [qmail-clean(8)](https://github.com/indimail/indimail-mta/wiki/qmail-clean.8), another long-running daemon started by [qmail-start(8)](https://github.com/indimail/indimail-mta/wiki/qmail-start.8). Messages with a queueX/mess/split/<u>inode</u> file and possibly an queueX/intd/<u>inode</u>, but no todo, info, local, remote, or bounce, are safe to delete after 36 hours because [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) kills itself after 24 hours. Similarly, files in the pid directory more than 36 hours old are also deleted.
 
 If the computer crashes while [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) is trying to queue a message, or while [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) is eliminating a message, the message may be left in state S2 or S3.
 
@@ -831,9 +831,9 @@ You just need to set the HOME environment variable to the home directory of the 
 	QUEUE_BASE=/var/indimail/queue
 
 
-NOTE: The program [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) that indimail-mta uses, is powerful because of it's recursive feature. It has the ability to hyperlink additional directories/files having environment variables using .<u>envdir</u> and .<u>envfile</u>.
+**NOTE**: The program [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) that indimail-mta uses, is powerful because of it's recursive feature. It has the ability to hyperlink additional directories/files having environment variables using .<u>envdir</u> and .<u>envfile</u>.
 
-NOTE: The following clients use <u>defaultqueue</u> from <b>/etc/indimail/control</b> and .<u>defaultqueue</u> from $HOME - [condredirect(1)](https://github.com/indimail/indimail-mta/wiki/condredirect.1), [dot-forward(1)](https://github.com/indimail/indimail-mta/wiki/dot-forward.1), [fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1), [filterto(1)](https://github.com/indimail/indimail-mta/wiki/filterto.1), [forward(1)](https://github.com/indimail/indimail-mta/wiki/forward.1), [maildirserial(1)](https://github.com/indimail/indimail-mta/wiki/maildirserial.1), [new-inject(1)](https://github.com/indimail/indimail-mta/wiki/new-inject.1), [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8), [qmail-showctl(8)](https://github.com/indimail/indimail-mta/wiki/qmail-showctl.8), [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8), [qnotify(1)](https://github.com/indimail/indimail-mta/wiki/qnotify.1), [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1), [queue-fix(8)](https://github.com/indimail/indimail-mta/wiki/queue-fix.8), [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1), [rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1), [rrt(1)](https://github.com/indimail/indimail-mta/wiki/rrt.1), [qmail-tcpto(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpto.8), [qmail-tcpok(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpok.8).
+**NOTE**: The following clients use <u>defaultqueue</u> from <b>/etc/indimail/control</b> and .<u>defaultqueue</u> from $HOME - [condredirect(1)](https://github.com/indimail/indimail-mta/wiki/condredirect.1), [dot-forward(1)](https://github.com/indimail/indimail-mta/wiki/dot-forward.1), [fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1), [filterto(1)](https://github.com/indimail/indimail-mta/wiki/filterto.1), [forward(1)](https://github.com/indimail/indimail-mta/wiki/forward.1), [maildirserial(1)](https://github.com/indimail/indimail-mta/wiki/maildirserial.1), [new-inject(1)](https://github.com/indimail/indimail-mta/wiki/new-inject.1), [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8), [qmail-showctl(8)](https://github.com/indimail/indimail-mta/wiki/qmail-showctl.8), [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8), [qnotify(1)](https://github.com/indimail/indimail-mta/wiki/qnotify.1), [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1), [queue-fix(8)](https://github.com/indimail/indimail-mta/wiki/queue-fix.8), [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1), [rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1), [rrt(1)](https://github.com/indimail/indimail-mta/wiki/rrt.1), [qmail-tcpto(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpto.8), [qmail-tcpok(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpok.8).
 
 # IndiMail Queue Mechanism
 
@@ -959,7 +959,7 @@ $ sudo cp /usr/share/indimail/boot/systemd.override.conf /etc/systemd/system/svs
 $ sudo systemctl daemon-reload
 ```
 
-NOTE: From Fedora 15 onwards, upstart has been replaced by a service called systemd. Due to improper rpm package upgrade scripts, some system services previously enabled in Fedora 14, may not be enabled after upgrading to Fedora 15. To determine if a service is impacted, run the systemctl status command as shown below.
+**NOTE**: From Fedora 15 onwards, upstart has been replaced by a service called systemd. Due to improper rpm package upgrade scripts, some system services previously enabled in Fedora 14, may not be enabled after upgrading to Fedora 15. To determine if a service is impacted, run the systemctl status command as shown below.
 
 ```
 # systemctl is-enabled svscan.service && echo "Enabled on boot" || echo "Disabled on boot"
@@ -983,7 +983,7 @@ or
 $ qmailctl start # Universal
 ```
 
-NOTE: FreeBSD uses /usr/local/etc/rc.d/svscan. OSX uses LaunchDaemon with the configuration in /Library/LaunchDaemons/org.indimail.svscan.plist
+**NOTE**: FreeBSD uses /usr/local/etc/rc.d/svscan. OSX uses LaunchDaemon with the configuration in /Library/LaunchDaemons/org.indimail.svscan.plist
 
 You can automate the above service creation for systemd by running the [initsvc(1)](https://github.com/indimail/indimail-mta/wiki/initsvc.1) command. In fact the command works for Linux, FreeBSD and OSX to enable IndiMail to get started at boot (even though FreeBSD, OSX do not use systemd).
 
@@ -1371,9 +1371,9 @@ The below configuration causes all inbound SMTP email to be fed through the filt
 $ sudo /bin/bash
 # echo /usr/local/bin/myfilter > /service/qmail-smtpd.25/variables/FILTERARGS
 # svc -r /service/qmail-smtpd.25
-
-NOTE: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
 ```
+
+**NOTE**: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
 
 ### Using QMAILQUEUE with qmail-qfilter
 
@@ -1390,7 +1390,7 @@ $ sudo /bin/bash
 
 To make it easy, indimail-mta provides a [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) frontend, [qfrontend(1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1) that calls all your filters. All you have to do is write your script with a filename that starts with `qf-` and place them in /usr/libexec/indimail/qfilters directory. To enable the filters edit the file /etc/indimail/control/qfilters and add the filename (without the full path) in this file. Take a look at existing filters in the /usr/libexec/indimail/qfilters.
 
-NOTE: you can define **QQF_MAILQUEUE** to <u>/usr/bin/qmail-nullqueue</u> to discard the mail (blackhole) if you want to discard mails matching certain conditions that you want.
+**NOTE**: you can define **QQF_MAILQUEUE** to <u>/usr/bin/qmail-nullqueue</u> to discard the mail (blackhole) if you want to discard mails matching certain conditions that you want.
 
 ### Using QMAILQUEUE with your own program
 
@@ -1404,7 +1404,7 @@ $ sudo /bin/bash
 # svc -r /service/qmail-smtpd.25
 ```
 
-NOTE: You can set the environment variable NULLQUEUE before calling [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) to discard the mail completely (blackhole).
+**NOTE**: You can set the environment variable NULLQUEUE before calling [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) to discard the mail completely (blackhole).
 
 ## Filtering during local / remote delivery
 
@@ -1419,7 +1419,7 @@ $ sudo /bin/bash
 ```
 
 If you want to filter only for local delivery or only for remote delivery, you can use the environment variable <b>QMAILLOCAL</b> or <b>QMAILREMOTE</b>. <b>QMAILLOCAL</b> is defined only for local deliveries while <b>QMAILREMOTE</b> is defined only for remote deliveries.
-NOTE: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
+**NOTE**: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
 e.g. the below script skips filtering for remote deliveries
 
 ```
@@ -1440,7 +1440,7 @@ e.g. The following entry in /etc/indimail/control/filterargs causes all mails to
 
 yahoo.com:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat
 
-NOTE: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
+**NOTE**: If the program myfilter returns 100, the message will be bounced. If it returns 2, the message will be discarded (blackholed).
 
 ### Using QMAILLOCAL or QMAILREMOTE environment variables
 
@@ -1453,7 +1453,7 @@ exec qmail-local  "$@"     #(for local deliveries)
 exec qmail-remote "$@"     #(for remote deliveries)
 ```
 
-NOTE: You can exit with value 0 instead of calling [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8) / [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) to discard the mail completely (blackhole)
+**NOTE**: You can exit with value 0 instead of calling [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8) / [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) to discard the mail completely (blackhole)
 
 ## Using dot-qmail(5) and filterit(1)
 
@@ -1524,7 +1524,8 @@ Assuming you write the program myscript to call [maildirdeliver(1)](https://gith
 `$ valias -i "|/usr/local/bin/myfilter" testuser01@example.com`
 
 Now any mail sent to testuser01@example.com will be given to the program /usr/local/bin/myfilter as standard input.
-NOTE: you can exit with value 0 instead of calling the [maildirdeliver(1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1) program to discard the mail completely (blackhole).
+
+**NOTE**: you can exit with value 0 instead of calling the [maildirdeliver(1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1) program to discard the mail completely (blackhole).
 
 ## Using IndiMail rule based filter - vfilter
 
@@ -1534,7 +1535,7 @@ indimail-mta's [filterit](https://github.com/indimail/indimail-mta/wiki/filterit
 $ vcfilter -i -t myfilter -h Subject -c 0 -k "failure notice" -f /NoDeliver -b "2|/usr/local/bin/myfilter" testuser01@example.com
 ```
 
-NOTE: you can exit with value 0 instead of putting anything on standard output to discard the mail completely (blackhole).
+**NOTE**: you can exit with value 0 instead of putting anything on standard output to discard the mail completely (blackhole).
 
 ## Examples Filters
 
@@ -3880,7 +3881,7 @@ $ sudo /usr/sbin/alternatives --install \
     /usr/sbin/alternatives --set mta /usr/bin/sendmail
 ```
 
-NOTE: archlinux doesn't have the alternatives command.
+**NOTE**: archlinux doesn't have the alternatives command.
 
 # Post Handle Scripts
 
@@ -4203,7 +4204,7 @@ $ gsasl -d --hostname=argos.indimail.org --x509-ca-file="" -a manny@example.com 
 $ swaks --to testuser@example.com --server localhost -port 587 --a CRAM-SHA1 -au manny@example.com -ap supersecret
 ```
 
-NOTES: 
+**NOTES**: 
     1. SCRAM authentication has a design flaw. It doesn't have a mechanism to negotiate the SCRAM variant to use, the iteration count to use. The result of this is that one will be restricted to create users wth passwords supporing just one fixed variant and a fixed iteration count. You can use either **SCRAM-SHA-1** or **SCRAM-SHA-256** and not both. See https://blog.josefsson.org/2021/06/08/whats-wrong-with-scram/. The other way is to break the unique user+domain combination for <u>indimail</u> table in the MySQL database and store passwords for all variants when you add/modify users. That would make password management having gargantuan complications and prone to password mismatch within the different variants. And what do you do if these armchair RFC writers come up with a new SCRAM variant? Ask the users to change passwords to support the new SCRAM variant? And if you want to put yourself in a soup, imagine few users having a different iteration count!!!
     2. Rather than spending effort on implementing SCRAM authentication, it will require much less effort to encrypt the communication channel using SSL/TLS. I don't personally visualize SCRAM to ever get popular. It's too damn bloody complicated.
 
@@ -4323,7 +4324,7 @@ There are many methods. Choose any of the below after studying them. I prefer 3 
 5. For allowing relay to specific domains use control file <u>relaydomains</u>.
 6. For allowing specific users (native addresses) use control file <u>relaymailfrom</u>.
 
-NOTE: you should use 1 & 2 only if if the host having the sender's IP is under your control and you have good security policies for the host (however ‘what is a good security’ can be very subjective)
+**NOTE**: you should use 1 & 2 only if if the host having the sender's IP is under your control and you have good security policies for the host (however ‘what is a good security’ can be very subjective)
 
 ## Using tcp.smtp
 
@@ -4350,7 +4351,7 @@ If you modify the <u>tcp.smtp</u> file, you have to rebuild a cdb database <u>tc
 
 `$ sudo /usr/bin/qmailctl cdb`
 
-NOTE: Remember that you are exposed to unrestricted relaying from any of the IP addresses listed in <u>tcp.smtp</u>
+**NOTE**: Remember that you are exposed to unrestricted relaying from any of the IP addresses listed in <u>tcp.smtp</u>
 
 ## Using control file relayclients
 
@@ -5206,7 +5207,7 @@ $ sudo /usr/sbin/svctool --greylist=1999 --servicedir=/service --min-resend-min=
    --save-interval=5 --whitelist=greylist.whitelist
 ```
 
-NOTE: The above service has already been setup for you, if you have done a binary installation of IndiMail/indimail-mta
+**NOTE**: The above service has already been setup for you, if you have done a binary installation of IndiMail/indimail-mta
 
 ## Enabling greylisting in SMTP
 
@@ -5277,7 +5278,7 @@ $ sudo /bin/bash
 # systemctl enable dovecot
 ```
 
-NOTE: replace dnf with yum for distros like RHEL, CentOS, etc. For openSUSE, SUSE replace dnf with zypper
+**NOTE**: replace dnf with yum for distros like RHEL, CentOS, etc. For openSUSE, SUSE replace dnf with zypper
 
 ### For Debian based systems
 
@@ -5300,7 +5301,7 @@ protocols = imap pop3
 import_environment = QUERY_CACHE=1 DOMAIN_LIMITS=1 INFIFODIR=/run/indimail/inlookup INFIFO=infifo
 ```
 
-NOTE: If you decide to use any of indimail's checkpassword authentication modules and if you need to enable **QUERY_CACHE** above, make sure to comment out `#PrivateTmp=true` in the file <u>/usr/lib/systemd/system/dovecot.service</u>. If you don't disable PrivateTmp and you are using any of the indimail's checkpassword modules for authentication, the modules will not be able to communicate with inlookup query daemon. This is because the /tmp that inlookup uses will be different from the /tmp directory that dovecot auth process will use. checkpassword modules create a fifo in the /tmp directory and exchange the name with inlookup through another fifo. If you do disable PrivateTmp, then do not forget to issue the command
+**NOTE**: If you decide to use any of indimail's checkpassword authentication modules and if you need to enable **QUERY_CACHE** above, make sure to comment out `#PrivateTmp=true` in the file <u>/usr/lib/systemd/system/dovecot.service</u>. If you don't disable PrivateTmp and you are using any of the indimail's checkpassword modules for authentication, the modules will not be able to communicate with inlookup query daemon. This is because the /tmp that inlookup uses will be different from the /tmp directory that dovecot auth process will use. checkpassword modules create a fifo in the /tmp directory and exchange the name with inlookup through another fifo. If you do disable PrivateTmp, then do not forget to issue the command
 
 ```
 # systemctl daemon-reload
@@ -6015,7 +6016,7 @@ Non SSL Version Install/Configuration
     );
     ```
 
-    NOTE: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA_ADMIN privileges. man [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1)
+    **NOTE**: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA_ADMIN privileges. man [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1)
     This file should have read permission for apache group
 
     ```
@@ -6150,7 +6151,7 @@ Non SSL Version Install/Configuration
               'iwebadmin',
        );
        ```
-       NOTE: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA_ADMIN privileges. man vmoduser(1)
+       **NOTE**: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA_ADMIN privileges. man vmoduser(1)
        This file should have read permissions for apache group
 
        ```
@@ -6326,7 +6327,7 @@ Non SSL Version Install/Configuration
     $ sudo service httpd restart
     * Login to webmail at https://indimail.org/indimail
 
-NOTE: Replace indimail.org with domain that you have configured
+**NOTE**: Replace indimail.org with domain that you have configured
 
 # Setting up MySQL
 
@@ -6493,7 +6494,7 @@ You can start mysqld my issuing the command
 
 `$ sudo service mysqld start`
 
-NOTE: On some system you might have to replace mysqld with mysql while issuing the above command. After you do this, you will see mysqld_safe in the process list.
+**NOTE**: On some system you might have to replace mysqld with mysql while issuing the above command. After you do this, you will see mysqld_safe in the process list.
 
 If you have installed MariaDB there is no confusion to startup MySQL. The command will be
 
@@ -6525,7 +6526,7 @@ total 8
 -rwxr-xr-x. 1 root root  423 Feb  5 12:57 run
 ```
 
-NOTE: You don’t need the mysql [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) service if you use the system installation default. If you have created this service, you can have [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) not start up mysqld by issuing the following command
+**NOTE**: You don’t need the mysql [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) service if you use the system installation default. If you have created this service, you can have [supervise(8)](https://github.com/indimail/indimail-mta/wiki/supervise.8) not start up mysqld by issuing the following command
 
 `$ sudo touch /service/mysql.3306/down`
 
@@ -6549,7 +6550,7 @@ Confirm new password:
 ```
 Warning: Since password will be sent to server in plain text, use ssl connection to ensure password safety.
 
-NOTE: In case of MariaDB, the root password is not set and you will have to just press the Return key for the “Enter password:” prompt.
+**NOTE**: In case of MariaDB, the root password is not set and you will have to just press the Return key for the “Enter password:” prompt.
 Now you can connect to MySQL using the new password set for user root above.
 
 ```
@@ -6583,7 +6584,7 @@ mysql> DELETE from user  where host=’localhost’ and user=’root’;
 mysql> FLUSH PRIVILEGES;
 ```
 
-NOTE: for MariaDB, you will have to execute few additional MySQL statements. The statements below also achieves what the script /bin/mysql\_secure\_installation does for MariaDB installations.
+**NOTE**: for MariaDB, you will have to execute few additional MySQL statements. The statements below also achieves what the script /bin/mysql\_secure\_installation does for MariaDB installations.
 
 ```
 $ mysql -u root -p
@@ -6602,7 +6603,7 @@ MariaDB [(none)]> DROP DATABASE test;
 MariaDB [(none)]> FLUSH PRIVILEGES;
 ```
 
-NOTE: After using the above commands, you will no longer have the MySQL user root. Instead you will use the user mysql for all privileged operations.
+**NOTE**: After using the above commands, you will no longer have the MySQL user root. Instead you will use the user mysql for all privileged operations.
 
 ## Creating MySQL Configuration
 
@@ -6853,7 +6854,8 @@ IndiMail now has docker images. You can read about installing Docker [here](http
 `$ sudo service docker start`
 
 To avoid having to use sudo when you use the docker command, create a Unix group called docker and add users to it. When the docker daemon starts, it makes the ownership of the Unix socket read/writable by the docker group.
-NOTE: Warning: The docker group is equivalent to the root user; For details on how this impacts security in your system, see [Docker Daemon attack surface](https://docs.docker.com/engine/security/security/#docker-daemon-attack-surface)
+
+**NOTE**: Warning: The docker group is equivalent to the root user; For details on how this impacts security in your system, see [Docker Daemon attack surface](https://docs.docker.com/engine/security/security/#docker-daemon-attack-surface)
 
 ```
 $ sudo groupadd docker
@@ -6938,8 +6940,7 @@ You now have a fully functional mail server with a pre-configured virtual domain
 You can make your changes to the container and commit changes by using the docker commit command. Learning how to use docker is not difficult. Just follow the Docker Documentation. If you are lazy like me, just read the Getting Started guide.
 I am also a newbie as far as docker is concerned. Do let me know your experience with network settings and other advanced docker topics, that you may be familiar with. Do send few bottles of beer my way if you can.
 
-NOTE:
-Currently IndiMail supports both docker and podman. Both commands are interchangeble. There is much that has happened since this chapter was written in Apr 2016. You should be actually reading [this](https://github.com/indimail/indimail-docker/blob/master/README.md "Docker README ").
+**NOTE**: Currently IndiMail supports both docker and podman. Both commands are interchangeble. There is much that has happened since this chapter was written in Apr 2016. You should be actually reading [this](https://github.com/indimail/indimail-docker/blob/master/README.md "Docker README ").
 
 # Taking Backups
 
@@ -7272,7 +7273,7 @@ Note: <b>todo-proc</b> is a dedicated todo processor whose basic working comes f
  * automatic queue cleanups (qmail-clean)
  * queue viewing (qmail-qread)
  * detailed delivery statistics (qmailanalog)
- * Configurable number of queues for load balancing. A queue in indimail is configurable by three environment variables QUEUE\_BASE, QUEUE\_COUNT, and QUEUE\_START. A queue in IndiMail is a collection of queues. Each queue in the collection can have one or more SMTP listener but a single or no delivery ([qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) process. It is possible to have the entire queue collection without a delivery process (e.g. SMTP on port 366 – ODMR). The QUEUE\_COUNT can be defined based on how powerful your host is (IO bandwidth, etc). NOTE: This configurable number of queues is possibe with a single installation and does not require you to install multiple instances of qmail.
+ * Configurable number of queues for load balancing. A queue in indimail is configurable by three environment variables QUEUE\_BASE, QUEUE\_COUNT, and QUEUE\_START. A queue in IndiMail is a collection of queues. Each queue in the collection can have one or more SMTP listener but a single or no delivery ([qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) process. It is possible to have the entire queue collection without a delivery process (e.g. SMTP on port 366 – ODMR). The QUEUE\_COUNT can be defined based on how powerful your host is (IO bandwidth, etc). NOTE: This configurable number of queues is possibe with a single installation and does not require you to install multiple instances as is required for qmail.
  * dynamic number, based on queue load, using qscheduler.
  * Ability to hold local, remote or both deliveries (holdlocal, holdremote control file)
  * Qmail Queue Extra Header – Ability to pass extra headers to local and remote deliveries via [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) (Environment variable QQEH).
