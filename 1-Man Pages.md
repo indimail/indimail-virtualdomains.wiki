@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 459 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 460 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -53,7 +53,7 @@ This page documents 459 manuals for indimail, indimail-mta and associated softwa
 [who@ (1)](https://github.com/indimail/indimail-mta/wiki/who@.1) - prints the list of active users on a remote host.  
   
 ### indimail-mta
-99 manuals  
+100 manuals  
 
 [822addr (1)](https://github.com/indimail/indimail-mta/wiki/822addr.1) - extract 822 headers with values from email.  
 [822body (1)](https://github.com/indimail/indimail-mta/wiki/822body.1) - print the body of a mail message  
@@ -66,6 +66,7 @@ This page documents 459 manuals for indimail, indimail-mta and associated softwa
 [822headerok (1)](https://github.com/indimail/indimail-mta/wiki/822headerok.1) - Check if email message header is 822-compliant.  
 [822print (1)](https://github.com/indimail/indimail-mta/wiki/822print.1) - print a mail message  
 [822received (1)](https://github.com/indimail/indimail-mta/wiki/822received.1) - print the Received fields in a mail message  
+[authcram (1)](https://github.com/indimail/indimail-mta/wiki/authcram.1) - Generate Response to a CRAM method challenge  
 [autoresponder (1)](https://github.com/indimail/indimail-mta/wiki/autoresponder.1) - Rate and time limited autoresponder for qmail/indimail  
 [batv (1)](https://github.com/indimail/indimail-mta/wiki/batv.1) - Bounce Address Tag Validation Tester for indimail-mta  
 [bouncesaying (1)](https://github.com/indimail/indimail-mta/wiki/bouncesaying.1) - perhaps bounce each incoming message  
@@ -124,9 +125,9 @@ This page documents 459 manuals for indimail, indimail-mta and associated softwa
 [qaes (1)](https://github.com/indimail/indimail-mta/wiki/qaes.1) - qmail/IndiMail AES Encryption/Decryption Utility  
 [qarf (1)](https://github.com/indimail/indimail-mta/wiki/qarf.1) - qmail/IndiMail Abuse Report Format Generator  
 [qbase64 (1)](https://github.com/indimail/indimail-mta/wiki/qbase64.1) - base64 encode/decode data and print to standard output  
+[qcat (1)](https://github.com/indimail/indimail-mta/wiki/qcat.1) - concatenate files and print on the standard output  
 [qdane (1)](https://github.com/indimail/indimail-mta/wiki/qdane.1) - qmail DANE/TLSA RR verification daemon  
 [qfrontend (1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1) - frontend for executing qmail-qfilter filters  
-[qmail-cat (1)](https://github.com/indimail/indimail-mta/wiki/qmail-cat.1) - concatenate files and print on the standard output  
 [qmail-qfilter (1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) - front end for qmail-queue that does filtering  
 [qmail-rm (1)](https://github.com/indimail/indimail-mta/wiki/qmail-rm.1) - Remove mails from Queue  
 [qmaildirmake (1)](https://github.com/indimail/indimail-mta/wiki/qmaildirmake.1) - create a maildir for incoming mail  
