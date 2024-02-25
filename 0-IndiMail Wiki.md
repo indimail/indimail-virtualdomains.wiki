@@ -262,7 +262,7 @@ The primary purpose of this document is to know indimail with intimate details w
 
 When you install indimail-virtualdomains, a shared library from the package is dynamically loaded by indimail-mta to provide virtual domain support in indimail-mta, along with the ability to work with IMAP/POP3 retrieval daemons (provided by the indimail-access package). The shared library is a file named <u>indimail.so</u> and is placed in your system directory for shared libraries (<u>/lib</u>, <u>/lib64</u>, etc). The library allows one to use the standard C library functions to access user's home directory. This allows you to use any IMAP/POP3 retrieval daemons for accessing your local Maildirs. [dovecot](https://www.dovecot.org/), [courier-imap](https://www.courier-mta.org/imap/), [RoundCubemail](https://roundcube.net/), [SquirrelMail](https://squirrelmail.org/) are few of the many IMAP/POP3 software that are being used by few users to access mails managed by indimail-virtualdomains. The **indimail-access** package is a fork of the courier-imap server optimized to work with **daemontools**, **ucspi-tcp**, **indimail-mta** and **indimail-virtualdomains**.
 
-indimail-virtualdomains provides programs to manage multiple virtual domains on a single host. It allows extending any of the domains across multiple servers. With indimail-mta installed, two compoments - [qmail-rspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-rspawn.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) can act as an SMTP router/interceptor. Both the components use a **MySQL** database to know the location of each and every user. Similarly, the Mail Delivery Agent (MDA) [vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8) uses the same MySQL database, allowing it to re-route any email to any server where the user's mailbox is present. Additionally, indimail-virtualdomains provide [proxyimap(8)](https://github.com/indimail/indimail-mta/wiki/proxyimap.8) and [proxypop3(8)](https://github.com/indimail/indimail-mta/wiki/proxypop3.8) - proxies for IMAP and POP3 protocols, to retrieve the user's mailbox from any server. To deliver or retrieve any email, the user doesn't have to connect to any specific server. This is a very powerful feature which allows IndiMail to provide native horizontal scalability. It knows the location of each and every user and can distribute or retrieve mails for any user residing on any server located anywhere on the network. If one uses IndiMail, one can simply add one more server and cater to more users without changing any configuration, software or hardware of existing servers. To add a server is so easy. You setup a new server, copy a file named <u>mcdinfo</u> from an existing server, add an entry to the <u>mcdinfo</u> file and run the [dbinfo(8)](https://github.com/indimail/indimail-mta/wiki/dbinfo.8) command and instantaly the new server becomes part of the existing cluster and all other hosts in the cluster become aware of the new server. To remove a server is also very easy. Just edit and remove entry for a host in the <u>mcdinfo</u> file on any host and run the [dbinfo(8)](https://github.com/indimail/indimail-mta/wiki/dbinfo.8) command.
+indimail-virtualdomains provides programs to manage multiple virtual domains on a single host. It allows extending any of the domains across multiple servers. With indimail-mta installed, two compoments - [qmail-rspawn(8)](https://github.com/indimail/indimail-mta/wiki/qmail-rspawn.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) can act as an SMTP router/interceptor. Both the components use a **MySQL** database to know the location of each and every user. Similarly, the Mail Delivery Agent (MDA) [vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8) uses the same MySQL database, allowing it to re-route any email to any server where the user's mailbox is present. Additionally, indimail-virtualdomains provide [proxyimap(8)](https://github.com/indimail/indimail-mta/wiki/proxyimap.8) and [proxypop3(8)](https://github.com/indimail/indimail-mta/wiki/proxypop3.8) - proxies for IMAP and POP3 protocols, to retrieve the user's mailbox from any server. To deliver or retrieve any email, the user doesn't have to connect to any specific server. This is a very nifty feature which allows IndiMail to provide native horizontal scalability. It knows the location of each and every user and can distribute or retrieve mails for any user residing on any server located anywhere on the network. If one uses IndiMail, one can simply add one more server and cater to more users without changing any configuration, software or hardware of existing servers. To add a server is so easy. You setup a new server, copy a file named <u>mcdinfo</u> from an existing server, add an entry to the <u>/etc/indimail/control/mcdinfo</u> file and run the [dbinfo(8)](https://github.com/indimail/indimail-mta/wiki/dbinfo.8) command and instantaly the new server becomes part of the existing cluster and all other hosts in the cluster become aware of the new server. To remove a server is also very easy. Just edit and remove entry for a host in <u>/etc/indimail/control/mcdinfo</u> file on any host and run the [dbinfo(8)](https://github.com/indimail/indimail-mta/wiki/dbinfo.8) command.
 
 Since the location of every user is known, the architecure does not force a filesystem architecture like NFS to be used for provisioning large number of users (typically in an ISP/MSP environment). In the architecture below, you can keep on increasing the number of servers (incoming relay, outgoing relay or mailstores) to cater to large number of users. This allows you to scale indimail easily to serve millions of users using commodity hardware. You can read the feature list to get an idea of the changes and new features that have been added over the original packages. You can see a pictorial representation of the architecture below
 
@@ -399,11 +399,11 @@ Guarantee: If queueX/mess/<u>inode</u> exists, it has inode number <u>inode</u>.
 *   Received: indimail-mta queue 37166 by host argos.indimail.org (invoked from network ::1, by uid 1024); Fri, 21 Oct 2022 23:04:36 +0530
 *   Received: indimail-mta queue 37166 by host argos.indimail.org (invoked for bounce); Fri, 21 Oct 2022 23:04:36 +0530
 *   Received: indimail-virtual 37166 by host argos.indimail.org (invoked by uid 555); Fri, 21 Oct 2022 23:04:36 +0530
-*   Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
-*   Received: indimail-mta qmtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
-*   Received: indimail-mta qmqpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
-*   Received: indimail-mta notify 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
-*   Received: indimail-mta mini-smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256) ESMTPSA; Fri, 21 Oct 2022 23:04:36 +0530
+*   Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS\_AES\_256\_GCM\_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
+*   Received: indimail-mta qmtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS\_AES\_256\_GCM\_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
+*   Received: indimail-mta qmqpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS\_AES\_256\_GCM\_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
+*   Received: indimail-mta notify 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS\_AES\_256\_GCM\_SHA384 bits=256); Fri, 21 Oct 2022 23:04:36 +0530
+*   Received: indimail-mta mini-smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS\_AES\_256\_GCM\_SHA384 bits=256) ESMTPSA; Fri, 21 Oct 2022 23:04:36 +0530
 
 where:
 
@@ -413,10 +413,10 @@ where:
 * invoked from network means [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) was invoked by user qmaild received from ::1. This means the mail was sent using SMTP by connecting to the IP ::1.
 * invoked from bounce means that this was a bounce generated by [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) running under uid qmails
 * Received: indimail-virtual 37166 by host argos.indimail.org (invoked by uid 555). This is the Received line put by [vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8) delivering to a virtual domain address.
-* Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS_AES_256_GCM_SHA384 bits=256) - This is the Received line put by [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) which tells the HELO argument was argos.indimail.org, using bits=256 channel with TLSv1.3 and TLS_AES_256_GCM_SHA384 cipher. Also this was an authenticated SMTP session using the account testuser01@example.com
+* Received: indimail-mta smtpd 37166 (HELO argos.indimail.org) (testuser01@example.com@::1) by argos.indimail.org with ESMTPSA (TLSv1.3 TLS\_AES\_256\_GCM\_SHA384 bits=256) - This is the Received line put by [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) which tells the HELO argument was argos.indimail.org, using bits=256 channel with TLSv1.3 and TLS\_AES\_256\_GCM\_SHA384 cipher. Also this was an authenticated SMTP session using the account testuser01@example.com
 * Fri, 21 Oct 2022 23:04:36 +0530 is time and date (RFC 5322 format) at which [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) created the message.
 
-**NOTE**: You can hide hosts/IP addresses in the received header by setting **HIDE_HOST** environment variable to any non-empty string. You may want to do that to hide your internal IP addresses and hosts.
+**NOTE**: You can hide hosts/IP addresses in the <b>Received</b> headers by setting **HIDE_HOST** environment variable to any non-empty string. You may want to do that to hide your internal IP addresses and hosts.
 
 [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) places a messages in the queue in four stages:
 
@@ -839,7 +839,7 @@ You just need to set the HOME environment variable to the home directory of the 
 	QUEUE_BASE=/var/indimail/queue
 
 
-**NOTE**: The program [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) that indimail-mta uses, is powerful because of it's recursive feature. It has the ability to hyperlink additional directories/files having environment variables using <u>.envdir</u> and <u>.envfile</u>.
+**NOTE**: The program [envdir(8)](https://github.com/indimail/indimail-mta/wiki/envdir.8) that indimail-mta uses, is useful because of it's recursive feature. It has the ability to hyperlink additional directories/files having environment variables using <u>.envdir</u> and <u>.envfile</u>.
 
 **NOTE**: The following clients use <u>defaultqueue</u> from <u>/etc/indimail/control</u> and <u>.defaultqueue</u> from $HOME - [condredirect(1)](https://github.com/indimail/indimail-mta/wiki/condredirect.1), [dot-forward(1)](https://github.com/indimail/indimail-mta/wiki/dot-forward.1), [fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1), [filterto(1)](https://github.com/indimail/indimail-mta/wiki/filterto.1), [forward(1)](https://github.com/indimail/indimail-mta/wiki/forward.1), [maildirserial(1)](https://github.com/indimail/indimail-mta/wiki/maildirserial.1), [new-inject(1)](https://github.com/indimail/indimail-mta/wiki/new-inject.1), [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-qread(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qread.8), [qmail-showctl(8)](https://github.com/indimail/indimail-mta/wiki/qmail-showctl.8), [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8), [qnotify(1)](https://github.com/indimail/indimail-mta/wiki/qnotify.1), [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1), [queue-fix(8)](https://github.com/indimail/indimail-mta/wiki/queue-fix.8), [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1), [rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1), [rrt(1)](https://github.com/indimail/indimail-mta/wiki/rrt.1), [qmail-tcpto(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpto.8), [qmail-tcpok(8)](https://github.com/indimail/indimail-mta/wiki/qmail-tcpok.8).
 
@@ -925,7 +925,7 @@ Now all you need is a restart of all services (that depend on the queue configur
 $ sudo svc -r /service/qmail-smtpd* /service/qmail-send.25 /service/qmail-qm?pd.*
 ```
 
-indimail-mta also has a special queue <b>slowq</b> where the deliveries can be rate controlled for messages injected into this queue. This is achived by setting the environment variable **QUEUEDIR**=<u>/var/indimail/queue/slowq</u>. indimail-mta provides you various [methods](#setting-environment-variables) to set environment variables. One of the method is using <b>domainqueue</b> control file discussed in [Controlling Delivery Rates](#controlling-delivery-rates).
+indimail-mta also has a special queue <b>slowq</b> where the deliveries can be rate controlled for messages injected into this queue. This is achived by setting the environment variable **QUEUEDIR**=<u>/var/indimail/queue/slowq</u>. indimail-mta provides you various [methods](#setting-environment-variables) to set environment variables. One of the method is using <u>domainqueue</u> control file discussed in [Controlling Delivery Rates](#controlling-delivery-rates).
 
 # Using systemd to start IndiMail
 
@@ -1305,7 +1305,7 @@ IndiMail follows the traditional UNIX philosophy.
 `Write programs that do one thing and do it well. Write programs to work together.`
 `Write programs to handle text streams, because that is a universal interface`
 
-This allows IndiMail to interface with many programs written by others. IndiMail uses a powerful filter mechanism called [vfilter(8)](https://github.com/indimail/indimail-mta/wiki/vfilter.8). You may already be familiar with procmail. procmail is a mail delivery agent (MDA) capable of sorting incoming mail into various directories and filtering out messages. There are three ways in which you can use procmail with IndiMail.
+This allows IndiMail to interface with many programs written by others. IndiMail uses a filter mechanism called [vfilter(8)](https://github.com/indimail/indimail-mta/wiki/vfilter.8). You may already be familiar with procmail. procmail is a mail delivery agent (MDA) capable of sorting incoming mail into various directories and filtering out messages. There are three ways in which you can use procmail with IndiMail.
 
 1. inside .qmail
 
@@ -1354,7 +1354,7 @@ exec /usr/bin/qcat
 ```
 Above we have used [qcat(1)](https://github.com/indimail/indimail-mta/wiki/qcat.1) instead of the GNU cat command (<u>/bin/cat</u>). [qcat(1)](https://github.com/indimail/indimail-mta/wiki/qcat.1) is more reliable than <b>cat(1)</b> as it will reliably fail in case of any error reading input or output. It has also been found to be faster than the GNU cat(1) command.
 
-Another example of a filter that simply removes the header X-SomeHeader would be like this
+Another example of a filter that simply removes the <b>X-SomeHeader</b> header would be like this
 
 ```
 #!/bin/sh
@@ -1398,7 +1398,7 @@ $ sudo /bin/bash
 
 **NOTE**: If the program myfilter returns 31 or 100, the message will be bounced. If it returns 2 or 99, the message will be discarded (blackholed). You can have your own message returned to the client with exit code 88 and printing your own custom message on descriptor 2. The custom message must be prefixed by the letter '**D**' for permanent error or letter '**Z**' to indicate temporary error.
 
-2. The other option is to set **QMAILQUEUE** to call [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) with <u>/usr/local/bin/myfilter</u> as an argument. Unlike qmail and derivatives, indimail-mta allows you to define **QMAILQUEUE** to have command line arguments. The below examples make [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) run [qmail-dkim(8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8) after running <u>/usr/local/bin/myfilter</u>.
+2. The other option is to set **QMAILQUEUE** to call [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) with <u>/usr/local/bin/myfilter</u> as an argument. Unlike qmail and derivatives, indimail-mta allows you to define **QMAILQUEUE** to have command line arguments. It also allows you to have **QMAILQUEUE** to be a pipeline of commands. The below examples make [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) run [qmail-dkim(8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8) after running <u>/usr/local/bin/myfilter</u>.
 
 ```
 $ sudo /bin/bash
@@ -1408,7 +1408,7 @@ $ sudo /bin/bash
 # svc -r /service/qmail-smtpd.25
 ```
 
-Managing multiple filter scripts can become very unorganized. To make it easy, indimail-mta provides a frontend to call all filters by placing them in <u>/etc/indimail/control/filters.d</u> directory. [qfrontend(1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1) can call all your filters placed in this directory. If this directory is absent, then few pre-installed filters in <u>/usr/libexec/indimail/qfilters</u> directory can be used. To enable the pre-installed filters edit the control file <u>/etc/indimail/control/qfilters</u> and add the filename (without the full path) in this file. Take a look at existing pre-installed filters in the <u>/usr/libexec/indimail/qfilters</u>. [qfrontend(1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1) by default uses [qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8) (which uses **FILTERARGS** env variable) to run the filters, but can use [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) by defining **USE_QMAILQFILTER** environment variable.
+Managing multiple filter scripts can become very unorganized. To make it easy, indimail-mta provides a frontend to call all filters by placing them in <u>/etc/indimail/control/filters.d</u> directory. [qfrontend(1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1) can call all your filters placed in this directory without having to modify **QMAILQUEUE** each time you add a new filter. If this directory is absent, then few pre-installed filters in <u>/usr/libexec/indimail/qfilters</u> directory can be used. To enable the pre-installed filters edit the control file <u>/etc/indimail/control/qfilters</u> and add the filename (without the full path) in this file. Take a look at existing pre-installed filters in the <u>/usr/libexec/indimail/qfilters</u>. [qfrontend(1)](https://github.com/indimail/indimail-mta/wiki/qfrontend.1) by default uses [qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8) (which uses **FILTERARGS** env variable) to run the filters, but can use [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1) by defining **USE_QMAILQFILTER** environment variable.
 
 ```
 $ sudo /bin/bash
@@ -1443,7 +1443,7 @@ $ sudo /bin/bash
 
 ## Filtering during local / remote delivery
 
-For using filters during local / remote deliveries, you can either use **FILTERARGS** environment variable or control file <u>filterargs</u>. This can be enabled if you set **QMAILLOCAL** or **QMAILREMOTE** or both to <b>/usr/sbin/spawn-filter</b>. Read the man page of [spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8) for more details. We will discuss below how to use <b>spawn-filter</b>. Enabling <b>spawn-filter</b> can be done like this
+For using filters during local / remote deliveries, you can either use **FILTERARGS** environment variable or control file <u>filterargs</u>. This can be enabled if you set **QMAILLOCAL** or **QMAILREMOTE** or both to <u>/usr/sbin/spawn-filter</u>. Read the man page of [spawn-filter(8)](https://github.com/indimail/indimail-mta/wiki/spawn-filter.8) for more details. We will discuss below how to use <b>spawn-filter</b>. Enabling <b>spawn-filter</b> can be done like this
 
 ```
 $ sudo bash
@@ -1485,7 +1485,7 @@ The control file <u>/etc/indimail/control/filterargs</u> gives you control to ru
 
 yahoo.com:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat
 
-As mentioned earlier, you can use <u>filterargs</u> if you set **QMAILLOCAL** or **QMAILREMOTE** or both to <b>/usr/sbin/spawn-filter</b>
+As mentioned earlier, you can use <u>filterargs</u> if you set **QMAILLOCAL** or **QMAILREMOTE** or both to <u>/usr/sbin/spawn-filter</u>
 
 This <u>filterargs</u> file has the following formats.
 
@@ -1521,7 +1521,7 @@ QREGEX=1,DKIMSIGNOPTIONS=-z 4,HOME=
 
 sets **QREGEX** to 1, **DKIMSIGNOPTIONS** to "-z 4" and unsets **HOME** envrionment variable.
 
-Here are two examples that calls qmail-dkim for DKIM signing / verification for all domains that end with .org. The first one uses regular expression and the second example uses simple wildcard match. <b>qmail-dkim</b> normally writes the email with the signed DKIM header to <b>qmail-queue</b>. But setting DKIMQUEUE=/bin/cat makes it write the signed email to standard output (descriptor 1).
+Here are two examples that calls qmail-dkim for DKIM signing / verification for all domains that end with .org. The first one uses regular expression and the second example uses simple wildcard match. <b>qmail-dkim</b> normally writes the email with the signed <b>DKIM-Signature</b> header to <b>qmail-queue</b>. But setting DKIMQUEUE=/bin/cat makes it write the signed email to standard output (descriptor 1).
 
     .*.org:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat,QREGEX=1
     *.org:remote:/usr/sbin/qmail-dkim:DKIMQUEUE=/bin/cat,QREGEX=
@@ -1605,7 +1605,7 @@ If you want to manipulate the original mail, read it on descriptor 0 and pipe th
 
 The [valias(1)](https://github.com/indimail/indimail-mta/wiki/valias.1) mechanism allows you to execute your own programs for local deliveries to your virtual domain. See the man pages for [valias(1)](https://github.com/indimail/indimail-mta/wiki/valias.1) for more details. After manipulating the original raw email on stdin, you can pipe the output to the program [maildirdeliver(1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1) for the final delivery to any Maildir of any virtual user. You can use the [vuserinfo(1)](https://github.com/indimail/indimail-mta/wiki/vuserinfo.1) command to get the Maildir for any virtual user.
 
-Assuming you write the program myscript to call [maildirdeliver(1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1) program, you can use the [valias(1)](https://github.com/indimail/indimail-mta/wiki/valias.1) command to add the following alias
+Assuming you write the program <u>/usr/local/bin/myfilter</u> to call [maildirdeliver(1)](https://github.com/indimail/indimail-mta/wiki/maildirdeliver.1) program, you can use the [valias(1)](https://github.com/indimail/indimail-mta/wiki/valias.1) command to add the following alias
 
 `$ valias -i "|/usr/local/bin/myfilter" testuser01@example.com`
 
@@ -2013,7 +2013,7 @@ You can keep on updating the subfolders easy\_ham\_2 and spam\_2 subfolders in <
 
 ## SPAM Control using badip control file
 
-IndiMail has many methods to help deal with spam. For detecting spam, IndiMail uses [bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1) a fast bayesian spam filter. IndiMail's [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) which provides SMTP protocol is neatly integrated with [bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1). When [bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1) detects spam, [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) prints the X-Bogosity header as part of SMTP transaction log
+IndiMail has many methods to help deal with spam. For detecting spam, IndiMail uses [bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1) a fast bayesian spam filter. IndiMail's [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) which provides SMTP protocol is neatly integrated with [bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1). When [bogofilter(1)](https://github.com/indimail/indimail-mta/wiki/bogofilter.1) detects spam, [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) prints the <b>X-Bogosity</b> header as part of SMTP transaction log
 
 ```
 $ grep "X-Bogosity, Yes" /var/log/svc/smtpd.25/current
@@ -2150,7 +2150,7 @@ $ cat /var/log/indimail/clamd/current
 @400000004b9da2a7061e372c /var/indimail/queue/queue2/mess/16/660188: OK
 ```
 
-Once you have **QHPSI** enabled, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) will add the header **X-QHPSI** in the mail. You will have the following header
+Once you have **QHPSI** enabled, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) will add the **X-QHPSI** header in the mail. You will have the following header
 
 `X-QHPSI: clean`
 
@@ -2188,7 +2188,7 @@ The default installation of IndiMail creates a configuration where mails get sca
 
 ```
 SPAMFILTER="/usr/bin/bogofilter -p -u -d /etc/indimail"
-SPAMEXITCODE=0 # what return value from spam filter should be treated as spam?
+SPAMEXITCODE=0 # return value from spam filter that should be treated as spam
 ```
 
 Assuming that you have installed, setup and trained <b>spamassassin</b>, you can follow the instructions below to have IndiMail use <b>spamassasin</b>.
@@ -2259,7 +2259,7 @@ $ sudo /bin/bash
 # IndiMail Delivery mechanism explained
 
 Any email that needs to be delivered needs to be put into a queue before it can be taken up for delivery. Email can be submitted to the queue using [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) command or qmail\_open() function. The following programs use the qmail\_open() API -
-[condredirect(1)](https://github.com/indimail/indimail-mta/wiki/condredirect.1), [dot-forward(1)](https://github.com/indimail/indimail-mta/wiki/dot-forward.1), [fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1), [filterto(1)](https://github.com/indimail/indimail-mta/wiki/filterto.1), [forward(1)](https://github.com/indimail/indimail-mta/wiki/forward.1), [maildirserial(1)](https://github.com/indimail/indimail-mta/wiki/maildirserial.1), [new-inject(1)](https://github.com/indimail/indimail-mta/wiki/new-inject.1), [ofmipd(8)](https://github.com/indimail/indimail-mta/wiki/ofmipd.8), [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-qmqpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpd.8), [qmail-qmtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmtpd.8), [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8), [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8), [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1), [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1), [rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1), [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8). Of these, [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) and [qmail-qmtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmtpd.8) accept an email for a domain only if the domain is listed in rcpthosts. Once an email is accepted into the queue, [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) decides if the mail is to be delivered locally or to a remote address. If the email address corresponds to a domain listed in locals or virtualdomains control file, steps are taken to have the email delivered locally.
+[condredirect(1)](https://github.com/indimail/indimail-mta/wiki/condredirect.1), [dot-forward(1)](https://github.com/indimail/indimail-mta/wiki/dot-forward.1), [fastforward(1)](https://github.com/indimail/indimail-mta/wiki/fastforward.1), [filterto(1)](https://github.com/indimail/indimail-mta/wiki/filterto.1), [forward(1)](https://github.com/indimail/indimail-mta/wiki/forward.1), [maildirserial(1)](https://github.com/indimail/indimail-mta/wiki/maildirserial.1), [new-inject(1)](https://github.com/indimail/indimail-mta/wiki/new-inject.1), [ofmipd(8)](https://github.com/indimail/indimail-mta/wiki/ofmipd.8), [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-qmqpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmqpd.8), [qmail-qmtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmtpd.8), [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8), [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8), [qreceipt(1)](https://github.com/indimail/indimail-mta/wiki/qreceipt.1), [replier(1)](https://github.com/indimail/indimail-mta/wiki/replier.1), [rrforward(1)](https://github.com/indimail/indimail-mta/wiki/rrforward.1), [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8). Of these, [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) and [qmail-qmtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-qmtpd.8) accept an email for a domain only if the domain is listed in rcpthosts. Once an email is accepted into the queue, [todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8) decides if the mail is to be delivered locally or to a remote address. If you are using [slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8), it is [slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8) that does the job of [todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8) and [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8). If you are using [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8), it is [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8) that does the job of [todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8) and [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8). If the email address corresponds to a domain listed in <u>locals</u> or <u>virtualdomains</u> control file, steps are taken to have the email delivered locally.
 
 ## Delivery Mode
 
@@ -2269,6 +2269,8 @@ To select your default mailbox type, just enter the defaultdelivery value from t
 e.g., to select the standard qmail Maildir delivery, do:
 
 `echo ./Maildir/ >/etc/indimail/control/defaultdelivery`
+
+**NOTE**: If you are using [slowq-start(8)](https://github.com/indimail/indimail-mta/wiki/slowq-start.8), then the deliver mode depends on the argument passed to [slowq-start(8)](https://github.com/indimail/indimail-mta/wiki/slowq-start.8). The [slowq-send(8)](https://github.com/indimail/indimail-mta/wiki/slowq-send.8) startup script <u>/service/slowq-send/run</u> also uses <u>/etc/indimail/control/defaultdelivery</u> for the default delivery mode.  If you are using [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8), the deliver mode depends on the -d option. [qmta-send(8)](https://github.com/indimail/indimail-mta/wiki/qmta-send.8) doesn't use the <u>defaultdelivery</u> control file.
 
 ## Addresses
 
@@ -2982,7 +2984,7 @@ status: local 0/10 remote 0/20 demo
 end msg 33829336 qmail-send: demo
 ```
 
-The above [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) log shows that the message with **qp 68729** was successfully delivered. The next interesting thing is that indimail-mta puts details of the encrypted channel in the `Received` header in the message. It also tells you that the tls provider was [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1).
+The above [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) log shows that the message with **qp 68729** was successfully delivered. The next interesting thing is that indimail-mta puts details of the encrypted channel in the <b>Received</b> header in the message. It also tells you that the tls provider was [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1).
 
 ```
 Received: indimail-mta smtpd 68723 (::1)
@@ -2994,7 +2996,7 @@ indimail-mta has five programs that are TLS providers - [tcpserver(1)](https://g
 
 ## Using dotls provide encrypted SMTPS service or STARTTLS capability
 
-The method we used above, where we used [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1), only those SMTP clients that have the ability to do TLS/SSL encryption can transact. To support clients that do not have this ability, a SMTP server needs to provide the STARTTLS capability. But many SMTP servers don't have TLS/SSL capability and neither do they have STARTTLS capability. A proxy that sits between a TLS client and a plain-text communication SMTP server can solve this problem. The program [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) is exacty that - a proxy that provides encrypted channel for programs that do not support TLS/SSL and STARTTLS capability. Using [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) is very simple. All you have to do is insert [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) in your [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) command line. Once you do that any TLS client will be able to communicate with your non-TLS application through [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1). The first example shows how to use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) to provide SMTPS. The second example shows how to use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) to provide STARTTLS capability. Here we demonstrate how to use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) to provide SMTPS or STARTTLS for qmail, netqmail, notqmail which do not have native SMTPS/STARTTLS capability in their SMTP server. Just like the earlier example you can use [tcpclient(1)](https://github.com/indimail/indimail-mta/wiki/tcpclient.1) or openssl command to carry out a SMTP transaction. When you use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1), the `Received` headers will show the TLS provider as <b>dotls</b>. The [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) program is as generic as it can be. It can be used for any program that can be run on the [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) command line. [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) also provides STLS capability for any non-tls pop3 daemon that can be run under [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1).
+The method we used above, where we used [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1), only those SMTP clients that have the ability to do TLS/SSL encryption can transact. To support clients that do not have this ability, a SMTP server needs to provide the STARTTLS capability. But many SMTP servers don't have TLS/SSL capability and neither do they have STARTTLS capability. A proxy that sits between a TLS client and a plain-text communication SMTP server can solve this problem. The program [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) is exacty that - a proxy that provides encrypted channel for programs that do not support TLS/SSL and STARTTLS capability. Using [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) is very simple. All you have to do is insert [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) in your [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) command line. Once you do that any TLS client will be able to communicate with your non-TLS application through [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1). The first example shows how to use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) to provide SMTPS. The second example shows how to use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) to provide STARTTLS capability. Here we demonstrate how to use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) to provide SMTPS or STARTTLS for qmail, netqmail, notqmail which do not have native SMTPS/STARTTLS capability in their SMTP server. Just like the earlier example you can use [tcpclient(1)](https://github.com/indimail/indimail-mta/wiki/tcpclient.1) or openssl command to carry out a SMTP transaction. When you use [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1), the <b>Received</b> headers will show the TLS provider as <b>dotls</b>. The [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) program is as generic as it can be. It can be used for any program that can be run on the [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) command line. [dotls(1)](https://github.com/indimail/indimail-mta/wiki/dotls.1) also provides STLS capability for any non-tls pop3 daemon that can be run under [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1).
 
 **Provide SMTPS cabability using dotls**
 
@@ -3108,7 +3110,7 @@ help
 214 HELO EHLO RSET NOOP MAIL RCPT DATA VRFY ETRN HELP QUIT
 ```
 
-When you setup [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) to do the encryption, you will find the following `Received` header
+When you setup [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) to do the encryption, you will find the following <b>Received</b> header
 
 ```
 Received: indimail-mta smtpd 176367 from localhost (HELO argos.indimail.org) (::ffff:127.0.0.1)
@@ -3344,11 +3346,11 @@ We just learnt how to configure IndiMail to rejected forged bounces. For legitim
 
 When you define the environment variable **BOUNCEPROCESSOR** as a valid path to a program or script, the program gets called whenever a delivery fails permanently. The program runs with the uid **qmails** and is passed the following five arguments
 
-* bounce_file
-* bounce_report
-* bounce_sender
-* original_recipient
-* bounce_recipient
+* bounce\_file
+* bounce\_report
+* bounce\_sender
+* original\_recipient
+* bounce\_recipient
 
 To set BOUNCEPROCESSOR, you would do the following
 
@@ -3456,7 +3458,7 @@ This control file allows you to set up rule based archiving. For any specific se
 
 * Here <u>type</u> is 'T' to set a rule on recipients. You can set the type as 'F' to set a rule on the sender.
 * <u>regexp</u> is any email address which matches the sender or recipient (depending on whether type is 'T' or 'F').
-* <u>dest_address</u> should expand to a valid email address. You can have a valid email address. You can also have the '%' sign followed by the letters u, d or e in the address to have the following substitutions made
+* <u>dest\_address</u> should expand to a valid email address. You can have a valid email address. You can also have the '%' sign followed by the letters u, d or e in the address to have the following substitutions made
 
 ```
 $u - gets replaced by the user component of email address (without the '@' sign)
@@ -4369,7 +4371,7 @@ rFrom: <manny@example.com> RCPT: <testuser@example.com> K127.0.0.1 accepted mess
 Remote host said: 250 ok 1667151965 qp 136468
 ```
 
-There is much more you can do with <u>remote_auth.cdb</u>. Please look at the [CONTROL FILES](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8#control-files) section in the man page for [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8).
+There is much more you can do with <u>remote\_auth.cdb</u>. Please look at the [CONTROL FILES](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8#control-files) section in the man page for [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8).
 
 Here is an another example of doing the same thing as above, but using [ctrlenv(8)](https://github.com/indimail/indimail-mta/wiki/ctrlenv.8) program to set environment variables based on an address. Here we create a cdb file <u>ctrlenvdemo.cdb</u> for fast lookups using the [cdb-database(8)](https://github.com/indimail/indimail-mta/wiki/cdb-database.8) program.
 
@@ -4493,7 +4495,7 @@ If you use the control file <u>/etc/indimail/control/relaymailfrom</u>, you shou
 Setting **CHECKSENDER** environment variable enforces few checks when the domain component of return path address (MAIL FROM), is present in your <u>rcpthosts</u> control file. Setting this to a non-empty value enables for for all domains present in the <u>rcpthosts</u> control file. If you need to enable this only for few domains or a particular domain, have the domain (prefixed by the '@' symbol) in <u>chksenderdomains</u> control file. Refer to [setting environment variables](#setting-environment-variables) on how to set environment variables. This is what happens when you set the **CHECKSENDER** environment variables.
 
 * The SMTP session will proceed only after some kind of authentication. The authentication method supported are Authenticated SMTP, POP or IMAP before SMTP. This implies that users who don't have an account in <u>/etc/passwd</u> (or MySQL database for indimail virtualdomains), will not be able to send emails with domains present in the <b>rcpthosts</b> control file. You can also force authentication by setting **REQUIREAUTH**, **AUTH_ALL** environment variabls or by having the domain (prefixed by '@' symbol) in <u>authdomains</u> control file. However, **CHECKSENDER** is very different than the other methods. It enforces only your local users to authenticate and can be safely set for your incoming SMTP server. Using other methods for your incoming server (port 25) will basically make your SMTP server rejecting mails for all outside domains (domains not listed in <u>rcpthosts</u>.
-* For virtual users (if you are using IndiMail and not just the indimail-mta package), the SMTP session will proceed only if the user is an active user and doesn't have the <b>NO_SMTP</b> flag set by [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1) program.
+* For virtual users (if you are using IndiMail and not just the indimail-mta package), the SMTP session will proceed only if the user is an active user and doesn't have the <b>NO\_SMTP</b> flag set by [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1) program.
 * Since authenticaition is now enforced, the SMTP session will be rejected if the user uses a envelope return path address different from the authenticated username. This enforces an ANTISPOOFING check. You can however allow this by setting **MASQUERADE** environment variable. Since you have enforced authentication, the SMTP log will show log the SMTP transaction along with the authenticated username and if your users are spoofing the envelope return address, the fact will be visible in the logs. So setting **MASQUERADE** is ok (all other SMTP servers allow any envelope sender address anyways).
 
 You can refer to [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) man page for more details.
@@ -4552,10 +4554,10 @@ Here is how the above will work
 
 	* The first line allows all addresses for nocheck.com to be accepted without any query. 
 	* The second example will query all address for mydomain.com to be searched in <u>users/recipients.cdb</u>.
-	* The third example, ldap\_pam will be executed with the arguments following it and the email address written to descriptor 3. If ldap_pam exits 0, the address will be assumed to exist.
+	* The third example, ldap\_pam will be executed with the arguments following it and the email address written to descriptor 3. If ldap\_pam exits 0, the address will be assumed to exist.
     * In the fourth examle, checkrecipient-ezmlm will be executed and the email address written to descripter 3. If checkrecipient-ezmlm exits 0, the address will be assumed to exist. Here, checkrecipient-ezmlm is a module that checks existence of a ezmlm distrubution list.
 	* In the fifth example, all addresses that do not match the first 3 lines will be searched in <u>control/fastforward.cdb</u>.
-	* In the sixth example, all addresses that don't match the first 4 lines, ldap_pam will be executed and the address sent on descriptor 3.
+	* In the sixth example, all addresses that don't match the first 4 lines, ldap\_pam will be executed and the address sent on descriptor 3.
 	* The last line allows all non-matching addresses to passthrough and get accepted.
 
 A simple scheme would be to have your local domain as the line `@localdomain:users/recipients.cdb` in <u>control/recipients</u>. Then add any local users to <u>users/recipients</u> and rebuild the <u>users/recipients.cdb</u> database. To build <u>recipients.cdb</u> you need [qmail-cdb(8)](https://github.com/indimail/indimail-mta/wiki/qmail-cdb.8)
@@ -4679,7 +4681,7 @@ Version 1.7.4 of indiMail and above comes with a utility named [qmail-sql(8)](ht
 qmail-sql -s localhost -u indimail -p abcdefgh -d indimail -t bmf badmailfrom
 ```
 
-Support for control files in MySQL support gets enabled by configuring the control file <u>mysql_lib</u> in <u>/etc/indimail/control</u> directory. This file should contain the full path to the MySQL shared library. e.g. <u>/usr/lib64/mysql/libmysqlclient.so.21.2.30</u>. The command `svctool --fixsharedlibs` updates this file. In case you are not using indimail-virtualdomains or do not have MySQL server installed or do not want MySQL to be installed, you can choose to not have the <u>mysql_lib</u> control file.
+Support for control files in MySQL support gets enabled by configuring the control file <u>mysql\_lib</u> in <u>/etc/indimail/control</u> directory. This file should contain the full path to the MySQL shared library. e.g. <u>/usr/lib64/mysql/libmysqlclient.so.21.2.30</u>. The command `svctool --fixsharedlibs` updates this file. In case you are not using indimail-virtualdomains or do not have MySQL server installed or do not want MySQL to be installed, you can choose to not have the <u>mysql\_lib</u> control file.
 
 # indimail-mta Authentication Mechanisms
 
@@ -4696,7 +4698,7 @@ There are two categories of these modules. [checkpassword](http://cr.yp.to/check
 
 **Name Service Switch**
 
-indimail-mta provides the [nssd(8)](https://github.com/indimail/indimail-mta/wiki/nssd.8) daemon which implements a  Name Service Switch (NSS). This allows the libc/glibc functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3), getuserpw(3), getgrnam(3), getgrgid(3), getgrent(3) to fetch records from the passwd(5), shadow(5) and the group(5) databases to query IndiMail's MySQL database. This also enables PAM modules which uses these functions to fetch records from IndiMail's MySQL database. nssd(8) is discussed in the the [Name Service Switch Daemon - nssd](#name-service-switch-Daemon---nssd) chapter. Apart from allowing auth modules like [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8), [pam-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/pam-checkpwd.8), [authpam(7)](https://github.com/indimail/indimail-mta/wiki/authpam.7), [authshadow(7)](https://github.com/indimail/indimail-mta/wiki/authshadow.7) to access MySQL, nssd allows any third-party application to access a MySQL database transparently. See this [example](#using-indimails-name-service-switch) to see how you can configure dovecot to use nssd(8) Name Service Switch daemon for authentication.
+indimail-mta provides the [nssd(8)](https://github.com/indimail/indimail-mta/wiki/nssd.8) daemon which implements a  [Name Service Switch (NSS)](https://en.wikipedia.org/wiki/Name_Service_Switch). This allows the libc/glibc functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3), getuserpw(3), getgrnam(3), getgrgid(3), getgrent(3) to fetch records from the passwd(5), shadow(5) and the group(5) databases to query IndiMail's MySQL database. This also enables PAM modules which uses these functions to fetch records from IndiMail's MySQL database. nssd(8) is discussed in the the [Name Service Switch Daemon - nssd](#name-service-switch-Daemon---nssd) chapter. Apart from allowing auth modules like [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8), [pam-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/pam-checkpwd.8), [authpam(7)](https://github.com/indimail/indimail-mta/wiki/authpam.7), [authshadow(7)](https://github.com/indimail/indimail-mta/wiki/authshadow.7) to access MySQL, nssd allows any third-party application to access a MySQL database transparently. See this [example](#using-indimails-name-service-switch) to see how you can configure dovecot to use [nssd(8)](https://github.com/indimail/indimail-mta/wiki/nssd.8) for authentication.
 
 **PAM Modules**
 
@@ -4718,7 +4720,7 @@ The vchkpass(8) helps [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/
 
 The [ldap-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/ldap-checkpwd.8) module can authenticate against a LDAP server. This module is limited by the options provided by the ldap-checkpwd module.
 
-The [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8), [authshadow(7)](https://github.com/indimail/indimail-mta/wiki/authshadow.7) modules use libc/glibc functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3), getuserpw(3), getgrnam(3), getgrgid(3), getgrent(3) to fetch records from the passwd(5), shadow(5) and the group(5) databases. Apart from the configuration options provided by the modules itself, one can also exploit <u>nsswitch.conf</u> to redirect these calls to [Name Service Switch Daemon - nssd](#name-service-switch-Daemon---nssd) and use indimail's MySQL database as an alternate database to the local passwd(5), shadow(5) and the group(5) databases. The nssd(8) daemon is quite powerful, allowing any 3rd-party software that uses the standard libc/glibc functions for authentication to authenticate successfully against IndiMail's MySQL database without changing any code. This makes it trivial to replace indimail's IMAP/POP3 server with any IMAP/POP3 server of your choice.
+The [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8), [authshadow(7)](https://github.com/indimail/indimail-mta/wiki/authshadow.7) modules use libc/glibc functions getpwnam(3), getpwuid(3), getpwent(3), getspnam(3), getuserpw(3), getgrnam(3), getgrgid(3), getgrent(3) to fetch records from the passwd(5), shadow(5) and the group(5) databases. Apart from the configuration options provided by the modules itself, one can also exploit <u>nsswitch.conf</u> to redirect these calls to [Name Service Switch Daemon - nssd(8)](#name-service-switch-Daemon---nssd) and use indimail's MySQL database as an alternate database to the local passwd(5), shadow(5) and the group(5) databases. The nssd(8) daemon allows any 3rd-party software that uses the standard libc/glibc functions for authentication to authenticate successfully against IndiMail's MySQL database without changing any code. This makes it trivial to replace indimail's IMAP/POP3 server with any IMAP/POP3 server of your choice.
 
 The [pam-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/pam-checkpwd.8), [authpam(7)](https://github.com/indimail/indimail-mta/wiki/authpam.7) modules are PAM modules. PAM, or Pluggable Authentication Modules, is a modular approach to authentication. It allows (third party) services to provide an authentication module for their service which can then be used on PAM enabled systems. Services that use PAM for authentication can immediately use these modules without the need for a rebuild. [pam-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/pam-checkpwd.8) is highly configurable and can use any PAM(8) service like the linux PAM configuration in <u>/etc/pam.d/login</u> to authenticate against system users configured by you or your system administrator. [authpam(7)](https://github.com/indimail/indimail-mta/wiki/authpam.7) can authenticate using the pam service file <u>/etc/pam.d/imap</u> or <u>/etc/pam.d/pop3</u>. authpam(8) can be used by indimail's own imapd/pop3d to authenticate local users.
 
@@ -4745,7 +4747,7 @@ exec /usr/bin/softlimit -m \$SOFT_MEM -o 1024 \
 $ sudo cat /service/qmail-smtpd.587/variables/AUTHMODULE
 /usr/sbin/sys-checkpwd /usr/sbin/vchkpass
 ```
-The environment variable **AUTHMODULE**=<u>/usr/sbin/sys-checkpwd</u> <u>/usr/sbin/vchkpass</u> is essentially a chain consisting of [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8) and [vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8). This makes[qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8)smtpd to call the first module in the chain - [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8). If [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8) fails to authenticate, it calls [vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8). Effectively this means that [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) first tries the system <u>/etc/passwd</u>, <u>/etc/shadow</u> for authentication. If this doesn't succeed, authentication is done against indimail's MySQL database. If bulk of your users are virtual users, it makes better sense to have **AUTHMODULE**=<u>/usr/sbin/vchkpass</u> <u>/usr/sbin/sys-checkpwd</u>. If you don't have local Maildirs you can just have <b>AUTHMODULE</b>=<u>/usr/sbin/vchkpass</u>.
+The environment variable **AUTHMODULE**="<u>/usr/sbin/sys-checkpwd</u> <u>/usr/sbin/vchkpass</u>" is essentially a chain consisting of [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8) and [vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8). This makes [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) to call the first module in the chain - [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8). If [sys-checkpwd(8)](https://github.com/indimail/indimail-mta/wiki/sys-checkpwd.8) fails to authenticate, it calls [vchkpass(8)](https://github.com/indimail/indimail-mta/wiki/vchkpass.8). Effectively this means that [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8) first tries the system <u>/etc/passwd</u>, <u>/etc/shadow</u> for authentication. If this doesn't succeed, authentication is done against indimail's MySQL database. If bulk of your users are virtual users, it makes better sense to have **AUTHMODULE**="<u>/usr/sbin/vchkpass</u> <u>/usr/sbin/sys-checkpwd</u>". If you don't have local Maildirs you can just have <b>AUTHMODULE</b>=<u>/usr/sbin/vchkpass</u>.
 
 **imapd/pop3d**
 
@@ -5144,8 +5146,8 @@ Received-SPF: pass (localhost: SPF record at rr.com designates 24.30.203.1 as pe
 Indimail's SPF implementation has been adapted from [SPF implementation for qmail](https://www.saout.de/misc/spf/) written by Jana Saout and Christophe Saout. There are 5 configuration file in <u>/etc/indimail/control</u> directory that are used for configuring SPF.
 
 * <b>spfbehavior</b> Use this to turn on SPF checking. The default value is 0 (off). You can specify a value between 0 and 6:
-	- 0 Never do SPF lookups, don't create Received-SPF headers
-	* 1 Only create Received-SPF headers, never block
+	- 0 Never do SPF lookups, don't create <b>Received-SPF</b> headers
+	* 1 Only create <b>Received-SPF</b> headers, never block
 	* 2 Use temporary errors when you have DNS lookup problems
 	* 3 Reject mails when SPF resolves to fail (deny)
 	* 4 Reject mails when SPF resolves to softfail
@@ -5223,13 +5225,13 @@ To support SRS, an MTA needs to do two kind of operations, and needs programs th
 
 Parameters|Description|Example
 ----------|-----------|-------
-<b>srs_domain</b>|A domain to use in rewritten addresses. If not set, SRS is disabled.|srs.indimail.org
-<b>srs_secrets</b>|A random string to generate and check SRS addresses. You can specify a list of secrets (one per line). The first secret in the list is used for generating new SRS addresses. All secrets on the list may be used to verify SRS addresses.|b1YI?,uL7f=oH
-<b>srs_maxage</b>|The maximum permitted age of a rewritten address. SRS rewritten addresses expire after a specified number of days. libsrs2 default is 21, but I believe that a week is enougth to get all bounces, so I recommend you to use 7.|7
-<b>srs_hashlength</b>|The hash length to generate in a rewritten address. The hash length is a measure of security in the SRS system; longer is more secure.|4
-<b>srs_hashmin</b>|The hash length to require when checking an address. If the hash length is increased, there may be SRS addresses from your MTA in the wild which use a shorter hash length. This parameter may be set to permit checking of hashes shorter than srs\_hashlength. This parameter must be at most srs\_hashlength.|4
-<b>srs_separator</b>|The separator to appear immediately after SRS[01] in rewritten addresses. This must be -, + or =. Default value is =.|=
-<b>srs_alwaysrewrite</b>|Skip rcpthosts check and perform SRS rewriting for all forwarding, even when not required. This must be 0 (disabled) or 1 (enabled). Default value is 0 (disabled).|0
+<b>srs\_domain</b>|A domain to use in rewritten addresses. If not set, SRS is disabled.|srs.indimail.org
+<b>srs\_secrets</b>|A random string to generate and check SRS addresses. You can specify a list of secrets (one per line). The first secret in the list is used for generating new SRS addresses. All secrets on the list may be used to verify SRS addresses.|b1YI?,uL7f=oH
+<b>srs\_maxage</b>|The maximum permitted age of a rewritten address. SRS rewritten addresses expire after a specified number of days. libsrs2 default is 21, but I believe that a week is enougth to get all bounces, so I recommend you to use 7.|7
+<b>srs\_hashlength</b>|The hash length to generate in a rewritten address. The hash length is a measure of security in the SRS system; longer is more secure.|4
+<b>srs\_hashmin</b>|The hash length to require when checking an address. If the hash length is increased, there may be SRS addresses from your MTA in the wild which use a shorter hash length. This parameter may be set to permit checking of hashes shorter than <b>srs\_hashlength</b>. This parameter must be at most srs\_hashlength.|4
+<b>srs\_separator</b>|The separator to appear immediately after SRS[01] in rewritten addresses. This must be -, + or =. Default value is =.|=
+<b>srs\_alwaysrewrite</b>|Skip rcpthosts check and perform SRS rewriting for all forwarding, even when not required. This must be 0 (disabled) or 1 (enabled). Default value is 0 (disabled).|0
 
 Now that we have described the SRS parameters, we can go ahead and configure SRS by following the below steps.
 
@@ -5239,7 +5241,7 @@ Now that we have described the SRS parameters, we can go ahead and configure SRS
 		$ sudo bash
 		# echo srs.domain.tld > srs_domain
 
-2. Configure <u>srs_secrets</u> control file
+2. Configure <u>srs\_secrets</u> control file
 
 		$ cd /etc/indimail/control
 		$ sudo bash
@@ -5680,7 +5682,7 @@ Don't trust the migration scripts or anything you see in this wiki. Verify manua
 
 Some servers (UW, Cyrus) implementing both IMAP and POP3 protocols use the IMAP UID and UIDVALIDITY values for generating the POP3 UIDL values. To preserve the POP3 UIDL from such servers you'll need to preserve the IMAP UIDs and set pop3\_uidl\_format properly.
 
-If the server doesn't use IMAP UIDs for the POP3 UIDL, you'll need to figure out another way to do it. One way is to put the UIDL value into X-UIDL: header in the mails and set pop3\_reuse\_xuidl=yes. Some POP3 servers (QPopper) write the X-UIDL: header themselves, making the migration easy.
+If the server doesn't use IMAP UIDs for the POP3 UIDL, you'll need to figure out another way to do it. One way is to put the UIDL value into <b>X-UIDL</b> header in the mails and set pop3\_reuse\_xuidl=yes. Some POP3 servers (QPopper) write the <b>X-UIDL</b> header themselves, making the migration easy.
 
 Some POP3 servers using Maildir uses the maildir base filename as the UIDL. You can use pop3\_uidl\_format = %f to do this.
 
@@ -5801,7 +5803,7 @@ $ sudo /bin/bash
 
 ## DKIM verification during local delivery
 
-It makes sense just to do DKIM verification with [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8) on the host which serves as your incoming gateway for your local domains.
+It makes sense just to do DKIM verification with [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8) on the host which serves as your incoming gateway for your local domains. This method is just an extension of [Using FILTERARGS environment variable](#using-filterargs-environment-variable-1).
 
 ```
 $ sudo /bin/bash
@@ -5831,6 +5833,8 @@ In the above example you can use <u>/etc/indimail/control/domainkeys/%/default</
 
 ### Using **FILTERARGS** environment variable
 
+This method is just an extension of what we discussed in [Using FILTERARGS environment variable](#using-filterargs-environment-variable-1).
+
 ```
 $ sudo /bin/bash
 # cd /service/qmail-send.25/variables
@@ -5845,6 +5849,8 @@ $ sudo /bin/bash
 In the above example you can use <u>/etc/indimail/control/domainkeys/%/default</u> for <b>DKIMSIGN</b>. During signing the '%' in the <b>DKIMSIGN</b> variable gets replaced with the domain name, allowing you to have different private keys for each domain.
 
 ### Using filterargs control file
+
+This method is just an extension of [Using spawn-filter with control file filterargs](#using-spawn-filter-with-control-file-filterargs).
 
 ```
 $ sudo /bin/bash
@@ -5886,7 +5892,7 @@ $ sudo /bin/bash
 # dknewkey -b 2048 ~/domainkeys/default
 ```
 
-Now to use the above DKIM key, we need to set few environment variables specific to <b>user1</b>. To do that we just use the envdir property of indimail-mta where any file in ~/.defaultqueue becomes an environment variable. This is done by programs like [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8) and [sendmail(1)](https://github.com/indimail/indimail-mta/wiki/sendmail.1) amongst many other programs. Refer to point 3 in [Setting Environment Variables](#setting-environment-variables) for reference. Assuming <u>/home/user1</u> is the home directory for <b>user1</b>, we can create DKIMSIGN environment variable using the below steps.
+Now to use the above DKIM key, we need to set few environment variables specific to <b>user1</b>. To do that we just use the envdir property of indimail-mta where any file in ~/.defaultqueue becomes an environment variable. This is done by programs like [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8) and [sendmail(1)](https://github.com/indimail/indimail-mta/wiki/sendmail.1) amongst many other programs. Refer to point 3 in [Setting Environment Variables](#setting-environment-variables) for reference. Assuming <u>/home/user1</u> is the home directory for <b>user1</b>, we can create **DKIMSIGN** environment variable using the below steps.
 
 ```
 $ mkdir ~/.defaultqueue
@@ -5906,11 +5912,11 @@ B|DKIM\_FINISHED\_BODY|process result: no more message body is needed
 C|DKIM\_PARTIAL\_SUCCESS|verify result: at least one but not all signatures verified
 D|DKIM\_NEUTRAL|verify result: no signatures verified but message is not suspicious
 E|DKIM\_SUCCESS\_BUT\_EXTRA|signature result: signature verified but it did not include all of the body
-F|DKIM\_3PS_SIGNATURE|3rd-party signature
+F|DKIM\_3PS\_SIGNATURE|3rd-party signature
 G|DKIM\_FAIL|Function failed to execute
 H|DKIM\_BAD\_SYNTAX|signature error: DKIM-Signature could not parse or has bad tags/values
 I|DKIM\_SIGNATURE\_BAD|signature error: RSA verify failed
-J|DKIM\_SIGNATURE\_BAD_BUT_TESTING|signature error: RSA verify failed but testing
+J|DKIM\_SIGNATURE\_BAD\_BUT\_TESTING|signature error: RSA verify failed but testing
 K|DKIM\_SIGNATURE\_EXPIRED|signature error: x= is old
 L|DKIM\_SELECTOR\_INVALID|signature error: selector doesn't parse or contains invalid values
 M|DKIM\_SELECTOR\_GRANULARITY\_MISMATCH|signature error: selector g= doesn't match i=
@@ -5973,7 +5979,7 @@ References
 
 ## DKIM signing for bounces
 
-Bounces have NULL as the value for the Return-Path header. Due to this you cannot generate a signature from the original email using [qmail-dkim(8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8). However both of them allow you to set a fixed domain (d=) tag in the DKIM signature for bounces, by setting environment variable **BOUNCEDOMAIN**. A simple way to set this is to use the <u>bounce.envrules</u> control file.
+Bounces have NULL as the value for the <b>Return-Path</b> header. Due to this you cannot generate a signature from the original email using [qmail-dkim(8)](https://github.com/indimail/indimail-mta/wiki/qmail-dkim.8). However both of them allow you to set a fixed domain (d=) tag in the DKIM signature for bounces, by setting environment variable **BOUNCEDOMAIN**. A simple way to set this is to use the <u>bounce.envrules</u> control file.
 
 ```
 $ sudo bash
@@ -6102,7 +6108,7 @@ Non SSL Version Install/Configuration
     );
     ```
 
-    **NOTE**: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA_ADMIN privileges. man [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1)
+    **NOTE**: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA\_ADMIN privileges. man [vmoduser(1)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1)
     This file should have read permission for apache group
 
     ```
@@ -6237,8 +6243,7 @@ Non SSL Version Install/Configuration
               'iwebadmin',
        );
        ```
-       **NOTE**: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA_ADMIN privileges. man vmoduser(1)
-       This file should have read permissions for apache group
+       **NOTE**: the iwebadmin plugin will not work for postmaster account or IndiMail users having QA\_ADMIN privileges. Read [vmoduser(8)](https://github.com/indimail/indimail-mta/wiki/vmoduser.1).  This file should have read permissions for apache group
 
        ```
        $ sudo chown root:apache /etc/roundcube/config.inc.php
@@ -6291,7 +6296,7 @@ Non SSL Version Install/Configuration
        ```
 
     8. Change pdo\_mysql.default\_socket <u>/etc/php.ini</u>
-       For some reason pdo_mysql uses wrong mysql socket on some systems. Uses /var/lib/mysql/mysql.sock instead of /var/run/mysqld/mysqld.sock. You need to edit the file /etc/php.ini and define pdo_mysql.default_socket
+       For some reason pdo_mysql uses wrong mysql socket on some systems. Uses <u>/var/lib/mysql/mysql.sock</u> instead of <u>/var/run/mysqld/mysqld.sock</u>. You need to edit the file /etc/php.ini and define pdo\_mysql.default\_socket.
 
        `pdo_mysql.default_socket= /var/run/mysqld/mysqld.sock`
 
@@ -6374,7 +6379,7 @@ Non SSL Version Install/Configuration
        openssl.capath=/etc/pki/tls/certs
        ```
 
-       Run the following command to get the cert locations. [ini_cafile] should point to servercert.pem location.
+       Run the following command to get the cert locations. <u>ini\_cafile]</u> should point to servercert.pem location.
 
        ```
        $ php -r "print_r(openssl_get_cert_locations());"
@@ -6399,7 +6404,7 @@ Non SSL Version Install/Configuration
 
        `$ sudo service httpd restart`
 
-    vi. It appears that in PHP 5.6.0, functions are now validating SSL certificates(in a variety of ways). First, it appears to fail for untrusted certificates (i.e. no matching CA trusted locally), and secondly, it appears to fail for mismatched hostnames in the request and certificate. Verify that php is using the correct certificate with proper CN. Use the program testssl.php download from the location you downloaded this README/INSTALL file. In Step 9ii you created a certificate with common_name as indimail.org. Use the same host that you gave when creating the certificate.
+    vi. It appears that in PHP 5.6.0, functions are now validating SSL certificates(in a variety of ways). First, it appears to fail for untrusted certificates (i.e. no matching CA trusted locally), and secondly, it appears to fail for mismatched hostnames in the request and certificate. Verify that php is using the correct certificate with proper CN. Use the program testssl.php download from the location you downloaded this README/INSTALL file. In Step 9ii you created a certificate with common\_name as indimail.org. Use the same host that you gave when creating the certificate.
 
        ```
        $ php ./testssl.php indimail.org
@@ -6436,14 +6441,14 @@ The role of the users discussed in point 3. above are
 
 ## Storing Passwords
 
-It is advisable not to store the MySQL passwords in scripts. You can use mysql\_config\_editor to store encrypted credentials in <u>.mylogin.cnf</u> file. This file is read by MySQL clients during startup, hence avoiding the need of passing passwords on the command line. Remember passing passwords on the command line is insecure. With the --password option, mysql\_config\_editor will prompt you for the password to store
+It is advisable not to store the MySQL passwords in scripts. You can use <b>mysql\_config\_editor</b> to store encrypted credentials in <u>.mylogin.cnf</u> file. This file is read by MySQL clients during startup, hence avoiding the need of passing passwords on the command line. Remember passing passwords on the command line is insecure. With the --password option, <b>mysql\_config\_editor</b> will prompt you for the password to store
 
 ```
 $ mysql_config_editor set --login-path=admin --socket=/var/run/mysqld/mysqld.sock --user=mysql --password
 Enter password:
 ```
 
-Now to login to MySQL using mysql client you just need to executed
+Now to login to MySQL using mysql client you just need to execute
 
 ```
 $ mysql –login-path=mysql
@@ -6556,15 +6561,14 @@ $ cat /var/indimail/mysqldb/logs/mysqld.log
 2018-02-07T03:34:43.811968Z 1 [Note] A temporary password is generated for root@localhost: po!aj=Zi(8+b
 ```
 
-If you want the server to be able to deploy with automatic support for secure connections, use the mysql\_ssl\_rsa\_setup utility to create default SSL and RSA files:
+If you want the server to be able to deploy with automatic support for secure connections, use the <b>mysql\_ssl\_rsa\_setup</b> utility to create default SSL and RSA files:
 
 `$ sudo bin/mysql_ssl_rsa_setup -uid=mysql --datadir=/var/ndimail/mysqldb/data`
 
-For more information, see mysql\_ssl\_rsa\_setup — Create SSL/RSA Files.
-Now using the password obtained from var/log/mysqld.log, we will connect to MySQL and create users
+For more information, read the man page <b>mysql\_ssl\_rsa\_setup(1)</b>. Now using the password (`po!aj=Zi(8+b`) obtained from <u>/var/log/mysqld.log</u>, we will connect to MySQL and create users
 
-1. If the plugin directory (the directory named by the plugin\_dir system variable) is writable by the server, it may be possible for a user to write executable code to a file in the directory using SELECT ... INTO DUMPFILE. This can be prevented by making the plugin directory read only to the server or by setting the secure\_file\_priv system variable at server startup to a directory where SELECT writes can be performed safely. (For example, set it to the mysql-files directory created earlier.)
-2. To specify options that the MySQL server should use at startup, put them in a <u>/etc/my.cnf</u> or <u>/etc/mysql/my.cnf</u> file. You can use such a file to set, for example, the secure\_file\_priv system variable. See Server Configuration Defaults. If you do not do this, the server starts with its default settings. You should set the datadir variable to <u>/var/indimail/mysqldb/data</u> in <u>my.cnf</u>.
+1. If the plugin directory (the directory named by the <b>plugin\_dir</b> system variable) is writable by the server, it may be possible for a user to write executable code to a file in the directory using SELECT ... INTO DUMPFILE. This can be prevented by making the plugin directory read only to the server or by setting the <b>secure\_file\_priv</b> system variable at server startup to a directory where SELECT writes can be performed safely. (For example, set it to the mysql-files directory created earlier.)
+2. To specify options that the MySQL server should use at startup, put them in a <u>/etc/my.cnf</u> or <u>/etc/mysql/my.cnf</u> file. You can use such a file to set, for example, the <b>secure\_file\_priv</b> system variable. See Server Configuration Defaults. If you do not do this, the server starts with its default settings. You should set the datadir variable to <u>/var/indimail/mysqldb/data</u> in <u>my.cnf</u>.
 3. If you want MySQL to start automatically when you boot your machine, see Section 9.5, “Starting and Stopping MySQL Automatically”.
 
 Data directory initialization creates time zone tables in the mysql database but does not populate them. To do so, use the instructions in MySQL Server Time Zone Support.
@@ -6580,7 +6584,7 @@ You can start mysqld my issuing the command
 
 `$ sudo service mysqld start`
 
-**NOTE**: On some system you might have to replace mysqld with mysql while issuing the above command. After you do this, you will see mysqld_safe in the process list.
+**NOTE**: On some system you might have to replace mysqld with mysql while issuing the above command. After you do this, you will see <b>mysqld\_safe</b> in the process list.
 
 If you have installed MariaDB there is no confusion to startup MySQL. The command will be
 
@@ -6670,7 +6674,7 @@ mysql> DELETE from user  where host=’localhost’ and user=’root’;
 mysql> FLUSH PRIVILEGES;
 ```
 
-**NOTE**: for MariaDB, you will have to execute few additional MySQL statements. The statements below also achieves what the script /bin/mysql\_secure\_installation does for MariaDB installations.
+**NOTE**: for MariaDB, you will have to execute few additional MySQL statements. The statements below also achieves what the script <u>/bin/mysql\_secure\_installation</u> does for MariaDB installations.
 
 ```
 $ mysql -u root -p
@@ -6768,14 +6772,14 @@ or
 mysql_host:mysql_user:mysql_pass:mysql_port
 ```
 
-You will use the first syntax when you have MySQL and IndiMail installed on the same host. You will use the second form when you have MySQL installed on a host different from the host on which you have installed IndiMail. The user mysql\_user needs to have certain privileges, which we will discuss under the section MySQL Privileges.
+You will use the first syntax when you have MySQL and IndiMail installed on the same host. You will use the second form when you have MySQL installed on a host different from the host on which you have installed IndiMail. The user <b>mysql\_user</b> needs to have certain privileges, which we will discuss under the section MySQL Privileges.
 
 ```
 $ sudo /bin/sh -c “localhost:indimail:abcdefgh:/var/run/mysqld/mysqld.sock >
     /etc/indimail/control/host.mysql
 ```
 
-Now we have everything ready. We can test the connection and also create all default IndiMail tables by running the install\_tables command.
+Now we have everything ready. We can test the connection and also create all default IndiMail tables by running the [install_tables(8)](https://github.com/indimail/indimail-mta/wiki/install_tables.8) command.
 
 ```
 $ /usr/sbin/install_tables
@@ -6836,7 +6840,7 @@ $ sudo /usr/sbin/svctool --config=ssl_rsa –capath=/var/indimail/mysqldb/ssl
 ```
 
 You will now find the following files in <u>/var/indimail/mysqldb/ssl</u>.
-<u>ca.pem</u>, <u>ca-key.pem</u>, <u>client-cert.pem</u>, <u>client-key.pem</u>, <u>server-cert.pem</u>, <u>server-key.pem</u>, <u>public_key.pem</u>, <u>private_key.pem</u>. If you are going to have multiple clients who need to connect to this server, you need to copy <u>ca.pem</u> and <u>ca-key.pem</u> to <u>/var/indimail/mysqldb/ssl</u> directory on the client host.
+<u>ca.pem</u>, <u>ca-key.pem</u>, <u>client-cert.pem</u>, <u>client-key.pem</u>, <u>server-cert.pem</u>, <u>server-key.pem</u>, <u>public\_key.pem</u>, <u>private\_key.pem</u>. If you are going to have multiple clients who need to connect to this server, you need to copy <u>ca.pem</u> and <u>ca-key.pem</u> to <u>/var/indimail/mysqldb/ssl</u> directory on the client host.
 
 Unlike mysql-community server, for MariaDB server, you need to mention the certificates in <u>my.cnf</u> like this
 
@@ -6973,7 +6977,7 @@ Now let us run a container with this image using the image id a02e6014a67b liste
 I have now figured out the you don't require the --privileged flag. This flag gives the container access to the host's systemd. A better way is to add SYS\_ADMIN capability
 
 ```
-$ docker run -ti --cap-add=SYS\_ADMIN -e "container-docker" -v /sys/fs/cgroup:/sys/fs/cgroup:ro a02e6014a67b /sbin/init
+$ docker run -ti --cap-add=SYS_ADMIN -e "container-docker" -v /sys/fs/cgroup:/sys/fs/cgroup:ro a02e6014a67b /sbin/init
 ```
 
 The above will start a fully functional Fedora 23 OS with IndiMail, MySQL, sshd, httpd services up and running. We can list the running container by running the docker ps command
@@ -7375,7 +7379,7 @@ Note: <b>todo-proc</b> is a dedicated todo processor whose basic working comes f
  * [qmail-nullqueue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-nullqueue.8) – blackhole the mail silently.
  * rule based mail archival using control file mailarchive ([Sarbanes–Oxley_Act](https://en.wikipedia.org/wiki/Sarbanes%E2%80%93Oxley_Act "Sarbanes Oxley Act"), [Health_Insurance_Portability_and_Accountability_Act](https://en.wikipedia.org/wiki/Health_Insurance_Portability_and_Accountability_Act "HIPAA Compliance") compliance)
  * Added additional recipients for a message using extraqueue or mailarchive control file.
- * X-Originating-IP header to record the original IP from which the mail originates
+ * <b>X-Originating-IP</b> header to record the original IP from which the mail originates
 
 ## Bounces
 
@@ -7387,7 +7391,7 @@ Note: <b>todo-proc</b> is a dedicated todo processor whose basic working comes f
  * Control of bounce process via envrules (rules file controlled by environment variable **BOUNCERULES** or control files bounce.envrules)
  * limit size of bounce using control file bouncemaxbytes
  * Ability to process bounces using external bounce processor (environment variable **BOUNCEPROCESSOR**)
- * X-Bounced-Address header to indicate the bounced address.
+ * <b>X-Bounced-Address</b> header to indicate the bounced address.
 
 ## Routing by domain
 
@@ -7439,7 +7443,7 @@ Note: <b>todo-proc</b> is a dedicated todo processor whose basic working comes f
  * Environment variable control via envrules (rules file controlled by environment variable **RCPTRULES**)
  * Eliminate duplicate messages
  * **QMAILLOCAL** environment variable to run any executable/script instead of [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8)
- * X-Forwarded-To, X-Forwarded-For headers
+ * <b>X-Forwarded-To</b>, <b>X-Forwarded-For</b> headers
  * Message Disposition Notification (through qnotify)
  * Domain based delivery rate control using drate command
 
@@ -7509,7 +7513,7 @@ Some of the features available in this package
 13. envrules - recipient/sender based - set or unset environment variables (qmail-smtpd, [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) any variables which controls the behaviour of [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8), [qmail-inject(8)](https://github.com/indimail/indimail-mta/wiki/qmail-inject.8), [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) e.g. **NODNSCHECKS**, **DATABYTES**, **RELAYCLIENT**, **BADMAILFROM**, etc can be defined individually for a particular recipient or sender rather than a fixed value set at runtime.
 14. **NULLQUEUE**, [qmail-nullqueue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-nullqueue.8) (blackhole support - like [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) but mails go into a blackhole). I typically uses this in conjunction with envrules to trash the mail into blackhole without spending any disk IO.
 15. [qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8) - run multiple filters (qmail-smtpd) (something like [qmail-qfilter(1)](https://github.com/indimail/indimail-mta/wiki/qmail-qfilter.1). Also distributes mails across multiple queues to do a load balancing act. [qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8) allowed me to process massive rate of incoming mails at my earlier job with a ISP. In the current varsions of IndiMail, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) doesn't require [qmail-multi(8)](https://github.com/indimail/indimail-mta/wiki/qmail-multi.8) to select a queue.
-16. envheaders - Any thing defined here e.g. Return-Path, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) sets Return-Path as an environment variable with the value found in Return-Path header in the email. This environment variable gets passed across the queue and is also available to [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8)
+16. envheaders - Any thing defined here e.g. Return-Path, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) sets Return-Path as an environment variable with the value found in <b>Return-Path</b> header in the email. This environment variable gets passed across the queue and is also available to [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8)
 17. logheaders - Any header defined in this control file, gets written to file descriptor 2 with the value found in the email.
 18. removeheaders - Any header defined here, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) will remove that header from the email
 19. quarantine or QUARANTINE env variable causes [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) to replace the recipient list with the value defined in the control file or the environment variable. Additionally an environment variable X-Quarantine-ID: is set which holds the orignal recipient list.
@@ -7518,7 +7522,7 @@ Some of the features available in this package
 22. Message Submission Port (port 587) RFC 2476
 23. Integrated authenticated SMTP with Indimail (PLAIN, LOGIN, CRAM-MD5, CRAM-SHA1, CRAM-SHA224, CRAM-SHA256, CRAM-SHA384, CRAM-SHA512, CRAM-RIPEMD, DIGEST-MD5, pop-bef-smtp)
 24. duplicate eliminator using [822header(1)](https://github.com/indimail/indimail-mta/wiki/822header.1).
-25. [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) has configurable TCP timeout table (max\_tolerance, min\_backoff periods can be configured in smtproutes)
+25. [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) has configurable TCP timeout table (<b>max\_tolerance</b>, <b>min\_backoff</b> periods can be configured in smtproutes)
 26. Ability to change concurrency of [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1) without restarting [tcpserver(1)](https://github.com/indimail/indimail-mta/wiki/tcpserver.1).
 27. Ability to restrict connections per IP
 28. [multilog(8)](https://github.com/indimail/indimail-mta/wiki/multilog.8) replaced buffer functions with substdio
@@ -7578,7 +7582,7 @@ Some of the features available in this package
 79. ezmlm-idx mailing list manager from [https://untroubled.org/ezmlm/](https://untroubled.org/ezmlm/ "ezmlm-idx")
 80. tcpserver plugin feature - dynamically load shared objects given on command line. Load shared objects defined by env variables PLUGIN0, PLUGIN1, ...
     tcpserver plugin allows you to load [qmail-smtpd(8)](https://github.com/indimail/indimail-mta/wiki/qmail-smtpd.8), rblsmtpd once in memory
-81. tcpserver - enable mysql support by loading mysql library configured in /etc/indimail/control/mysql\_lib
+81. tcpserver - enable mysql support by loading mysql library configured in <u>/etc/indimail/control/mysql\_lib</u>
 82. indimail-mta - enable virtual domain support by loading indimail shared library configured in /etc/indimail/control/libindimail
 83. dynamic queues using qscheduler. instead of the trigger mechanism, [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) uses posix message queues to communicate with <b>todo-proc</b>.
 84. Redirect remote mails using control file redirectremote
@@ -7659,7 +7663,7 @@ This project has been built on the work of many. If I have missed out anyone, do
 
 Both indimail-mta and indimail-virtualdomains started in late 1999 as a combined package of unmodified qmail and modified [vpopmail](https://www.inter7.com/vpopmail-virtualized-email/).
 
-indimail-mta started as a unmodified qmail-1.03. This was when I was employed by an ISP in late 1999. The ISP was using [Critical Path's ISOCOR](https://www.wsj.com/articles/SB940514435217077581) for providing Free and Paid email service. Then the dot com burst happened and ISP didn't have money to spend on upgrading the E3500, E450 [Sun Enterprise servers](https://en.wikipedia.org/wiki/Sun_Enterprise). The mandate was to move to an OSS/FS solution. After evaluating sendmail, postfix and qmail, we chose qmail. During production deployment, qmail couldn't scale on these servers. The issue was the queue's todo count kept on increasing. We applied the [todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8) and the <b>big-todo</b> patch, but still we couldn't handle the incoming email rate. By now the customers were screaming, the corporate users were shooting out nasty emails. We tried a small hack which solved this problem. Compiled 20 different qmail setups, with conf-qmail as /var/qmail1, /var/qmail2, etc. Run [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) for each of these instance. A small shim was written which would get the current time and divide by 20. The remainder was used to do exec of /var/qmail1/bin/qmail-queue, /var/qmail2/bin/qmail-queue, etc. The shim was copied as /var/qmail/bin/qmail-queue. The IO problem got solved. But the problem with this solution was compiling the qmail source 20 times and copying the shim as [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8). You couldn't compile qmail on one machine and use the backup of binaries on another machine. Things like uid, gid, the paths were all hardcoded in the source. That is how the base of indimail-mta took form by removing each and every hard coded uids, gids and paths. indimail-mta still does the same thing that was done in the year 2000. The installation creates multiple queues - /var/indimail/queue/queue1, /var/indimail/queue/queue2, etc. A new daemon named qscheduler uses QUEUE\_COUNT env variable to run multiple [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) instances. Each [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) instance picks up mail from a particular queue. All client programs use [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) to load balance the incoming email across multiple queues. At one point of time in late 2000, indimail was handling 3.2 million users with two E450 server as relay servers (indimail-mta), one E3500 Sun Microsystem servers and 5 Compaq Proliant DL380 running indimail-virtualdomains.
+indimail-mta started as a unmodified qmail-1.03. This was when I was employed by an ISP in late 1999. The ISP was using [Critical Path's ISOCOR](https://www.wsj.com/articles/SB940514435217077581) for providing Free and Paid email service. Then the dot com burst happened and ISP didn't have money to spend on upgrading the E3500, E450 [Sun Enterprise servers](https://en.wikipedia.org/wiki/Sun_Enterprise). The mandate was to move to an OSS/FS solution. After evaluating sendmail, postfix and qmail, we chose qmail. During production deployment, qmail couldn't scale on these servers. The issue was the queue's todo count kept on increasing. We applied the [todo-proc(8)](https://github.com/indimail/indimail-mta/wiki/todo-proc.8) and the <b>big-todo</b> patch, but still we couldn't handle the incoming email rate. By now the customers were screaming, the corporate users were shooting out nasty emails. We tried a small hack which solved this problem. Compiled 20 different qmail setups, with conf-qmail as /var/qmail1, /var/qmail2, etc. Run [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) for each of these instance. A small shim was written which would get the current time and divide by 20. The remainder was used to do exec of /var/qmail1/bin/qmail-queue, /var/qmail2/bin/qmail-queue, etc. The shim was copied as /var/qmail/bin/qmail-queue. The IO problem got solved. But the problem with this solution was compiling the qmail source 20 times and copying the shim as [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8). You couldn't compile qmail on one machine and use the backup of binaries on another machine. Things like uid, gid, the paths were all hardcoded in the source. That is how the base of indimail-mta took form by removing each and every hard coded uids, gids and paths. indimail-mta still does the same thing that was done in the year 2000. The installation creates multiple queues - /var/indimail/queue/queue1, /var/indimail/queue/queue2, etc. A new daemon named qscheduler uses **QUEUE_COUNT** env variable to run multiple [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) instances. Each [qmail-send(8)](https://github.com/indimail/indimail-mta/wiki/qmail-send.8) instance picks up mail from a particular queue. All client programs use [qmail-queue(8)](https://github.com/indimail/indimail-mta/wiki/qmail-queue.8) to load balance the incoming email across multiple queues. At one point of time in late 2000, indimail was handling 3.2 million users with two E450 server as relay servers (indimail-mta), one E3500 Sun Microsystem servers and 5 Compaq Proliant DL380 running indimail-virtualdomains.
 
 indimail-virtualdomain started with a modified vpopmail base that could handle a distributed setup - Same domain on multiple servers. Having this kind of setup made the control file smtproutes unviable. email would arrive at a relay server for user@domain. But the domain '@domain' was present on multiple hosts, with each host having it's own set of users. This required special routing and modification of qmail (especially [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8) to route the traffic to the correct host. [vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8) to had to be written to deliver email for a local domain to a remote host, in case the user wasn't present on the current host. New MySQL tables were created to store the host information for a user. This table would be used by [qmail-local(8)](https://github.com/indimail/indimail-mta/wiki/qmail-local.8), [qmail-remote(8)](https://github.com/indimail/indimail-mta/wiki/qmail-remote.8), [vdelivermail(8)](https://github.com/indimail/indimail-mta/wiki/vdelivermail.8) to route the mail to the write host. All this complicated stuff had to be done because the ISP where I worked, had no money to buy/upgrade costly servers to cater to users, who were multiplying at an exponential rate. The govt had just opened the license for providing internet services to private players. These were Indians who were tasting internet and free email for the first time. So the solution we decided was to buy multiple intel servers [Compaq Proliant](https://en.wikipedia.org/wiki/ProLiant) running Linux and make the qmail/vpopmail solution horizontally scalable. This was the origin of indimail-1.x which borrowed code from vpopmail, modified it for a domain on multiple hosts. indimail-2.x was a complete rewrite using djb style, using [libqmail](https://github.com/indimail/libqmail) as the standard library for all basic operations. All functions were discarded because they used the standard C library. The problem with indimail-2.x was linking with MySQL libraries, which caused significant issues building binary packages on [openSUSE build service](https://build.opensuse.org/). Binaries got built with MySQL/MariaDB libraries pulled by OBS, but when installed on a target machine, the user would have a completely different MySQL/MariaDB setup. Hence a decision was taken to load the library at runtime using dlopen/dlsym. This was the start of indimail-3.x. The source was moved from sourceforge.net to github and the project renamed as indimail-virtualdomains from the original name IndiMail. The modified source code of qmail was moved to github as indimail-mta.
 
