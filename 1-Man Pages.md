@@ -1,6 +1,6 @@
 # INTRODUCTION
 
-This page documents 457 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
+This page documents 460 manuals for indimail, indimail-mta and associated software, and 172 manuals for API. They are listed under the below standard man page sections. These manuals have been converted from the original UNIX man pages using [pandoc](https://pandoc.org/). This page and the conversion to markdown have been done using a script named `man2md`. If your project has large number of man pages, you can use man2md to generate the markdown formatted pages and upload them to github. It is provided 'as is' with no implied warranty. You will have to modify it for your project
 
  [Section 1 - General Commands](#section-1---general-commands)  
  [Section 8 - System Administration Commands and Daemons](#section-8---system-administration-commands-and-daemons)  
@@ -472,11 +472,14 @@ This page documents 457 manuals for indimail, indimail-mta and associated softwa
 [dkim (8)](https://github.com/indimail/indimail-mta/wiki/dkim.8) - exercise the domainkeys library  
   
 ### tinydnssec
-18 manuals  
+21 manuals  
 
 [axfr-get (8)](https://github.com/indimail/indimail-mta/wiki/axfr-get.8) - a DNS zone-transfer client.  
 [axfrdns (8)](https://github.com/indimail/indimail-mta/wiki/axfrdns.8) - a DNS zone-transfer server.  
 [axfrdns-conf (8)](https://github.com/indimail/indimail-mta/wiki/axfrdns-conf.8) - sets up a DNS zone-transfer service.  
+[curvedns (8)](https://github.com/indimail/indimail-mta/wiki/curvedns.8) - A DNSCurve-capable forwarding DNS server  
+[curvedns-conf (8)](https://github.com/indimail/indimail-mta/wiki/curvedns-conf.8) - sets up a DNSCurve capable forwarding service.  
+[curvedns-keygen (8)](https://github.com/indimail/indimail-mta/wiki/curvedns-keygen.8) - Generate private/public key pair for curvedns(8)  
 [dnscache (8)](https://github.com/indimail/indimail-mta/wiki/dnscache.8) - a DNS cache.  
 [dnscache-conf (8)](https://github.com/indimail/indimail-mta/wiki/dnscache-conf.8) - sets up a DNS cache service.  
 [pickdns (8)](https://github.com/indimail/indimail-mta/wiki/pickdns.8) - A load-balancing DNS server.  
